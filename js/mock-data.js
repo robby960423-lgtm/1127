@@ -75,7 +75,22 @@
       description: "亞斯碼頭賽道沿著碼頭與海灣而建，夜賽在日落後進入主賽段。賽道包含長直線、重煞車區與低速彎，車隊需要在直線速度及出彎牽引力之間取得平衡。",
       trackNotes: ["長直線接重煞車彎，對煞車穩定性與直線速度要求高。", "連續低速彎需要良好的後輪牽引力。", "歷史策略資料按該分站配對，不以整季資料替代。"],
       mapPath: "M49 109 C36 93 48 69 73 66 L117 61 C132 59 133 43 149 39 C164 35 174 48 181 59 L207 102 C215 115 234 121 250 111 L286 88 C302 78 323 84 326 101 C329 119 312 130 295 128 L267 125 C248 123 239 140 222 148 C203 157 181 147 174 129 L158 90 C153 77 137 75 128 88 L111 111 C98 128 64 128 49 109 Z",
-      modeZones: { status: "unpublished", straightModeZones: [], attackModeCheckpoints: [], publishedAt: null, sourceUrl: null },
+      modeZones: {
+        status: "published",
+        straightModeZones: [
+          { label: "A1｜主直道（T16–T1）", description: "一般抓地力啟動點：T16 後 70 m；低抓地力：T16 後 90 m。", path: "M174.3 101.0 L176.9 100.7 L179.6 100.4 L182.5 100.0 L185.1 99.8 L187.9 99.4 L190.8 99.1 L193.7 98.8 L196.0 98.4 L197.8 98.0 L199.1 97.2" },
+          { label: "A2｜T3 至 T5", description: "一般抓地力啟動點：T4 前 75 m。", path: "M195.2 77.7 L193.1 76.6 L190.8 75.7 L188.5 74.8 L186.4 73.6 L184.6 71.9 L183.1 69.4 L182.6 66.7" },
+          { label: "A3｜T5 至 T6", description: "一般抓地力啟動點：T5 後 90 m；低抓地力：T5 後 140 m。", path: "M182.6 66.7 L182.8 63.9 L183.3 61.1 L183.8 58.4 L184.3 55.6 L184.7 52.9 L184.8 50.0 L184.7 47.0 L184.6 44.0 L184.5 41.5 L184.4 38.6 L184.2 35.9 L183.9 33.2 L183.7 31.0" },
+          { label: "A4｜T8 至 T9", description: "一般抓地力啟動點：進入 T8 後 70 m；低抓地力：T8 後 50 m。", path: "M176.7 28.2 L176.2 29.6 L175.8 31.2 L175.5 33.0 L175.1 35.0 L174.5 37.2 L173.7 39.5 L172.8 41.8 L172.0 44.2 L171.0 46.8 L170.2 49.1 L169.3 51.6 L168.4 53.9 L167.5 56.4 L166.6 59.0 L165.6 61.7 L164.6 64.6 L163.5 67.5 L162.4 70.5 L161.4 73.4 L160.3 76.4 L159.3 79.2 L158.3 82.0 L157.2 84.8 L156.2 87.6 L155.2 90.4 L154.2 93.1 L152.7 97.3 L151.7 100.1 L150.7 102.8" }
+        ],
+        attackModeCheckpoints: [
+          { x: 169.7, y: 101.5, label: "偵測點｜T16 入口" },
+          { x: 174.3, y: 101.0, label: "啟動點｜T16 後 75 m" }
+        ],
+        publishedAt: "2026-12-03",
+        sourceUrl: "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_and_red_zone.pdf",
+        referenceUrl: "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-yas-marina-circuit.1aaIXECMvzP6cSYaC79vaf"
+      },
       sessions: [
         { id: "abu-dhabi-2026-fp1", type: "practice", label: "自由練習一", startsAtUtc: "2026-12-04T09:30:00Z" },
         { id: "abu-dhabi-2026-fp2", type: "practice", label: "自由練習二", startsAtUtc: "2026-12-04T13:00:00Z" },

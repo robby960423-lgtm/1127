@@ -169,7 +169,11 @@
     return modes.map((mode) => {
       const items = event.modeZones[mode.key] || [];
       const published = event.modeZones.status === "published" && items.length > 0;
-      const detail = published ? items.map((item, index) => typeof item === "string" ? item : item.label || `${mode.label} ${index + 1}`).join("、") : "公布前維持賽道底圖，資訊發布後更新。";
+      const detail = published ? items.map((item, index) => {
+        if (typeof item === "string") return item;
+        const label = item.label || `${mode.label} ${index + 1}`;
+        return item.description ? `${label}｜${item.description}` : label;
+      }).join("、") : "公布前維持賽道底圖，資訊發布後更新。";
       const symbol = mode.key === "straightModeZones" ? "legend-straight-line" : "legend-attack-point";
       return `<div class="mode-detail-item"><div class="mode-detail-copy"><span class="mode-name"><i class="legend-mark ${symbol}" aria-hidden="true"></i><strong>${mode.label}</strong></span><small>${escapeHtml(detail)}</small></div><span class="mode-badge ${published ? "is-published" : ""}">${published ? "已公布" : "尚未公布"}</span></div>`;
     }).join("");
@@ -212,7 +216,15 @@
     $("#track-detail-map").innerHTML = window.F1MapRenderer.renderTrackSvg(event);
     $("#mode-detail-list").innerHTML = renderModeStatus(event, true);
     $("#mode-release-chip").textContent = event.modeZones.status === "published" ? "已公布" : "等待官方資料";
-    $("#mode-source-line").textContent = event.modeZones.sourceUrl ? `資料來源：官方公告 · 更新 ${event.modeZones.publishedAt || ""}` : "資料來源：官方發布後同步 · 目前尚未公布";
+    if (event.modeZones.sourceUrl) {
+      const officialLink = `<a href="${escapeHtml(event.modeZones.sourceUrl)}" target="_blank" rel="noopener noreferrer">FIA 官方賽道圖</a>`;
+      const referenceLink = event.modeZones.referenceUrl
+        ? ` · <a href="${escapeHtml(event.modeZones.referenceUrl)}" target="_blank" rel="noopener noreferrer">F1 賽道指南</a>`
+        : "";
+      $("#mode-source-line").innerHTML = `資料來源：${officialLink}${referenceLink} · 更新 ${escapeHtml(event.modeZones.publishedAt || "")}`;
+    } else {
+      $("#mode-source-line").textContent = "資料來源：官方發布後同步 · 目前尚未公布";
+    }
     $("#track-note-body").innerHTML = `<p>${escapeHtml(event.description)}</p><ul>${event.trackNotes.map((note) => `<li>${escapeHtml(note)}</li>`).join("")}</ul>`;
     $("#track-source-line").textContent = event.dataSources?.circuitMap
       ? "賽道地圖：MultiViewer 公開賽道資料 · 長度、圈數與紀錄尚待補入可靠來源。"
