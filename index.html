@@ -52,7 +52,7 @@
         </div>
       </header>
 
-      <div class="demo-banner" id="service-banner" role="status"><span class="demo-banner-icon">i</span><span>賽程與最近一站賽道資料每日同步；直線模式區及攻擊模式檢查點每日檢查 FIA 官方賽道圖，發布後自動更新。登入與提醒偏好儲存在 Firebase，推播由自動排程於開賽前 10 分鐘檢查。</span></div>
+      <div class="demo-banner" id="service-banner" role="status"><span class="demo-banner-icon">i</span><span>賽程與最近一站賽道資料每日同步；FIA 官方賽道圖發布後直接顯示，未發布時使用賽道示意圖。模式區與檢查點亦依官方公告更新。登入與提醒偏好儲存在 Firebase，推播由自動排程於開賽前 10 分鐘檢查。</span></div>
 
       <div class="page-wrap">
         <section class="page-view is-visible" id="page-schedule" aria-labelledby="schedule-title">
@@ -82,7 +82,7 @@
             <section class="panel track-summary-panel" aria-labelledby="track-summary-title">
               <div class="panel-heading"><div><p class="eyebrow">CIRCUIT GUIDE</p><h2 id="track-summary-title">賽道資訊</h2></div><button type="button" class="text-link" data-page="track">查看完整介紹 <span aria-hidden="true">→</span></button></div>
               <div class="track-summary-meta"><strong id="track-summary-name">亞斯碼頭賽道</strong><span id="track-summary-length">5.281 公里</span></div>
-              <div class="track-map mini-map" id="schedule-track-map" aria-label="賽道示意圖；直線模式區以線段標示，攻擊模式檢查點以圓點標示"></div>
+              <div class="track-map mini-map" id="schedule-track-map" aria-label="優先顯示 FIA 官方賽道圖；尚未發布時顯示賽道示意圖"></div>
               <div class="map-legend" aria-label="賽道圖例"><span class="legend-item"><i class="legend-mark legend-track-line"></i>賽道</span><span class="legend-item"><i class="legend-mark legend-straight-line"></i>直線模式區</span><span class="legend-item"><i class="legend-mark legend-attack-point"></i>攻擊模式檢查點</span></div>
               <div class="mode-status-list" id="schedule-mode-status"></div>
               <p class="small-muted track-summary-foot" id="track-summary-foot">賽道底圖與已公布的模式區資訊會在此顯示。</p>
@@ -99,7 +99,7 @@
           <div class="page-heading"><div><p class="eyebrow">CIRCUIT GUIDE</p><h1 id="track-title">賽道資訊</h1><p class="page-subtitle">自動對應目前顯示的最近一站；模式區尚未公布時仍會保留賽道底圖。</p></div></div>
           <section class="track-detail-hero panel">
             <div class="track-detail-copy"><p class="eyebrow" id="track-detail-location">YAS MARINA CIRCUIT · ABU DHABI</p><h2 id="track-detail-name">亞斯碼頭賽道</h2><p id="track-description" class="track-description"></p><div class="track-facts" id="track-facts"></div></div>
-            <div class="track-map-group"><div class="track-map large-map" id="track-detail-map" aria-label="賽道示意圖；直線模式區以線段標示，攻擊模式檢查點以圓點標示"></div>
+            <div class="track-map-group"><div class="track-map large-map" id="track-detail-map" aria-label="優先顯示 FIA 官方賽道圖；尚未發布時顯示賽道示意圖"></div>
               <div class="map-legend track-detail-legend" aria-label="賽道圖例"><span class="legend-item"><i class="legend-mark legend-track-line"></i>賽道</span><span class="legend-item"><i class="legend-mark legend-straight-line"></i>直線模式區</span><span class="legend-item"><i class="legend-mark legend-attack-point"></i>攻擊模式檢查點</span></div></div>
           </section>
           <div class="content-grid track-detail-grid">

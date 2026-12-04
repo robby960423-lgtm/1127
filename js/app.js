@@ -178,12 +178,32 @@
       return `<div class="mode-detail-item"><div class="mode-detail-copy"><span class="mode-name"><i class="legend-mark ${symbol}" aria-hidden="true"></i><strong>${mode.label}</strong></span><small>${escapeHtml(detail)}</small></div><span class="mode-badge ${published ? "is-published" : ""}">${published ? "已公布" : "尚未公布"}</span></div>`;
     }).join("");
   }
+  function renderCircuitMap(target, event) {
+    const fallback = window.F1MapRenderer.renderTrackSvg(event);
+    target.classList.toggle("is-official", Boolean(event.officialCircuitMap));
+    if (!event.officialCircuitMap) {
+      target.innerHTML = fallback;
+      return;
+    }
+    const mapPath = escapeHtml(event.officialCircuitMap);
+    const alt = escapeHtml(`${event.name} FIA 官方賽道圖；點擊可放大查看`);
+    target.innerHTML = `<a class="official-map-link" href="${mapPath}" target="_blank" rel="noopener noreferrer" aria-label="放大查看 FIA 官方賽道圖"><img class="official-circuit-map" src="${mapPath}" alt="${alt}" decoding="async"></a><div class="official-map-fallback" hidden>${fallback}</div>`;
+    const image = target.querySelector(".official-circuit-map");
+    image?.addEventListener("error", () => {
+      target.classList.remove("is-official");
+      target.querySelector(".official-map-link")?.remove();
+      const fallbackNode = target.querySelector(".official-map-fallback");
+      if (fallbackNode) fallbackNode.hidden = false;
+    }, { once: true });
+  }
   function renderTrackSummary(event) {
     $("#track-summary-name").textContent = event.circuitName;
     $("#track-summary-length").textContent = Number.isFinite(event.lengthKm) ? `${event.lengthKm.toFixed(3)} 公里` : "長度待補";
-    $("#schedule-track-map").innerHTML = window.F1MapRenderer.renderTrackSvg(event);
+    renderCircuitMap($("#schedule-track-map"), event);
     $("#schedule-mode-status").innerHTML = renderModeStatus(event);
-    $("#track-summary-foot").textContent = event.modeZones.status === "published"
+    $("#track-summary-foot").textContent = event.officialCircuitMap
+      ? `FIA 官方賽道圖 · 點圖可放大 · 公告 ${event.modeZones.publishedAt || "已發布"}`
+      : event.modeZones.status === "published"
       ? `模式資訊已發布 · ${event.modeZones.publishedAt || "資料同步完成"}`
       : "賽道底圖已提供；直線模式區與攻擊模式檢查點待官方發布。";
   }
@@ -216,7 +236,7 @@
       ["單圈紀錄", lapRecord.split(" · ")[0]],
       ["紀錄車手／年份", lapRecord.split(" · ").slice(1).join(" · ") || (lapRecord === "待同步" ? "待同步" : "")]
     ].map(([label, value]) => `<div class="fact-chip"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`).join("");
-    $("#track-detail-map").innerHTML = window.F1MapRenderer.renderTrackSvg(event);
+    renderCircuitMap($("#track-detail-map"), event);
     $("#mode-detail-list").innerHTML = renderModeStatus(event, true);
     $("#mode-release-chip").textContent = event.modeZones.status === "published" ? "已公布" : "等待官方資料";
     if (event.modeZones.sourceUrl) {

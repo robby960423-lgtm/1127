@@ -29,12 +29,12 @@ jobs:
         run: node scripts/sync-calendar.mjs
       - name: Commit calendar changes
         run: |
-          if git diff --quiet -- js/calendar-data.js; then
-            echo "Calendar data is unchanged."
+          if [ -z "$(git status --porcelain -- js/calendar-data.js assets/official-circuit-maps)" ]; then
+            echo "Calendar data and official map images are unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add js/calendar-data.js
+          git add js/calendar-data.js assets/official-circuit-maps
           git commit -m "chore: sync F1 calendar data"
           git push origin HEAD:main

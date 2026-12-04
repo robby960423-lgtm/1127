@@ -1877,7 +1877,8 @@
       "trackDirection": "逆時針",
       "trackType": "永久賽道",
       "trackPlaceName": "Abu Dhabi",
-      "trackInfoUpdatedAt": "2026-12-04"
+      "trackInfoUpdatedAt": "2026-12-04",
+      "officialCircuitMap": "assets/official-circuit-maps/abu-dhabi-2026.png"
     },
     {
       "id": "bahrain-2027",

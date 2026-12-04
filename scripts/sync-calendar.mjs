@@ -1,9 +1,10 @@
-import { writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import OpenCC from "opencc-js";
 import * as pdfjs from "pdfjs-dist/legacy/build/pdf.mjs";
+import { createCanvas } from "@napi-rs/canvas";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
@@ -266,9 +267,37 @@ async function readFiaModeData(documentUrl, event) {
       return null;
     }
     const modeData = parseFiaModeRows(rows);
-    if (modeData) return modeData;
+    if (modeData) {
+      return { ...modeData, pageNumber };
+    }
   }
   return null;
+}
+
+async function renderOfficialFiaMap(documentUrl, pageNumber, event) {
+  const response = await fetch(documentUrl, { signal: AbortSignal.timeout(30000) });
+  if (!response.ok) throw new Error(`${response.status} ${response.statusText} from ${documentUrl}`);
+  const pdf = await pdfjs.getDocument({ data: new Uint8Array(await response.arrayBuffer()) }).promise;
+  const page = await pdf.getPage(pageNumber);
+  const scale = 2.4;
+  const viewport = page.getViewport({ scale });
+  const pageCanvas = createCanvas(Math.ceil(viewport.width), Math.ceil(viewport.height));
+  const pageContext = pageCanvas.getContext("2d");
+  pageContext.fillStyle = "#ffffff";
+  pageContext.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+  await page.render({ canvasContext: pageContext, viewport }).promise;
+
+  const marginX = Math.round(18 * scale);
+  const cropWidth = Math.max(1, pageCanvas.width - marginX * 2);
+  const cropHeight = pageCanvas.height;
+  const mapCanvas = createCanvas(cropWidth, cropHeight);
+  mapCanvas.getContext("2d").drawImage(pageCanvas, marginX, 0, cropWidth, cropHeight, 0, 0, cropWidth, cropHeight);
+
+  const relativePath = `assets/official-circuit-maps/${event.id}.png`;
+  const absoluteDirectory = path.join(root, "assets", "official-circuit-maps");
+  await mkdir(absoluteDirectory, { recursive: true });
+  await writeFile(path.join(root, relativePath), mapCanvas.toBuffer("image/png"));
+  return relativePath;
 }
 
 function projectedCircuitGeometry(data) {
@@ -401,6 +430,7 @@ async function refreshFiaModeInfo(event) {
       console.log(`No current-season FIA mode document is available for ${event.name} yet.`);
       return;
     }
+    event.officialCircuitMap = await renderOfficialFiaMap(document.documentUrl, modeData.pageNumber, event);
 
     const previous = event.modeZones || {};
     const previousZones = previous.straightModeZones || [];
