@@ -38,9 +38,16 @@
       }
     }
 
+    function clearUserCaches() {
+      preferenceCache.clear();
+      notificationCache.clear();
+      userLoads.clear();
+    }
+
     function loadUserData(user) {
       if (userLoads.has(user.uid)) return userLoads.get(user.uid);
-      const load = (async () => {
+      let load;
+      load = (async () => {
         await ensureProfile(user);
         const [preferences, notification] = await Promise.all([
           db.collection("users").doc(user.uid).collection("sessionPreferences").get(),
@@ -51,9 +58,9 @@
           .map((snapshot) => snapshot.id));
         notificationCache.set(user.uid, notification.exists && notification.data().pushEnabled === true);
         return user;
-      })().catch((error) => {
-        userLoads.delete(user.uid);
-        throw error;
+      })().finally(() => {
+        // Cache only in-flight reads. A later sign-in must read the latest Firestore values.
+        if (userLoads.get(user.uid) === load) userLoads.delete(user.uid);
       });
       userLoads.set(user.uid, load);
       return load;
@@ -62,10 +69,7 @@
     authClient.onAuthStateChanged(async (firebaseUser) => {
       currentUser = toPublicUser(firebaseUser);
       if (!firebaseUser) {
-        if (currentUser === null) {
-          preferenceCache.clear();
-          notificationCache.clear();
-        }
+        clearUserCaches();
         if (!initialAuthResolved) {
           initialAuthResolved = true;
           readyResolve();
@@ -104,6 +108,7 @@
       async signOut() {
         await authClient.signOut();
         currentUser = null;
+        clearUserCaches();
         emitAuthChange();
       }
     };
