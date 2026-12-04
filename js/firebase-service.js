@@ -73,7 +73,7 @@
     }
 
     if (firebase.messaging?.isSupported) {
-      firebase.messaging.isSupported().then((supported) => {
+      Promise.resolve().then(() => firebase.messaging.isSupported()).then((supported) => {
         if (!supported) return;
         getMessaging().onMessage((payload) => {
           const notification = payload.notification;

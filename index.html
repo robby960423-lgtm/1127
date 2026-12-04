@@ -19,8 +19,8 @@
   <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging-compat.js" defer></script>
   <script src="./js/firebase-config.js" defer></script>
-  <script src="./js/firebase-service.js?v=backend-calendar-push-20261204" defer></script>
-  <script src="./js/app.js?v=backend-calendar-push-20261204" defer></script>
+  <script src="./js/firebase-service.js?v=auth-compat-fix-20261204" defer></script>
+  <script src="./js/app.js?v=auth-compat-fix-20261204" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -52,7 +52,7 @@
         </div>
       </header>
 
-      <div class="demo-banner" id="service-banner" role="status"><span class="demo-banner-icon">i</span><span>賽程每日由 OpenF1 同步；登入與偏好儲存在 Firebase。推播服務待完成 Web Push 金鑰及 GitHub Secret 設定。</span></div>
+      <div class="demo-banner" id="service-banner" role="status"><span class="demo-banner-icon">i</span><span>賽程每日由 OpenF1 同步；登入與提醒偏好儲存在 Firebase，推播由自動排程於開賽前 10 分鐘檢查。</span></div>
 
       <div class="page-wrap">
         <section class="page-view is-visible" id="page-schedule" aria-labelledby="schedule-title">
