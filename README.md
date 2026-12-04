@@ -5,8 +5,9 @@
 ## 自動工作
 
 - `scripts/sync-calendar.mjs` 每日讀取 OpenF1 當年度與下一年度賽程，排除取消的分站，同步練習、衝刺、排位與正賽時間。
-- `.github/workflows/sync-calendar.yml` 每日台北時間 11:13 執行。賽程有變更時，會提交 `js/calendar-data.js` 至 `main`，GitHub Pages 隨之更新；也可手動執行 workflow。
-- 賽道線圖優先取自 MultiViewer 公開賽道資料；來源暫缺時保留靜態或通用底圖。賽道長度、圈數與單圈紀錄仍依既有來源提供，缺少時標示待補。
+- 每日亦更新最近兩個未結束分站的賽道介紹與數據，並檢查 FIA 該站文件頁的官方賽道圖 PDF。PDF 有直線模式與超車偵測／啟動位置時，程式會更新官方來源、公告日期、文字說明與賽道圖標記；尚未發布時保留賽道底圖並標示待公告。
+- `.github/workflows/sync-calendar.yml` 每日台北時間 11:13 執行。資料有變更時，會提交 `js/calendar-data.js` 至 `main`，GitHub Pages 隨之更新；也可手動執行 workflow。
+- 賽道線圖優先取自 MultiViewer 公開賽道資料；來源暫缺時保留靜態或通用底圖。賽道長度、圈數與單圈紀錄每日從 F1DB 資料更新，賽道介紹由中文維基百科摘要更新。
 - 目前最近一站的歷史正賽、冠軍、桿位及輪胎策略會從 OpenF1 匯入；優先找上一年同賽道，沒有該年比賽時回查同賽道最近一次有結果的賽事。
 - `.github/workflows/dispatch-reminders.yml` 每 5 分鐘檢查目前提醒窗口，透過 Firebase Admin SDK 派送推播。GitHub Actions 可能延遲，無法保證剛好在預定時間執行。
 
@@ -34,7 +35,7 @@ Apple 裝置支援 iOS／iPadOS 16.4 以上：使用者需先將網站「加入�
 
 ## 資料限制
 
-OpenF1 與 MultiViewer 是非官方資料來源，可能晚於官方更正。歷史結果及策略只同步目前最近一站；完整賽道介紹與直線模式／攻擊模式公告目前尚未自動匯入，來源缺漏時不以推測補值。
+OpenF1、MultiViewer、F1DB 與維基百科是公開資料來源，可能晚於官方更正。直線模式／超車檢查點以 FIA 官方賽道圖為準；FIA 尚未發布或文件版面無法解析時，保留現有資料並標示待補，不以推測值覆寫。歷史結果及策略只同步目前最近一站。
 
 ## 本機開啟
 

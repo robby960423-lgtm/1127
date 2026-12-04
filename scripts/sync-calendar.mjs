@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import OpenCC from "opencc-js";
+import * as pdfjs from "pdfjs-dist/legacy/build/pdf.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
@@ -148,6 +149,298 @@ async function fetchText(url) {
   return response.text();
 }
 
+function decodeHtml(value) {
+  return value.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&#x27;/gi, "'")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ");
+}
+
+async function findFiaCircuitMap(event) {
+  const eventUrl = `https://www.fia.com/documents/season/event/${encodeURIComponent(event.meetingNameEn)}`;
+  const html = await fetchText(eventUrl);
+  const anchors = /<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  let match;
+  while ((match = anchors.exec(html))) {
+    const href = decodeHtml(match[1]);
+    const title = decodeHtml(match[2].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ")).trim();
+    if (!/\.pdf(?:[?#]|$)/i.test(href) || !/circuit map/i.test(title)) continue;
+    const documentUrl = new URL(href, "https://www.fia.com").toString();
+    if (!documentUrl.startsWith("https://www.fia.com/")) continue;
+    const rowStart = html.lastIndexOf("<li", match.index);
+    const rowEnd = html.indexOf("</li>", match.index);
+    const context = rowStart >= 0 && rowEnd >= 0 ? html.slice(rowStart, rowEnd) : "";
+    const published = context.replace(/<[^>]*>/g, " ").match(/Published on\s+(\d{2})\.(\d{2})\.(\d{2})/i);
+    const publishedAt = published
+      ? `20${published[3]}-${published[2]}-${published[1]}`
+      : null;
+    return { eventUrl, documentUrl, title, publishedAt };
+  }
+  return null;
+}
+
+function groupPdfTextLines(items) {
+  const sorted = items.map((item) => ({
+    text: String(item.str || "").trim(),
+    x: Number(item.transform?.[4]),
+    y: Number(item.transform?.[5])
+  })).filter((item) => item.text && Number.isFinite(item.x) && Number.isFinite(item.y))
+    .sort((a, b) => b.y - a.y || a.x - b.x);
+  const rows = [];
+  for (const item of sorted) {
+    let row = rows[rows.length - 1];
+    if (!row || Math.abs(row.y - item.y) > 0.9) {
+      row = { y: item.y, items: [] };
+      rows.push(row);
+    }
+    row.items.push(item);
+  }
+  return rows;
+}
+
+function parseFiaModeRows(rows) {
+  const locationPattern = /^(?:\d+(?:\.\d+)?\s*m\s+(?:after|before)\s+T\d+(?:\s+entry)?|n\/?a|entry\s+T\d+)$/i;
+  const compact = (text) => text.replace(/\s+/g, " ").replace(/^[-–—\s]+|[-–—\s]+$/g, "").trim();
+  const zones = [];
+  for (const row of rows) {
+    const zoneItem = row.items.find((item) => /\bZONE\s+A\d+\b/i.test(item.text));
+    if (!zoneItem) continue;
+    const number = zoneItem.text.match(/\bZONE\s+(A\d+)\b/i)?.[1]?.toUpperCase();
+    if (!number) continue;
+    const values = row.items.filter((item) => {
+      const distance = Math.abs(item.x - zoneItem.x);
+      return distance <= 125 && locationPattern.test(compact(item.text));
+    }).sort((a, b) => a.x - b.x);
+    const normalGrip = values.find((item) => item.x < zoneItem.x)?.text || null;
+    const lowGrip = values.find((item) => item.x > zoneItem.x)?.text || null;
+    if (normalGrip) zones.push({ id: number, normalGrip: compact(normalGrip), lowGrip: lowGrip ? compact(lowGrip) : null });
+  }
+
+  function checkpoint(label) {
+    for (const row of rows) {
+      const labelItem = row.items.find((item) => item.text.toUpperCase() === label);
+      if (!labelItem) continue;
+      const value = row.items.filter((item) => item.x > labelItem.x && locationPattern.test(compact(item.text)))
+        .sort((a, b) => a.x - b.x)[0];
+      if (value) return compact(value.text);
+    }
+    return null;
+  }
+
+  const detection = checkpoint("DETECTION");
+  const activation = checkpoint("ACTIVATION");
+  if (!zones.length) return null;
+  return {
+    zones,
+    checkpoints: [
+      ...(detection ? [{ kind: "偵測點", location: detection }] : []),
+      ...(activation ? [{ kind: "啟動點", location: activation }] : [])
+    ]
+  };
+}
+
+function formatFiaLocation(location) {
+  const value = String(location || "").replace(/\s+/g, " ").trim();
+  const entry = value.match(/^entry\s+T(\d+)$/i);
+  if (entry) return `T${entry[1]} 入口`;
+  const relative = value.match(/^(\d+(?:\.\d+)?)\s*m\s+(after|before)\s+T(\d+)(?:\s+entry)?$/i);
+  if (relative) return `T${relative[3]} ${relative[2].toLowerCase() === "after" ? "後" : "前"} ${relative[1]} 公尺`;
+  return value;
+}
+
+async function readFiaModeData(documentUrl, event) {
+  const response = await fetch(documentUrl, { signal: AbortSignal.timeout(30000) });
+  if (!response.ok) throw new Error(`${response.status} ${response.statusText} from ${documentUrl}`);
+  const data = new Uint8Array(await response.arrayBuffer());
+  const document = await pdfjs.getDocument({ data }).promise;
+  let documentHeading = "";
+  for (let pageNumber = 1; pageNumber <= document.numPages; pageNumber++) {
+    const page = await document.getPage(pageNumber);
+    const content = await page.getTextContent();
+    const rows = groupPdfTextLines(content.items);
+    const pageText = rows.flatMap((row) => row.items.map((item) => item.text)).join(" ");
+    if (pageNumber === 1) documentHeading = pageText;
+    if (!/STRAIGHT MODE/i.test(pageText) || !/OVERTAKE/i.test(pageText)) continue;
+    const normalize = (value) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const eventLocation = event.meetingNameEn.replace(/\s*Grand Prix\s*$/i, "");
+    if (!documentHeading.includes(String(event.seasonYear)) || !normalize(documentHeading).includes(normalize(eventLocation))) {
+      console.warn(`Ignored FIA circuit map for a different season or meeting than ${event.name}.`);
+      return null;
+    }
+    const modeData = parseFiaModeRows(rows);
+    if (modeData) return modeData;
+  }
+  return null;
+}
+
+function projectedCircuitGeometry(data) {
+  if (!Array.isArray(data?.x) || !Array.isArray(data?.y) || data.x.length < 20 || data.x.length !== data.y.length) return null;
+  const points = data.x.map((x, index) => ({ x: Number(x), y: Number(data.y[index]) }))
+    .filter((point) => Number.isFinite(point.x) && Number.isFinite(point.y));
+  if (points.length < 20) return null;
+  const stride = Math.max(1, Math.ceil(points.length / 200));
+  const reduced = points.filter((_, index) => index % stride === 0);
+  if (reduced[reduced.length - 1] !== points[points.length - 1]) reduced.push(points[points.length - 1]);
+  const xs = reduced.map((point) => point.x), ys = reduced.map((point) => point.y);
+  const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+  const scale = Math.min(300 / (maxX - minX || 1), 135 / (maxY - minY || 1));
+  const offsetX = (360 - (maxX - minX) * scale) / 2;
+  const offsetY = (185 - (maxY - minY) * scale) / 2;
+  const toSvg = (point) => ({
+    x: offsetX + (point.x - minX) * scale,
+    y: offsetY + (maxY - point.y) * scale
+  });
+  const distances = [0];
+  for (let index = 1; index < points.length; index++) {
+    distances[index] = distances[index - 1] + Math.hypot(points[index].x - points[index - 1].x, points[index].y - points[index - 1].y);
+  }
+  const loopLength = distances.at(-1) + Math.hypot(points[0].x - points.at(-1).x, points[0].y - points.at(-1).y);
+  return { points, corners: data.corners || [], distances, loopLength, toSvg };
+}
+
+function circuitPath(data) {
+  const geometry = projectedCircuitGeometry(data);
+  if (!geometry) return null;
+  return geometry.points.filter((_, index) => index % Math.max(1, Math.ceil(geometry.points.length / 200)) === 0)
+    .concat(geometry.points.at(-1)).filter((point, index, points) => index === 0 || point !== points[index - 1])
+    .map((point, index) => {
+      const svg = geometry.toSvg(point);
+      return `${index ? "L" : "M"}${svg.x.toFixed(1)} ${svg.y.toFixed(1)}`;
+    }).join(" ") + " Z";
+}
+
+function makeTrackLocator(event) {
+  const geometry = event._geometry;
+  if (!geometry?.points?.length || !event.lengthKm || !geometry.corners?.length) return null;
+  const corners = new Map();
+  for (const corner of geometry.corners) {
+    const position = corner.trackPosition;
+    if (!Number.isFinite(Number(corner.number)) || !Number.isFinite(position?.x) || !Number.isFinite(position?.y)) continue;
+    let nearestIndex = 0, nearestDistance = Infinity;
+    geometry.points.forEach((point, index) => {
+      const distance = (point.x - position.x) ** 2 + (point.y - position.y) ** 2;
+      if (distance < nearestDistance) { nearestDistance = distance; nearestIndex = index; }
+    });
+    corners.set(Number(corner.number), geometry.distances[nearestIndex]);
+  }
+  const trackLengthMeters = event.lengthKm * 1000;
+  const rawLengthPerMeter = geometry.loopLength / trackLengthMeters;
+  const total = geometry.loopLength;
+  const mod = (value) => ((value % total) + total) % total;
+
+  function pointAt(distance) {
+    const target = mod(distance);
+    let index = geometry.distances.findIndex((value, i) => value <= target && (geometry.distances[i + 1] ?? total) >= target);
+    if (index < 0) index = geometry.points.length - 1;
+    const start = geometry.distances[index], end = geometry.distances[index + 1] ?? total;
+    const next = geometry.points[(index + 1) % geometry.points.length];
+    const current = geometry.points[index];
+    const fraction = end === start ? 0 : (target - start) / (end - start);
+    const coordinate = { x: current.x + (next.x - current.x) * fraction, y: current.y + (next.y - current.y) * fraction };
+    return { ...geometry.toSvg(coordinate), distance: target };
+  }
+
+  function distanceAtTurn(turn) { return corners.get(Number(turn)); }
+  function distanceFromTurn(turn, meters, direction = 1) {
+    const atTurn = distanceAtTurn(turn);
+    return atTurn == null ? null : mod(atTurn + direction * meters * rawLengthPerMeter);
+  }
+  function pathBetween(start, end) {
+    if (start == null || end == null) return null;
+    const startPoint = pointAt(start), endPoint = pointAt(end);
+    let forwardDistance = mod(end - start);
+    if (forwardDistance < 1) return null;
+    const inner = [];
+    if (end >= start) {
+      geometry.distances.forEach((distance, index) => { if (distance > start && distance < end) inner.push(geometry.points[index]); });
+    } else {
+      geometry.distances.forEach((distance, index) => { if (distance > start) inner.push(geometry.points[index]); });
+      geometry.distances.forEach((distance, index) => { if (distance < end) inner.push(geometry.points[index]); });
+    }
+    const points = [startPoint, ...inner.map(geometry.toSvg), endPoint];
+    return points.map((point, index) => `${index ? "L" : "M"}${point.x.toFixed(1)} ${point.y.toFixed(1)}`).join(" ");
+  }
+
+  function positionFromReference(reference) {
+    const location = String(reference || "").toLowerCase();
+    const relative = location.match(/(\d+(?:\.\d+)?)\s*m\s+(after|before)\s+t(\d+)/i);
+    const entry = location.match(/entry\s+t(\d+)/i);
+    if (entry) {
+      const distance = distanceAtTurn(Number(entry[1]));
+      return distance == null ? null : pointAt(distance);
+    }
+    if (!relative) return null;
+    const [, rawMeters, relation, rawTurn] = relative;
+    const distance = distanceFromTurn(Number(rawTurn), Number(rawMeters), relation === "after" ? 1 : -1);
+    return distance == null ? null : pointAt(distance);
+  }
+
+  function zonePath(reference) {
+    const location = String(reference || "");
+    const relative = location.match(/(\d+(?:\.\d+)?)\s*m\s+(after|before)\s+t(\d+)/i);
+    if (!relative) return null;
+    const [, rawMeters, relation, rawTurn] = relative;
+    const turn = Number(rawTurn), meters = Number(rawMeters);
+    const turns = [...corners.keys()].sort((a, b) => a - b);
+    const maxTurn = turns.at(-1), minTurn = turns[0];
+    const previousTurn = (turn - 1 < minTurn ? maxTurn : turn - 1);
+    const nextTurn = (turn + 1 > maxTurn ? minTurn : turn + 1);
+    if (relation === "after") {
+      return pathBetween(distanceFromTurn(turn, meters), distanceAtTurn(nextTurn));
+    }
+    return pathBetween(distanceAtTurn(previousTurn), distanceFromTurn(turn, meters, -1));
+  }
+
+  return { positionFromReference, zonePath };
+}
+
+async function refreshFiaModeInfo(event) {
+  try {
+    const document = await findFiaCircuitMap(event);
+    if (!document) return;
+    const modeData = await readFiaModeData(document.documentUrl, event);
+    if (!modeData) {
+      console.log(`No current-season FIA mode document is available for ${event.name} yet.`);
+      return;
+    }
+
+    const previous = event.modeZones || {};
+    const previousZones = previous.straightModeZones || [];
+    const previousPoints = previous.attackModeCheckpoints || [];
+    const locator = makeTrackLocator(event);
+    const straightModeZones = modeData.zones.map((zone) => {
+      const old = previousZones.find((item) => typeof item !== "string" && new RegExp(`\\b${zone.id}\\b`, "i").test(item.label || ""));
+      const activation = `一般抓地力啟動點：${formatFiaLocation(zone.normalGrip)}`;
+      const lowGrip = zone.lowGrip && !/^n\/?a$/i.test(zone.lowGrip) ? `；低抓地力：${formatFiaLocation(zone.lowGrip)}` : "";
+      const path = old?.path || locator?.zonePath(zone.normalGrip);
+      return {
+        label: old?.label || `${zone.id}｜直線模式區`,
+        description: `${activation}${lowGrip}`,
+        ...(path ? { path } : {})
+      };
+    });
+    const attackModeCheckpoints = modeData.checkpoints.map((point) => {
+      const old = previousPoints.find((item) => String(item.label || "").startsWith(point.kind));
+      const mapped = locator?.positionFromReference(point.location);
+      return {
+        ...(Number.isFinite(old?.x) ? { x: old.x } : Number.isFinite(mapped?.x) ? { x: Number(mapped.x.toFixed(1)) } : {}),
+        ...(Number.isFinite(old?.y) ? { y: old.y } : Number.isFinite(mapped?.y) ? { y: Number(mapped.y.toFixed(1)) } : {}),
+        label: `${point.kind}｜${formatFiaLocation(point.location)}`
+      };
+    });
+    const publishedAt = document.publishedAt || new Date().toISOString().slice(0, 10);
+    event.modeZones = {
+      status: "published",
+      straightModeZones,
+      attackModeCheckpoints,
+      publishedAt,
+      sourceUrl: document.documentUrl
+    };
+    event.dataSources = { ...(event.dataSources || {}), modeZones: document.documentUrl, fiaDocuments: document.eventUrl };
+    console.log(`Updated ${event.name} mode zones from FIA document (${publishedAt}).`);
+  } catch (error) {
+    console.warn(`FIA mode-zone update unavailable for ${event.name}: ${error.message}`);
+  }
+}
+
 function parseF1DbCircuit(yaml) {
   const scalar = (key) => yaml.match(new RegExp(`^${key}:\\s*(.+?)\\s*$`, "m"))?.[1]?.trim();
   const lengthKm = Number(scalar("length"));
@@ -211,25 +504,7 @@ async function refreshNearestTrackInfo(event) {
 
   event.dataSources = sources;
   event.trackInfoUpdatedAt = new Date().toISOString().slice(0, 10);
-}
-
-function circuitPath(data) {
-  if (!Array.isArray(data?.x) || !Array.isArray(data?.y) || data.x.length < 20 || data.x.length !== data.y.length) return null;
-  const points = data.x.map((x, i) => [Number(x), Number(data.y[i])]).filter(([x, y]) => Number.isFinite(x) && Number.isFinite(y));
-  if (points.length < 20) return null;
-  const stride = Math.max(1, Math.ceil(points.length / 200));
-  const reduced = points.filter((_, index) => index % stride === 0);
-  if (reduced[reduced.length - 1] !== points[points.length - 1]) reduced.push(points[points.length - 1]);
-  const xs = reduced.map(([x]) => x), ys = reduced.map(([, y]) => y);
-  const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
-  const scale = Math.min(300 / (maxX - minX || 1), 135 / (maxY - minY || 1));
-  const offsetX = (360 - (maxX - minX) * scale) / 2;
-  const offsetY = (185 - (maxY - minY) * scale) / 2;
-  return reduced.map(([x, y], i) => {
-    const px = (offsetX + (x - minX) * scale).toFixed(1);
-    const py = (offsetY + (maxY - y) * scale).toFixed(1);
-    return `${i ? "L" : "M"}${px} ${py}`;
-  }).join(" ") + " Z";
+  await refreshFiaModeInfo(event);
 }
 
 function dateLabel(dateValue) {
@@ -305,12 +580,14 @@ for (let i = 0; i < years.length; i++) {
   const withMaps = await withConcurrency(prepared, 4, async ({ meeting, round, translatedName, fallback }) => {
     let mapPath = fallback?.mapPath || null;
     let mapSource = null;
+    let mapData = null;
     if (meeting.circuit_info_url) {
       try {
-        const fetchedPath = circuitPath(await fetchJson(meeting.circuit_info_url));
+        mapData = await fetchJson(meeting.circuit_info_url);
+        const fetchedPath = circuitPath(mapData);
         if (fetchedPath) { mapPath = fetchedPath; mapSource = meeting.circuit_info_url; }
       }
-      catch (error) { console.warn(`Circuit map unavailable for ${meeting.meeting_name}: ${error.message}`); }
+      catch (error) { mapData = null; console.warn(`Circuit map unavailable for ${meeting.meeting_name}: ${error.message}`); }
     }
     const circuit = CIRCUITS[meeting.circuit_short_name] || [fallback?.circuitName || `${meeting.circuit_short_name} 賽道`, String(meeting.circuit_short_name || "Formula 1 Circuit").toUpperCase()];
     const meetingSessions = allSessions.filter((session) => session.meeting_key === meeting.meeting_key);
@@ -328,6 +605,7 @@ for (let i = 0; i < years.length; i++) {
       country: COUNTRY_ZH[meeting.country_name] || String(meeting.country_name || "FORMULA 1").toUpperCase(),
       city: meeting.location || "",
       circuitShortName: meeting.circuit_short_name || "",
+      _geometry: projectedCircuitGeometry(mapData),
       circuitId: fallback?.circuitId || String(meeting.circuit_key),
       circuitName: circuit[0],
       circuitNameEn: circuit[1],
@@ -464,6 +742,7 @@ const payload = {
   years,
   events: records
 };
+for (const event of records) delete event._geometry;
 const output = `// Generated by scripts/sync-calendar.mjs. Do not edit manually.\n(function (root) {\n  const data = ${JSON.stringify(payload, null, 2)};\n  root.F1CalendarData = data;\n  if (typeof module !== "undefined" && module.exports) module.exports = data;\n})(typeof globalThis !== "undefined" ? globalThis : window);\n`;
 await writeFile(path.join(root, "js", "calendar-data.js"), output, "utf8");
 console.log(`Wrote ${records.length} meetings for ${years.join(" and ")}.`);

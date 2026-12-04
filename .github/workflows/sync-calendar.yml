@@ -25,7 +25,7 @@ jobs:
           cache: npm
       - name: Install metadata conversion dependency
         run: npm ci
-      - name: Fetch current and next season calendar
+      - name: Fetch calendar and latest track information
         run: node scripts/sync-calendar.mjs
       - name: Commit calendar changes
         run: |
