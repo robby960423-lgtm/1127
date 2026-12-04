@@ -1,6 +1,8 @@
 "use strict";
 
-const admin = require("firebase-admin");
+const { cert, initializeApp } = require("firebase-admin/app");
+const { FieldValue, getFirestore } = require("firebase-admin/firestore");
+const { getMessaging } = require("firebase-admin/messaging");
 const calendar = require("../js/calendar-data.js");
 
 const PROJECT_ID = "f1-info-1127";
@@ -22,8 +24,8 @@ async function main() {
   if (!rawCredentials) throw new Error("FIREBASE_SERVICE_ACCOUNT repository secret is required.");
   const credentials = JSON.parse(rawCredentials);
   if (credentials.project_id !== PROJECT_ID) throw new Error("The service account must belong to f1-info-1127.");
-  admin.initializeApp({ credential: admin.credential.cert(credentials), projectId: PROJECT_ID });
-  const db = admin.firestore();
+  initializeApp({ credential: cert(credentials), projectId: PROJECT_ID });
+  const db = getFirestore();
   const upcomingEvents = calendar.events.filter((event) => {
     const end = event.endsAtUtc ? new Date(event.endsAtUtc).getTime() : 0;
     return end > now.getTime();
@@ -75,7 +77,7 @@ async function main() {
         }
       };
       const tokens = deviceDocs.map((doc) => doc.data().token);
-      const result = await admin.messaging().sendEachForMulticast({ ...message, tokens });
+      const result = await getMessaging().sendEachForMulticast({ ...message, tokens });
       const staleTokens = [];
       result.responses.forEach((response, index) => {
         if (!response.success && ["messaging/registration-token-not-registered", "messaging/invalid-registration-token"].includes(response.error?.code)) {
@@ -84,7 +86,7 @@ async function main() {
       });
       await Promise.all(staleTokens);
       if (result.successCount > 0) {
-        await dispatchRef.create({ sessionId: session.id, sentAt: admin.firestore.FieldValue.serverTimestamp(), sentDeviceCount: result.successCount });
+        await dispatchRef.create({ sessionId: session.id, sentAt: FieldValue.serverTimestamp(), sentDeviceCount: result.successCount });
         sentCount += result.successCount;
       } else if (result.failureCount > 0) {
         console.error(`All sends failed for ${userId}/${session.id}: ${result.responses.filter((response) => !response.success).map((response) => response.error?.code || "unknown").join(", ")}`);
