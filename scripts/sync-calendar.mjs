@@ -627,6 +627,13 @@ for (let i = 0; i < years.length; i++) {
     const eventId = fallback?.id || `${meeting.meeting_name.replace(/ Grand Prix$/, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}-${years[i]}`;
     const fallbackSessions = (fallback?.sessions || []).map((session) => ({ ...session }));
     const normalizedSessions = normalizeSessions(meetingSessions, eventId, fallbackSessions, meeting);
+    const geometry = projectedCircuitGeometry(mapData);
+    const turnMarkers = (geometry?.corners || []).map((corner) => {
+      const point = corner.trackPosition;
+      if (!Number.isFinite(point?.x) || !Number.isFinite(point?.y)) return null;
+      const projected = geometry.toSvg(point);
+      return { number: Number(corner.number), x: Number(projected.x.toFixed(1)), y: Number(projected.y.toFixed(1)) };
+    }).filter((corner) => Number.isFinite(corner?.number));
     return {
       id: eventId,
       seasonYear: years[i],
@@ -638,7 +645,8 @@ for (let i = 0; i < years.length; i++) {
       country: COUNTRY_ZH[meeting.country_name] || String(meeting.country_name || "FORMULA 1").toUpperCase(),
       city: meeting.location || "",
       circuitShortName: meeting.circuit_short_name || "",
-      _geometry: projectedCircuitGeometry(mapData),
+      _geometry: geometry,
+      turnMarkers,
       circuitId: fallback?.circuitId || String(meeting.circuit_key),
       circuitName: circuit[0],
       circuitNameEn: circuit[1],

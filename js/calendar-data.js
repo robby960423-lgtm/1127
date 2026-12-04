@@ -18,6 +18,78 @@
       "country": "AUSTRALIA",
       "city": "Melbourne",
       "circuitShortName": "Melbourne",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 150.6,
+          "y": 107.7
+        },
+        {
+          "number": 2,
+          "x": 151.3,
+          "y": 101.5
+        },
+        {
+          "number": 3,
+          "x": 123.1,
+          "y": 61.9
+        },
+        {
+          "number": 4,
+          "x": 133.3,
+          "y": 57.2
+        },
+        {
+          "number": 5,
+          "x": 133.4,
+          "y": 41.9
+        },
+        {
+          "number": 6,
+          "x": 161.2,
+          "y": 25
+        },
+        {
+          "number": 7,
+          "x": 168.8,
+          "y": 28.6
+        },
+        {
+          "number": 8,
+          "x": 182.8,
+          "y": 35
+        },
+        {
+          "number": 9,
+          "x": 200.9,
+          "y": 110.7
+        },
+        {
+          "number": 10,
+          "x": 209.7,
+          "y": 110.3
+        },
+        {
+          "number": 11,
+          "x": 236.9,
+          "y": 154.5
+        },
+        {
+          "number": 12,
+          "x": 217.8,
+          "y": 159.8
+        },
+        {
+          "number": 13,
+          "x": 206.7,
+          "y": 145.1
+        },
+        {
+          "number": 14,
+          "x": 196.7,
+          "y": 151.4
+        }
+      ],
       "circuitId": "10",
       "circuitName": "墨爾本大獎賽賽道",
       "circuitNameEn": "MELBOURNE GRAND PRIX CIRCUIT",
@@ -95,6 +167,88 @@
       "country": "CHINA",
       "city": "Shanghai",
       "circuitShortName": "Shanghai",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 122.6,
+          "y": 144.8
+        },
+        {
+          "number": 2,
+          "x": 124,
+          "y": 127
+        },
+        {
+          "number": 3,
+          "x": 131.1,
+          "y": 140.3
+        },
+        {
+          "number": 4,
+          "x": 136.9,
+          "y": 127.3
+        },
+        {
+          "number": 5,
+          "x": 113,
+          "y": 98.4
+        },
+        {
+          "number": 6,
+          "x": 105.8,
+          "y": 69
+        },
+        {
+          "number": 7,
+          "x": 144.4,
+          "y": 107.1
+        },
+        {
+          "number": 8,
+          "x": 170.4,
+          "y": 83.8
+        },
+        {
+          "number": 9,
+          "x": 185.9,
+          "y": 99.7
+        },
+        {
+          "number": 10,
+          "x": 195.5,
+          "y": 90.2
+        },
+        {
+          "number": 11,
+          "x": 165.4,
+          "y": 39.2
+        },
+        {
+          "number": 12,
+          "x": 156.9,
+          "y": 44.5
+        },
+        {
+          "number": 13,
+          "x": 158.7,
+          "y": 25.3
+        },
+        {
+          "number": 14,
+          "x": 255.7,
+          "y": 159.6
+        },
+        {
+          "number": 15,
+          "x": 246.9,
+          "y": 155.6
+        },
+        {
+          "number": 16,
+          "x": 225.1,
+          "y": 126.1
+        }
+      ],
       "circuitId": "shanghai",
       "circuitName": "上海國際賽車場",
       "circuitNameEn": "SHANGHAI INTERNATIONAL CIRCUIT",
@@ -183,6 +337,98 @@
       "country": "JAPAN",
       "city": "Suzuka",
       "circuitShortName": "Suzuka",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 311.5,
+          "y": 147.2
+        },
+        {
+          "number": 2,
+          "x": 304.2,
+          "y": 159.7
+        },
+        {
+          "number": 3,
+          "x": 282.4,
+          "y": 138.2
+        },
+        {
+          "number": 4,
+          "x": 266.2,
+          "y": 132.9
+        },
+        {
+          "number": 5,
+          "x": 257,
+          "y": 115.1
+        },
+        {
+          "number": 6,
+          "x": 236.8,
+          "y": 108.5
+        },
+        {
+          "number": 7,
+          "x": 224,
+          "y": 73.7
+        },
+        {
+          "number": 8,
+          "x": 179.8,
+          "y": 97.7
+        },
+        {
+          "number": 9,
+          "x": 159.6,
+          "y": 100.5
+        },
+        {
+          "number": 10,
+          "x": 149.3,
+          "y": 60.8
+        },
+        {
+          "number": 11,
+          "x": 152.8,
+          "y": 41.8
+        },
+        {
+          "number": 12,
+          "x": 131.7,
+          "y": 65.2
+        },
+        {
+          "number": 13,
+          "x": 68,
+          "y": 26.6
+        },
+        {
+          "number": 14,
+          "x": 49.4,
+          "y": 30.4
+        },
+        {
+          "number": 15,
+          "x": 166,
+          "y": 89.1
+        },
+        {
+          "number": 16,
+          "x": 208,
+          "y": 59.9
+        },
+        {
+          "number": 17,
+          "x": 216.4,
+          "y": 61
+        },
+        {
+          "number": 18,
+          "x": 236.6,
+          "y": 58.5
+        }
+      ],
       "circuitId": "46",
       "circuitName": "鈴鹿國際賽道",
       "circuitNameEn": "SUZUKA INTERNATIONAL RACING COURSE",
@@ -260,6 +506,103 @@
       "country": "UNITED STATES",
       "city": "Miami Gardens",
       "circuitShortName": "Miami",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 218.4,
+          "y": 92.2
+        },
+        {
+          "number": 2,
+          "x": 207.5,
+          "y": 109.2
+        },
+        {
+          "number": 3,
+          "x": 204.5,
+          "y": 127.1
+        },
+        {
+          "number": 4,
+          "x": 104.2,
+          "y": 107.4
+        },
+        {
+          "number": 5,
+          "x": 79.5,
+          "y": 119
+        },
+        {
+          "number": 6,
+          "x": 54.8,
+          "y": 104
+        },
+        {
+          "number": 7,
+          "x": 32,
+          "y": 116.7
+        },
+        {
+          "number": 8,
+          "x": 35.4,
+          "y": 134.2
+        },
+        {
+          "number": 9,
+          "x": 139.9,
+          "y": 138.5
+        },
+        {
+          "number": 10,
+          "x": 194.4,
+          "y": 151.5
+        },
+        {
+          "number": 11,
+          "x": 312.1,
+          "y": 106.4
+        },
+        {
+          "number": 12,
+          "x": 301.2,
+          "y": 88
+        },
+        {
+          "number": 13,
+          "x": 322.4,
+          "y": 77.6
+        },
+        {
+          "number": 14,
+          "x": 329.9,
+          "y": 65.3
+        },
+        {
+          "number": 15,
+          "x": 327.4,
+          "y": 62.5
+        },
+        {
+          "number": 16,
+          "x": 328.7,
+          "y": 44.7
+        },
+        {
+          "number": 17,
+          "x": 65.8,
+          "y": 36.6
+        },
+        {
+          "number": 18,
+          "x": 86,
+          "y": 51.8
+        },
+        {
+          "number": 19,
+          "x": 126.5,
+          "y": 42.6
+        }
+      ],
       "circuitId": "151",
       "circuitName": "邁阿密國際賽道",
       "circuitNameEn": "MIAMI INTERNATIONAL AUTODROME",
@@ -337,6 +680,78 @@
       "country": "CANADA",
       "city": "Montréal",
       "circuitShortName": "Montreal",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 198.4,
+          "y": 153.2
+        },
+        {
+          "number": 2,
+          "x": 202.3,
+          "y": 158.6
+        },
+        {
+          "number": 3,
+          "x": 180.2,
+          "y": 148.2
+        },
+        {
+          "number": 4,
+          "x": 180.2,
+          "y": 144.2
+        },
+        {
+          "number": 5,
+          "x": 169.8,
+          "y": 132.4
+        },
+        {
+          "number": 6,
+          "x": 167.9,
+          "y": 117
+        },
+        {
+          "number": 7,
+          "x": 162.2,
+          "y": 115.4
+        },
+        {
+          "number": 8,
+          "x": 162.2,
+          "y": 69.1
+        },
+        {
+          "number": 9,
+          "x": 166.8,
+          "y": 66
+        },
+        {
+          "number": 10,
+          "x": 169.9,
+          "y": 25
+        },
+        {
+          "number": 11,
+          "x": 172.2,
+          "y": 31.5
+        },
+        {
+          "number": 12,
+          "x": 181.8,
+          "y": 55.8
+        },
+        {
+          "number": 13,
+          "x": 193.3,
+          "y": 105.3
+        },
+        {
+          "number": 14,
+          "x": 192.2,
+          "y": 107.3
+        }
+      ],
       "circuitId": "23",
       "circuitName": "吉爾·維倫紐夫賽道",
       "circuitNameEn": "CIRCUIT GILLES-VILLENEUVE",
@@ -414,6 +829,103 @@
       "country": "MONACO",
       "city": "Monte Carlo",
       "circuitShortName": "Monte Carlo",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 131.5,
+          "y": 88.8
+        },
+        {
+          "number": 2,
+          "x": 184.4,
+          "y": 75.4
+        },
+        {
+          "number": 3,
+          "x": 203.6,
+          "y": 65.6
+        },
+        {
+          "number": 4,
+          "x": 196.9,
+          "y": 49.8
+        },
+        {
+          "number": 5,
+          "x": 215.6,
+          "y": 25
+        },
+        {
+          "number": 6,
+          "x": 224.4,
+          "y": 38.1
+        },
+        {
+          "number": 7,
+          "x": 221.3,
+          "y": 29
+        },
+        {
+          "number": 8,
+          "x": 231.8,
+          "y": 25.8
+        },
+        {
+          "number": 9,
+          "x": 219.8,
+          "y": 69.1
+        },
+        {
+          "number": 10,
+          "x": 177,
+          "y": 84.9
+        },
+        {
+          "number": 11,
+          "x": 171.1,
+          "y": 87.4
+        },
+        {
+          "number": 12,
+          "x": 139.5,
+          "y": 91.6
+        },
+        {
+          "number": 13,
+          "x": 134.6,
+          "y": 111.5
+        },
+        {
+          "number": 14,
+          "x": 137,
+          "y": 114.8
+        },
+        {
+          "number": 15,
+          "x": 140.4,
+          "y": 133.3
+        },
+        {
+          "number": 16,
+          "x": 138.7,
+          "y": 135.7
+        },
+        {
+          "number": 17,
+          "x": 140.8,
+          "y": 145.6
+        },
+        {
+          "number": 18,
+          "x": 152,
+          "y": 157.3
+        },
+        {
+          "number": 19,
+          "x": 140.9,
+          "y": 159.1
+        }
+      ],
       "circuitId": "monaco",
       "circuitName": "摩納哥賽道",
       "circuitNameEn": "CIRCUIT DE MONACO",
@@ -502,6 +1014,78 @@
       "country": "SPAIN",
       "city": "Barcelona",
       "circuitShortName": "Catalunya",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 166.4,
+          "y": 154.3
+        },
+        {
+          "number": 2,
+          "x": 157.4,
+          "y": 152.2
+        },
+        {
+          "number": 3,
+          "x": 130.4,
+          "y": 158.1
+        },
+        {
+          "number": 4,
+          "x": 151,
+          "y": 107.2
+        },
+        {
+          "number": 5,
+          "x": 149.6,
+          "y": 145
+        },
+        {
+          "number": 6,
+          "x": 168.5,
+          "y": 135
+        },
+        {
+          "number": 7,
+          "x": 178.2,
+          "y": 118.5
+        },
+        {
+          "number": 8,
+          "x": 171,
+          "y": 110.9
+        },
+        {
+          "number": 9,
+          "x": 162.9,
+          "y": 81.9
+        },
+        {
+          "number": 10,
+          "x": 219.2,
+          "y": 46.5
+        },
+        {
+          "number": 11,
+          "x": 204.2,
+          "y": 45
+        },
+        {
+          "number": 12,
+          "x": 192.7,
+          "y": 47.6
+        },
+        {
+          "number": 13,
+          "x": 208.8,
+          "y": 25.2
+        },
+        {
+          "number": 14,
+          "x": 236.1,
+          "y": 44.5
+        }
+      ],
       "circuitId": "15",
       "circuitName": "巴塞隆納加泰隆尼亞賽道",
       "circuitNameEn": "CIRCUIT DE BARCELONA-CATALUNYA",
@@ -579,6 +1163,58 @@
       "country": "AUSTRIA",
       "city": "Spielberg",
       "circuitShortName": "Spielberg",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 162,
+          "y": 159.5
+        },
+        {
+          "number": 2,
+          "x": 106.5,
+          "y": 67
+        },
+        {
+          "number": 3,
+          "x": 74.2,
+          "y": 28.7
+        },
+        {
+          "number": 4,
+          "x": 209.6,
+          "y": 41.8
+        },
+        {
+          "number": 5,
+          "x": 189.1,
+          "y": 62.8
+        },
+        {
+          "number": 6,
+          "x": 135.2,
+          "y": 65.2
+        },
+        {
+          "number": 7,
+          "x": 158.4,
+          "y": 107.3
+        },
+        {
+          "number": 8,
+          "x": 186.6,
+          "y": 88.6
+        },
+        {
+          "number": 9,
+          "x": 276.8,
+          "y": 90.3
+        },
+        {
+          "number": 10,
+          "x": 285.8,
+          "y": 120.4
+        }
+      ],
       "circuitId": "19",
       "circuitName": "紅牛賽道",
       "circuitNameEn": "RED BULL RING",
@@ -656,6 +1292,98 @@
       "country": "UNITED KINGDOM",
       "city": "Silverstone",
       "circuitShortName": "Silverstone",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 167.9,
+          "y": 92.5
+        },
+        {
+          "number": 2,
+          "x": 180.3,
+          "y": 92.8
+        },
+        {
+          "number": 3,
+          "x": 196.5,
+          "y": 81.6
+        },
+        {
+          "number": 4,
+          "x": 204,
+          "y": 90.7
+        },
+        {
+          "number": 5,
+          "x": 207.4,
+          "y": 77.1
+        },
+        {
+          "number": 6,
+          "x": 163.5,
+          "y": 42.3
+        },
+        {
+          "number": 7,
+          "x": 154.1,
+          "y": 53
+        },
+        {
+          "number": 8,
+          "x": 164.5,
+          "y": 30.9
+        },
+        {
+          "number": 9,
+          "x": 204.7,
+          "y": 26.3
+        },
+        {
+          "number": 10,
+          "x": 215.7,
+          "y": 66.8
+        },
+        {
+          "number": 11,
+          "x": 217.6,
+          "y": 73.6
+        },
+        {
+          "number": 12,
+          "x": 216.1,
+          "y": 84.9
+        },
+        {
+          "number": 13,
+          "x": 219.5,
+          "y": 95.1
+        },
+        {
+          "number": 14,
+          "x": 211.9,
+          "y": 103.1
+        },
+        {
+          "number": 15,
+          "x": 177.4,
+          "y": 159.9
+        },
+        {
+          "number": 16,
+          "x": 153.7,
+          "y": 135.5
+        },
+        {
+          "number": 17,
+          "x": 147.3,
+          "y": 136.7
+        },
+        {
+          "number": 18,
+          "x": 140.5,
+          "y": 128.6
+        }
+      ],
       "circuitId": "2",
       "circuitName": "銀石賽道",
       "circuitNameEn": "SILVERSTONE CIRCUIT",
@@ -733,6 +1461,103 @@
       "country": "BELGIUM",
       "city": "Spa-Francorchamps",
       "circuitShortName": "Spa-Francorchamps",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 151.8,
+          "y": 25.5
+        },
+        {
+          "number": 2,
+          "x": 186.7,
+          "y": 51.9
+        },
+        {
+          "number": 3,
+          "x": 192.2,
+          "y": 56.7
+        },
+        {
+          "number": 4,
+          "x": 193.8,
+          "y": 63
+        },
+        {
+          "number": 5,
+          "x": 221.9,
+          "y": 132
+        },
+        {
+          "number": 6,
+          "x": 218.8,
+          "y": 136.1
+        },
+        {
+          "number": 7,
+          "x": 219.7,
+          "y": 146.7
+        },
+        {
+          "number": 8,
+          "x": 198.7,
+          "y": 158.6
+        },
+        {
+          "number": 9,
+          "x": 207.5,
+          "y": 147.1
+        },
+        {
+          "number": 10,
+          "x": 197.9,
+          "y": 114.5
+        },
+        {
+          "number": 11,
+          "x": 183,
+          "y": 114.9
+        },
+        {
+          "number": 12,
+          "x": 171.9,
+          "y": 140.2
+        },
+        {
+          "number": 13,
+          "x": 162.1,
+          "y": 139.3
+        },
+        {
+          "number": 14,
+          "x": 150.1,
+          "y": 153.9
+        },
+        {
+          "number": 15,
+          "x": 138,
+          "y": 144.5
+        },
+        {
+          "number": 16,
+          "x": 169.3,
+          "y": 110.9
+        },
+        {
+          "number": 17,
+          "x": 175.8,
+          "y": 94.1
+        },
+        {
+          "number": 18,
+          "x": 167,
+          "y": 59.9
+        },
+        {
+          "number": 19,
+          "x": 170.5,
+          "y": 57.8
+        }
+      ],
       "circuitId": "7",
       "circuitName": "斯帕-弗朗科爾尚賽道",
       "circuitNameEn": "CIRCUIT DE SPA-FRANCORCHAMPS",
@@ -810,6 +1635,88 @@
       "country": "HUNGARY",
       "city": "Budapest",
       "circuitShortName": "Hungaroring",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 121.1,
+          "y": 98.2
+        },
+        {
+          "number": 1,
+          "x": 140.6,
+          "y": 101
+        },
+        {
+          "number": 2,
+          "x": 169.2,
+          "y": 117.8
+        },
+        {
+          "number": 3,
+          "x": 165.3,
+          "y": 99.1
+        },
+        {
+          "number": 4,
+          "x": 190.2,
+          "y": 52.7
+        },
+        {
+          "number": 5,
+          "x": 188.4,
+          "y": 27
+        },
+        {
+          "number": 6,
+          "x": 215.5,
+          "y": 46.2
+        },
+        {
+          "number": 7,
+          "x": 213.8,
+          "y": 50.7
+        },
+        {
+          "number": 8,
+          "x": 219.4,
+          "y": 68
+        },
+        {
+          "number": 9,
+          "x": 233.1,
+          "y": 73.8
+        },
+        {
+          "number": 10,
+          "x": 231.9,
+          "y": 95.1
+        },
+        {
+          "number": 11,
+          "x": 239.1,
+          "y": 115.2
+        },
+        {
+          "number": 12,
+          "x": 209,
+          "y": 146.7
+        },
+        {
+          "number": 12,
+          "x": 198.9,
+          "y": 137.1
+        },
+        {
+          "number": 13,
+          "x": 186.4,
+          "y": 133
+        },
+        {
+          "number": 14,
+          "x": 197.9,
+          "y": 158.3
+        }
+      ],
       "circuitId": "4",
       "circuitName": "匈牙利賽道",
       "circuitNameEn": "HUNGARORING",
@@ -887,6 +1794,78 @@
       "country": "NETHERLANDS",
       "city": "Zandvoort",
       "circuitShortName": "Zandvoort",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 150.7,
+          "y": 25.4
+        },
+        {
+          "number": 2,
+          "x": 146.2,
+          "y": 71.7
+        },
+        {
+          "number": 3,
+          "x": 129.4,
+          "y": 88.3
+        },
+        {
+          "number": 4,
+          "x": 161.6,
+          "y": 84.7
+        },
+        {
+          "number": 5,
+          "x": 191.5,
+          "y": 87.4
+        },
+        {
+          "number": 6,
+          "x": 214.9,
+          "y": 76.8
+        },
+        {
+          "number": 7,
+          "x": 258.3,
+          "y": 87.2
+        },
+        {
+          "number": 8,
+          "x": 236.7,
+          "y": 132
+        },
+        {
+          "number": 9,
+          "x": 206.8,
+          "y": 120.1
+        },
+        {
+          "number": 10,
+          "x": 238.6,
+          "y": 99.5
+        },
+        {
+          "number": 11,
+          "x": 150.3,
+          "y": 108.7
+        },
+        {
+          "number": 12,
+          "x": 138,
+          "y": 106.8
+        },
+        {
+          "number": 13,
+          "x": 142.5,
+          "y": 155.2
+        },
+        {
+          "number": 14,
+          "x": 103.2,
+          "y": 147.4
+        }
+      ],
       "circuitId": "55",
       "circuitName": "贊德沃特賽道",
       "circuitNameEn": "CIRCUIT ZANDVOORT",
@@ -964,6 +1943,63 @@
       "country": "ITALY",
       "city": "Monza",
       "circuitShortName": "Monza",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 146.7,
+          "y": 73.1
+        },
+        {
+          "number": 2,
+          "x": 149.3,
+          "y": 71.1
+        },
+        {
+          "number": 3,
+          "x": 154,
+          "y": 41
+        },
+        {
+          "number": 4,
+          "x": 192.6,
+          "y": 32.8
+        },
+        {
+          "number": 5,
+          "x": 194.6,
+          "y": 30.3
+        },
+        {
+          "number": 6,
+          "x": 215.9,
+          "y": 26
+        },
+        {
+          "number": 7,
+          "x": 218.5,
+          "y": 45.1
+        },
+        {
+          "number": 8,
+          "x": 166.2,
+          "y": 85.4
+        },
+        {
+          "number": 9,
+          "x": 165.6,
+          "y": 91.1
+        },
+        {
+          "number": 10,
+          "x": 162,
+          "y": 96.2
+        },
+        {
+          "number": 11,
+          "x": 149.9,
+          "y": 160
+        }
+      ],
       "circuitId": "39",
       "circuitName": "蒙札國家賽車場",
       "circuitNameEn": "AUTODROMO NAZIONALE MONZA",
@@ -1041,6 +2077,7 @@
       "country": "SPAIN",
       "city": "Madrid",
       "circuitShortName": "Madring",
+      "turnMarkers": [],
       "circuitId": "153",
       "circuitName": "馬德里賽道",
       "circuitNameEn": "MADRING",
@@ -1118,6 +2155,108 @@
       "country": "AZERBAIJAN",
       "city": "Baku",
       "circuitShortName": "Baku",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 273.6,
+          "y": 52.8
+        },
+        {
+          "number": 2,
+          "x": 261.7,
+          "y": 25
+        },
+        {
+          "number": 3,
+          "x": 189.4,
+          "y": 55.2
+        },
+        {
+          "number": 4,
+          "x": 195.8,
+          "y": 74.3
+        },
+        {
+          "number": 5,
+          "x": 169.7,
+          "y": 89.3
+        },
+        {
+          "number": 6,
+          "x": 170.7,
+          "y": 94.3
+        },
+        {
+          "number": 7,
+          "x": 142.5,
+          "y": 115.4
+        },
+        {
+          "number": 8,
+          "x": 136.2,
+          "y": 99
+        },
+        {
+          "number": 9,
+          "x": 134.4,
+          "y": 97.6
+        },
+        {
+          "number": 10,
+          "x": 131.8,
+          "y": 96.8
+        },
+        {
+          "number": 11,
+          "x": 127.6,
+          "y": 96.2
+        },
+        {
+          "number": 12,
+          "x": 125.6,
+          "y": 91.8
+        },
+        {
+          "number": 13,
+          "x": 92.7,
+          "y": 105.9
+        },
+        {
+          "number": 14,
+          "x": 86.3,
+          "y": 125.4
+        },
+        {
+          "number": 15,
+          "x": 86.7,
+          "y": 145.6
+        },
+        {
+          "number": 16,
+          "x": 115.7,
+          "y": 159.7
+        },
+        {
+          "number": 17,
+          "x": 124.3,
+          "y": 144.9
+        },
+        {
+          "number": 18,
+          "x": 139.6,
+          "y": 129.6
+        },
+        {
+          "number": 19,
+          "x": 144.2,
+          "y": 116.4
+        },
+        {
+          "number": 20,
+          "x": 166.5,
+          "y": 98.7
+        }
+      ],
       "circuitId": "144",
       "circuitName": "巴庫市街賽道",
       "circuitNameEn": "BAKU CITY CIRCUIT",
@@ -1195,6 +2334,7 @@
       "country": "BAHRAIN",
       "city": "Kuala Lumpur",
       "circuitShortName": "Kuala Lumpur",
+      "turnMarkers": [],
       "circuitId": "12",
       "circuitName": "吉隆坡賽道",
       "circuitNameEn": "KUALA LUMPUR CIRCUIT",
@@ -1272,6 +2412,103 @@
       "country": "SINGAPORE",
       "city": "Marina Bay",
       "circuitShortName": "Singapore",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 276.6,
+          "y": 34.2
+        },
+        {
+          "number": 2,
+          "x": 267.2,
+          "y": 30.5
+        },
+        {
+          "number": 3,
+          "x": 258.4,
+          "y": 25
+        },
+        {
+          "number": 4,
+          "x": 255.1,
+          "y": 44.9
+        },
+        {
+          "number": 5,
+          "x": 259.6,
+          "y": 82
+        },
+        {
+          "number": 6,
+          "x": 196.4,
+          "y": 79.7
+        },
+        {
+          "number": 7,
+          "x": 146.9,
+          "y": 54.2
+        },
+        {
+          "number": 8,
+          "x": 125.9,
+          "y": 78.2
+        },
+        {
+          "number": 9,
+          "x": 104.4,
+          "y": 61.7
+        },
+        {
+          "number": 10,
+          "x": 72,
+          "y": 114.7
+        },
+        {
+          "number": 11,
+          "x": 86.6,
+          "y": 131.5
+        },
+        {
+          "number": 12,
+          "x": 90.4,
+          "y": 142.8
+        },
+        {
+          "number": 13,
+          "x": 108.1,
+          "y": 160
+        },
+        {
+          "number": 14,
+          "x": 133.7,
+          "y": 85.2
+        },
+        {
+          "number": 15,
+          "x": 159.5,
+          "y": 105.7
+        },
+        {
+          "number": 16,
+          "x": 231.9,
+          "y": 112.6
+        },
+        {
+          "number": 17,
+          "x": 237,
+          "y": 122.4
+        },
+        {
+          "number": 18,
+          "x": 276,
+          "y": 126.3
+        },
+        {
+          "number": 19,
+          "x": 287.2,
+          "y": 114
+        }
+      ],
       "circuitId": "61",
       "circuitName": "濱海灣市街賽道",
       "circuitNameEn": "MARINA BAY STREET CIRCUIT",
@@ -1349,6 +2586,108 @@
       "country": "UNITED STATES",
       "city": "Austin",
       "circuitShortName": "Austin",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 144.4,
+          "y": 159.3
+        },
+        {
+          "number": 2,
+          "x": 140.1,
+          "y": 129.5
+        },
+        {
+          "number": 3,
+          "x": 165.6,
+          "y": 108.4
+        },
+        {
+          "number": 4,
+          "x": 171.4,
+          "y": 98.9
+        },
+        {
+          "number": 5,
+          "x": 181.2,
+          "y": 91.2
+        },
+        {
+          "number": 6,
+          "x": 188.4,
+          "y": 76.2
+        },
+        {
+          "number": 7,
+          "x": 215.6,
+          "y": 77.6
+        },
+        {
+          "number": 8,
+          "x": 230.9,
+          "y": 65.7
+        },
+        {
+          "number": 9,
+          "x": 241.1,
+          "y": 71.2
+        },
+        {
+          "number": 10,
+          "x": 266.8,
+          "y": 64.8
+        },
+        {
+          "number": 11,
+          "x": 296.2,
+          "y": 26.5
+        },
+        {
+          "number": 12,
+          "x": 148,
+          "y": 56.4
+        },
+        {
+          "number": 13,
+          "x": 159.8,
+          "y": 81.3
+        },
+        {
+          "number": 14,
+          "x": 151.3,
+          "y": 81.5
+        },
+        {
+          "number": 15,
+          "x": 133,
+          "y": 68.7
+        },
+        {
+          "number": 16,
+          "x": 143.7,
+          "y": 89.4
+        },
+        {
+          "number": 17,
+          "x": 138.9,
+          "y": 105
+        },
+        {
+          "number": 18,
+          "x": 122,
+          "y": 107.9
+        },
+        {
+          "number": 19,
+          "x": 96.9,
+          "y": 83.5
+        },
+        {
+          "number": 20,
+          "x": 63.6,
+          "y": 99.8
+        }
+      ],
       "circuitId": "9",
       "circuitName": "美洲賽道",
       "circuitNameEn": "CIRCUIT OF THE AMERICAS",
@@ -1426,6 +2765,93 @@
       "country": "MEXICO",
       "city": "Mexico City",
       "circuitShortName": "Mexico City",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 268.4,
+          "y": 49.9
+        },
+        {
+          "number": 2,
+          "x": 268.8,
+          "y": 59.2
+        },
+        {
+          "number": 3,
+          "x": 274.1,
+          "y": 64.9
+        },
+        {
+          "number": 4,
+          "x": 232.6,
+          "y": 144.2
+        },
+        {
+          "number": 5,
+          "x": 238.4,
+          "y": 150.7
+        },
+        {
+          "number": 6,
+          "x": 224.3,
+          "y": 159.7
+        },
+        {
+          "number": 7,
+          "x": 226.4,
+          "y": 117.6
+        },
+        {
+          "number": 8,
+          "x": 215.7,
+          "y": 107.5
+        },
+        {
+          "number": 9,
+          "x": 209.9,
+          "y": 99.6
+        },
+        {
+          "number": 10,
+          "x": 187,
+          "y": 93.2
+        },
+        {
+          "number": 11,
+          "x": 180.4,
+          "y": 81.6
+        },
+        {
+          "number": 12,
+          "x": 111.5,
+          "y": 62.4
+        },
+        {
+          "number": 13,
+          "x": 107,
+          "y": 40.8
+        },
+        {
+          "number": 14,
+          "x": 99.4,
+          "y": 44
+        },
+        {
+          "number": 15,
+          "x": 93.7,
+          "y": 43.2
+        },
+        {
+          "number": 16,
+          "x": 86.1,
+          "y": 40.5
+        },
+        {
+          "number": 17,
+          "x": 92.6,
+          "y": 27.4
+        }
+      ],
       "circuitId": "65",
       "circuitName": "羅德里格斯兄弟賽道",
       "circuitNameEn": "AUTÓDROMO HERMANOS RODRÍGUEZ",
@@ -1503,6 +2929,83 @@
       "country": "BRAZIL",
       "city": "São Paulo",
       "circuitShortName": "Interlagos",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 160.2,
+          "y": 160.1
+        },
+        {
+          "number": 2,
+          "x": 171.2,
+          "y": 154.4
+        },
+        {
+          "number": 3,
+          "x": 194.2,
+          "y": 155.1
+        },
+        {
+          "number": 4,
+          "x": 221.4,
+          "y": 63.3
+        },
+        {
+          "number": 5,
+          "x": 201.9,
+          "y": 58.8
+        },
+        {
+          "number": 6,
+          "x": 165,
+          "y": 101
+        },
+        {
+          "number": 7,
+          "x": 148.9,
+          "y": 97.7
+        },
+        {
+          "number": 8,
+          "x": 145.5,
+          "y": 77.9
+        },
+        {
+          "number": 9,
+          "x": 160.3,
+          "y": 78.6
+        },
+        {
+          "number": 10,
+          "x": 151.3,
+          "y": 46.1
+        },
+        {
+          "number": 11,
+          "x": 173.5,
+          "y": 58.7
+        },
+        {
+          "number": 12,
+          "x": 193.1,
+          "y": 30.2
+        },
+        {
+          "number": 13,
+          "x": 180,
+          "y": 25.1
+        },
+        {
+          "number": 14,
+          "x": 149.9,
+          "y": 37.3
+        },
+        {
+          "number": 15,
+          "x": 137.7,
+          "y": 86.8
+        }
+      ],
       "circuitId": "14",
       "circuitName": "若澤·卡洛斯·佩斯賽道",
       "circuitNameEn": "AUTÓDROMO JOSÉ CARLOS PACE",
@@ -1580,6 +3083,93 @@
       "country": "UNITED STATES",
       "city": "Las Vegas",
       "circuitShortName": "Las Vegas",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 219.6,
+          "y": 137.2
+        },
+        {
+          "number": 2,
+          "x": 214.3,
+          "y": 134.4
+        },
+        {
+          "number": 3,
+          "x": 203.1,
+          "y": 139.7
+        },
+        {
+          "number": 4,
+          "x": 197.6,
+          "y": 134
+        },
+        {
+          "number": 5,
+          "x": 196,
+          "y": 75
+        },
+        {
+          "number": 6,
+          "x": 213.5,
+          "y": 72.3
+        },
+        {
+          "number": 7,
+          "x": 219.2,
+          "y": 60
+        },
+        {
+          "number": 8,
+          "x": 216.3,
+          "y": 57.9
+        },
+        {
+          "number": 9,
+          "x": 217.8,
+          "y": 49.8
+        },
+        {
+          "number": 10,
+          "x": 185,
+          "y": 45.7
+        },
+        {
+          "number": 11,
+          "x": 175.3,
+          "y": 30.4
+        },
+        {
+          "number": 12,
+          "x": 160.9,
+          "y": 25.4
+        },
+        {
+          "number": 13,
+          "x": 141.2,
+          "y": 73.9
+        },
+        {
+          "number": 14,
+          "x": 140.4,
+          "y": 155.2
+        },
+        {
+          "number": 15,
+          "x": 143.9,
+          "y": 157.1
+        },
+        {
+          "number": 16,
+          "x": 147.2,
+          "y": 159.4
+        },
+        {
+          "number": 17,
+          "x": 199.2,
+          "y": 158.7
+        }
+      ],
       "circuitId": "152",
       "circuitName": "拉斯維加斯市街賽道",
       "circuitNameEn": "LAS VEGAS STRIP CIRCUIT",
@@ -1657,6 +3247,88 @@
       "country": "QATAR",
       "city": "Lusail",
       "circuitShortName": "Lusail",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 125.8,
+          "y": 63.5
+        },
+        {
+          "number": 2,
+          "x": 149.8,
+          "y": 71.3
+        },
+        {
+          "number": 3,
+          "x": 152.8,
+          "y": 51.7
+        },
+        {
+          "number": 4,
+          "x": 179.3,
+          "y": 25.1
+        },
+        {
+          "number": 5,
+          "x": 188.8,
+          "y": 34.8
+        },
+        {
+          "number": 6,
+          "x": 175.8,
+          "y": 57.4
+        },
+        {
+          "number": 7,
+          "x": 209,
+          "y": 51
+        },
+        {
+          "number": 8,
+          "x": 201.3,
+          "y": 65.7
+        },
+        {
+          "number": 9,
+          "x": 197.1,
+          "y": 76
+        },
+        {
+          "number": 10,
+          "x": 178.6,
+          "y": 84.6
+        },
+        {
+          "number": 11,
+          "x": 200.4,
+          "y": 99.3
+        },
+        {
+          "number": 12,
+          "x": 228.4,
+          "y": 98
+        },
+        {
+          "number": 13,
+          "x": 237.7,
+          "y": 113.1
+        },
+        {
+          "number": 14,
+          "x": 227.6,
+          "y": 128.2
+        },
+        {
+          "number": 15,
+          "x": 200.9,
+          "y": 124.7
+        },
+        {
+          "number": 16,
+          "x": 177.2,
+          "y": 159.8
+        }
+      ],
       "circuitId": "150",
       "circuitName": "盧賽爾國際賽道",
       "circuitNameEn": "LUSAIL INTERNATIONAL CIRCUIT",
@@ -1734,6 +3406,88 @@
       "country": "UNITED ARAB EMIRATES",
       "city": "Yas Marina",
       "circuitShortName": "Yas Marina Circuit",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 199.6,
+          "y": 96.6
+        },
+        {
+          "number": 2,
+          "x": 196.1,
+          "y": 78.5
+        },
+        {
+          "number": 3,
+          "x": 183.1,
+          "y": 69.3
+        },
+        {
+          "number": 4,
+          "x": 184.5,
+          "y": 54.3
+        },
+        {
+          "number": 5,
+          "x": 180.2,
+          "y": 25
+        },
+        {
+          "number": 6,
+          "x": 148.7,
+          "y": 112.7
+        },
+        {
+          "number": 7,
+          "x": 153.2,
+          "y": 113.2
+        },
+        {
+          "number": 8,
+          "x": 159.2,
+          "y": 127.8
+        },
+        {
+          "number": 9,
+          "x": 211.3,
+          "y": 156.7
+        },
+        {
+          "number": 10,
+          "x": 190.4,
+          "y": 146.3
+        },
+        {
+          "number": 11,
+          "x": 179.9,
+          "y": 139.8
+        },
+        {
+          "number": 12,
+          "x": 178.6,
+          "y": 129.9
+        },
+        {
+          "number": 13,
+          "x": 186.4,
+          "y": 127.5
+        },
+        {
+          "number": 14,
+          "x": 185.6,
+          "y": 118.9
+        },
+        {
+          "number": 15,
+          "x": 165.1,
+          "y": 119.5
+        },
+        {
+          "number": 16,
+          "x": 157.2,
+          "y": 104.3
+        }
+      ],
       "circuitId": "yas-marina",
       "circuitName": "亞斯碼頭賽道",
       "circuitNameEn": "YAS MARINA CIRCUIT",
@@ -1891,6 +3645,83 @@
       "country": "BAHRAIN",
       "city": "Bahrain",
       "circuitShortName": "Sakhir",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 141.1,
+          "y": 25.2
+        },
+        {
+          "number": 2,
+          "x": 149.9,
+          "y": 30.3
+        },
+        {
+          "number": 3,
+          "x": 162.4,
+          "y": 28.2
+        },
+        {
+          "number": 4,
+          "x": 225.9,
+          "y": 42.7
+        },
+        {
+          "number": 5,
+          "x": 206.9,
+          "y": 64.7
+        },
+        {
+          "number": 6,
+          "x": 199.6,
+          "y": 72.1
+        },
+        {
+          "number": 7,
+          "x": 189.3,
+          "y": 72.8
+        },
+        {
+          "number": 8,
+          "x": 169,
+          "y": 92.1
+        },
+        {
+          "number": 9,
+          "x": 171.5,
+          "y": 52.3
+        },
+        {
+          "number": 10,
+          "x": 164.5,
+          "y": 44.8
+        },
+        {
+          "number": 11,
+          "x": 164.8,
+          "y": 127.7
+        },
+        {
+          "number": 12,
+          "x": 197.3,
+          "y": 101.8
+        },
+        {
+          "number": 13,
+          "x": 216.5,
+          "y": 115
+        },
+        {
+          "number": 14,
+          "x": 138.9,
+          "y": 159.7
+        },
+        {
+          "number": 15,
+          "x": 134.3,
+          "y": 152.1
+        }
+      ],
       "circuitId": "bahrain-international",
       "circuitName": "巴林國際賽道",
       "circuitNameEn": "BAHRAIN INTERNATIONAL CIRCUIT",
@@ -1975,6 +3806,143 @@
       "country": "SAUDI ARABIA",
       "city": "Jeddah",
       "circuitShortName": "Jeddah",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 179.9,
+          "y": 108.8
+        },
+        {
+          "number": 2,
+          "x": 177.2,
+          "y": 108.5
+        },
+        {
+          "number": 3,
+          "x": 177.8,
+          "y": 101.7
+        },
+        {
+          "number": 4,
+          "x": 175.9,
+          "y": 87
+        },
+        {
+          "number": 5,
+          "x": 172,
+          "y": 83.7
+        },
+        {
+          "number": 6,
+          "x": 173.1,
+          "y": 76.6
+        },
+        {
+          "number": 7,
+          "x": 172.5,
+          "y": 71
+        },
+        {
+          "number": 8,
+          "x": 170,
+          "y": 68.5
+        },
+        {
+          "number": 9,
+          "x": 170.3,
+          "y": 61.1
+        },
+        {
+          "number": 10,
+          "x": 174.3,
+          "y": 58.1
+        },
+        {
+          "number": 11,
+          "x": 175.5,
+          "y": 53.3
+        },
+        {
+          "number": 12,
+          "x": 176.6,
+          "y": 49
+        },
+        {
+          "number": 13,
+          "x": 173,
+          "y": 25
+        },
+        {
+          "number": 14,
+          "x": 173.9,
+          "y": 38.9
+        },
+        {
+          "number": 15,
+          "x": 171.9,
+          "y": 48.6
+        },
+        {
+          "number": 16,
+          "x": 170.1,
+          "y": 54.6
+        },
+        {
+          "number": 17,
+          "x": 166.2,
+          "y": 57.3
+        },
+        {
+          "number": 18,
+          "x": 166.8,
+          "y": 68.1
+        },
+        {
+          "number": 19,
+          "x": 169.6,
+          "y": 77.3
+        },
+        {
+          "number": 20,
+          "x": 171.3,
+          "y": 87.4
+        },
+        {
+          "number": 21,
+          "x": 175.1,
+          "y": 96.4
+        },
+        {
+          "number": 22,
+          "x": 174.9,
+          "y": 108.3
+        },
+        {
+          "number": 23,
+          "x": 177.4,
+          "y": 111.8
+        },
+        {
+          "number": 24,
+          "x": 178.9,
+          "y": 118.4
+        },
+        {
+          "number": 25,
+          "x": 174.2,
+          "y": 131.8
+        },
+        {
+          "number": 26,
+          "x": 179,
+          "y": 148.7
+        },
+        {
+          "number": 27,
+          "x": 193.6,
+          "y": 159.6
+        }
+      ],
       "circuitId": "149",
       "circuitName": "吉達濱海賽道",
       "circuitNameEn": "JEDDAH CORNICHE CIRCUIT",
@@ -2052,6 +4020,78 @@
       "country": "AUSTRALIA",
       "city": "Melbourne",
       "circuitShortName": "Melbourne",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 150.6,
+          "y": 107.7
+        },
+        {
+          "number": 2,
+          "x": 151.3,
+          "y": 101.5
+        },
+        {
+          "number": 3,
+          "x": 123.1,
+          "y": 61.9
+        },
+        {
+          "number": 4,
+          "x": 133.3,
+          "y": 57.2
+        },
+        {
+          "number": 5,
+          "x": 133.4,
+          "y": 41.9
+        },
+        {
+          "number": 6,
+          "x": 161.2,
+          "y": 25
+        },
+        {
+          "number": 7,
+          "x": 168.8,
+          "y": 28.6
+        },
+        {
+          "number": 8,
+          "x": 182.8,
+          "y": 35
+        },
+        {
+          "number": 9,
+          "x": 200.9,
+          "y": 110.7
+        },
+        {
+          "number": 10,
+          "x": 209.7,
+          "y": 110.3
+        },
+        {
+          "number": 11,
+          "x": 236.9,
+          "y": 154.5
+        },
+        {
+          "number": 12,
+          "x": 217.8,
+          "y": 159.8
+        },
+        {
+          "number": 13,
+          "x": 206.7,
+          "y": 145.1
+        },
+        {
+          "number": 14,
+          "x": 196.7,
+          "y": 151.4
+        }
+      ],
       "circuitId": "10",
       "circuitName": "墨爾本大獎賽賽道",
       "circuitNameEn": "MELBOURNE GRAND PRIX CIRCUIT",
@@ -2129,6 +4169,98 @@
       "country": "JAPAN",
       "city": "Suzuka",
       "circuitShortName": "Suzuka",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 311.5,
+          "y": 147.2
+        },
+        {
+          "number": 2,
+          "x": 304.2,
+          "y": 159.7
+        },
+        {
+          "number": 3,
+          "x": 282.4,
+          "y": 138.2
+        },
+        {
+          "number": 4,
+          "x": 266.2,
+          "y": 132.9
+        },
+        {
+          "number": 5,
+          "x": 257,
+          "y": 115.1
+        },
+        {
+          "number": 6,
+          "x": 236.8,
+          "y": 108.5
+        },
+        {
+          "number": 7,
+          "x": 224,
+          "y": 73.7
+        },
+        {
+          "number": 8,
+          "x": 179.8,
+          "y": 97.7
+        },
+        {
+          "number": 9,
+          "x": 159.6,
+          "y": 100.5
+        },
+        {
+          "number": 10,
+          "x": 149.3,
+          "y": 60.8
+        },
+        {
+          "number": 11,
+          "x": 152.8,
+          "y": 41.8
+        },
+        {
+          "number": 12,
+          "x": 131.7,
+          "y": 65.2
+        },
+        {
+          "number": 13,
+          "x": 68,
+          "y": 26.6
+        },
+        {
+          "number": 14,
+          "x": 49.4,
+          "y": 30.4
+        },
+        {
+          "number": 15,
+          "x": 166,
+          "y": 89.1
+        },
+        {
+          "number": 16,
+          "x": 208,
+          "y": 59.9
+        },
+        {
+          "number": 17,
+          "x": 216.4,
+          "y": 61
+        },
+        {
+          "number": 18,
+          "x": 236.6,
+          "y": 58.5
+        }
+      ],
       "circuitId": "46",
       "circuitName": "鈴鹿國際賽道",
       "circuitNameEn": "SUZUKA INTERNATIONAL RACING COURSE",
@@ -2206,6 +4338,88 @@
       "country": "CHINA",
       "city": "Shanghai",
       "circuitShortName": "Shanghai",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 122.6,
+          "y": 144.8
+        },
+        {
+          "number": 2,
+          "x": 124,
+          "y": 127
+        },
+        {
+          "number": 3,
+          "x": 131.1,
+          "y": 140.3
+        },
+        {
+          "number": 4,
+          "x": 136.9,
+          "y": 127.3
+        },
+        {
+          "number": 5,
+          "x": 113,
+          "y": 98.4
+        },
+        {
+          "number": 6,
+          "x": 105.8,
+          "y": 69
+        },
+        {
+          "number": 7,
+          "x": 144.4,
+          "y": 107.1
+        },
+        {
+          "number": 8,
+          "x": 170.4,
+          "y": 83.8
+        },
+        {
+          "number": 9,
+          "x": 185.9,
+          "y": 99.7
+        },
+        {
+          "number": 10,
+          "x": 195.5,
+          "y": 90.2
+        },
+        {
+          "number": 11,
+          "x": 165.4,
+          "y": 39.2
+        },
+        {
+          "number": 12,
+          "x": 156.9,
+          "y": 44.5
+        },
+        {
+          "number": 13,
+          "x": 158.7,
+          "y": 25.3
+        },
+        {
+          "number": 14,
+          "x": 255.7,
+          "y": 159.6
+        },
+        {
+          "number": 15,
+          "x": 246.9,
+          "y": 155.6
+        },
+        {
+          "number": 16,
+          "x": 225.1,
+          "y": 126.1
+        }
+      ],
       "circuitId": "49",
       "circuitName": "上海國際賽車場",
       "circuitNameEn": "SHANGHAI INTERNATIONAL CIRCUIT",
@@ -2283,6 +4497,103 @@
       "country": "UNITED STATES",
       "city": "Miami Gardens",
       "circuitShortName": "Miami",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 218.4,
+          "y": 92.2
+        },
+        {
+          "number": 2,
+          "x": 207.5,
+          "y": 109.2
+        },
+        {
+          "number": 3,
+          "x": 204.5,
+          "y": 127.1
+        },
+        {
+          "number": 4,
+          "x": 104.2,
+          "y": 107.4
+        },
+        {
+          "number": 5,
+          "x": 79.5,
+          "y": 119
+        },
+        {
+          "number": 6,
+          "x": 54.8,
+          "y": 104
+        },
+        {
+          "number": 7,
+          "x": 32,
+          "y": 116.7
+        },
+        {
+          "number": 8,
+          "x": 35.4,
+          "y": 134.2
+        },
+        {
+          "number": 9,
+          "x": 139.9,
+          "y": 138.5
+        },
+        {
+          "number": 10,
+          "x": 194.4,
+          "y": 151.5
+        },
+        {
+          "number": 11,
+          "x": 312.1,
+          "y": 106.4
+        },
+        {
+          "number": 12,
+          "x": 301.2,
+          "y": 88
+        },
+        {
+          "number": 13,
+          "x": 322.4,
+          "y": 77.6
+        },
+        {
+          "number": 14,
+          "x": 329.9,
+          "y": 65.3
+        },
+        {
+          "number": 15,
+          "x": 327.4,
+          "y": 62.5
+        },
+        {
+          "number": 16,
+          "x": 328.7,
+          "y": 44.7
+        },
+        {
+          "number": 17,
+          "x": 65.8,
+          "y": 36.6
+        },
+        {
+          "number": 18,
+          "x": 86,
+          "y": 51.8
+        },
+        {
+          "number": 19,
+          "x": 126.5,
+          "y": 42.6
+        }
+      ],
       "circuitId": "151",
       "circuitName": "邁阿密國際賽道",
       "circuitNameEn": "MIAMI INTERNATIONAL AUTODROME",
@@ -2360,6 +4671,78 @@
       "country": "CANADA",
       "city": "Montréal",
       "circuitShortName": "Montreal",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 198.4,
+          "y": 153.2
+        },
+        {
+          "number": 2,
+          "x": 202.3,
+          "y": 158.6
+        },
+        {
+          "number": 3,
+          "x": 180.2,
+          "y": 148.2
+        },
+        {
+          "number": 4,
+          "x": 180.2,
+          "y": 144.2
+        },
+        {
+          "number": 5,
+          "x": 169.8,
+          "y": 132.4
+        },
+        {
+          "number": 6,
+          "x": 167.9,
+          "y": 117
+        },
+        {
+          "number": 7,
+          "x": 162.2,
+          "y": 115.4
+        },
+        {
+          "number": 8,
+          "x": 162.2,
+          "y": 69.1
+        },
+        {
+          "number": 9,
+          "x": 166.8,
+          "y": 66
+        },
+        {
+          "number": 10,
+          "x": 169.9,
+          "y": 25
+        },
+        {
+          "number": 11,
+          "x": 172.2,
+          "y": 31.5
+        },
+        {
+          "number": 12,
+          "x": 181.8,
+          "y": 55.8
+        },
+        {
+          "number": 13,
+          "x": 193.3,
+          "y": 105.3
+        },
+        {
+          "number": 14,
+          "x": 192.2,
+          "y": 107.3
+        }
+      ],
       "circuitId": "23",
       "circuitName": "吉爾·維倫紐夫賽道",
       "circuitNameEn": "CIRCUIT GILLES-VILLENEUVE",
@@ -2437,6 +4820,103 @@
       "country": "MONACO",
       "city": "Monte Carlo",
       "circuitShortName": "Monte Carlo",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 131.5,
+          "y": 88.8
+        },
+        {
+          "number": 2,
+          "x": 184.4,
+          "y": 75.4
+        },
+        {
+          "number": 3,
+          "x": 203.6,
+          "y": 65.6
+        },
+        {
+          "number": 4,
+          "x": 196.9,
+          "y": 49.8
+        },
+        {
+          "number": 5,
+          "x": 215.6,
+          "y": 25
+        },
+        {
+          "number": 6,
+          "x": 224.4,
+          "y": 38.1
+        },
+        {
+          "number": 7,
+          "x": 221.3,
+          "y": 29
+        },
+        {
+          "number": 8,
+          "x": 231.8,
+          "y": 25.8
+        },
+        {
+          "number": 9,
+          "x": 219.8,
+          "y": 69.1
+        },
+        {
+          "number": 10,
+          "x": 177,
+          "y": 84.9
+        },
+        {
+          "number": 11,
+          "x": 171.1,
+          "y": 87.4
+        },
+        {
+          "number": 12,
+          "x": 139.5,
+          "y": 91.6
+        },
+        {
+          "number": 13,
+          "x": 134.6,
+          "y": 111.5
+        },
+        {
+          "number": 14,
+          "x": 137,
+          "y": 114.8
+        },
+        {
+          "number": 15,
+          "x": 140.4,
+          "y": 133.3
+        },
+        {
+          "number": 16,
+          "x": 138.7,
+          "y": 135.7
+        },
+        {
+          "number": 17,
+          "x": 140.8,
+          "y": 145.6
+        },
+        {
+          "number": 18,
+          "x": 152,
+          "y": 157.3
+        },
+        {
+          "number": 19,
+          "x": 140.9,
+          "y": 159.1
+        }
+      ],
       "circuitId": "22",
       "circuitName": "摩納哥賽道",
       "circuitNameEn": "CIRCUIT DE MONACO",
@@ -2514,6 +4994,83 @@
       "country": "PORTUGAL",
       "city": "Portimão",
       "circuitShortName": "Algarve International Circuit",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 140.9,
+          "y": 35.5
+        },
+        {
+          "number": 2,
+          "x": 156.1,
+          "y": 25.2
+        },
+        {
+          "number": 3,
+          "x": 172.4,
+          "y": 30.5
+        },
+        {
+          "number": 4,
+          "x": 160.6,
+          "y": 42.4
+        },
+        {
+          "number": 5,
+          "x": 180.6,
+          "y": 105
+        },
+        {
+          "number": 6,
+          "x": 183.1,
+          "y": 78.6
+        },
+        {
+          "number": 7,
+          "x": 173.5,
+          "y": 53.5
+        },
+        {
+          "number": 8,
+          "x": 186,
+          "y": 42.9
+        },
+        {
+          "number": 9,
+          "x": 193.1,
+          "y": 81.2
+        },
+        {
+          "number": 10,
+          "x": 217.9,
+          "y": 98.2
+        },
+        {
+          "number": 11,
+          "x": 219.1,
+          "y": 105.8
+        },
+        {
+          "number": 12,
+          "x": 196.9,
+          "y": 116.6
+        },
+        {
+          "number": 13,
+          "x": 191.5,
+          "y": 138.3
+        },
+        {
+          "number": 14,
+          "x": 211,
+          "y": 124.7
+        },
+        {
+          "number": 15,
+          "x": 190.3,
+          "y": 160
+        }
+      ],
       "circuitId": "147",
       "circuitName": "阿爾加維國際賽道",
       "circuitNameEn": "ALGARVE INTERNATIONAL CIRCUIT",
@@ -2591,6 +5148,98 @@
       "country": "UNITED KINGDOM",
       "city": "Silverstone",
       "circuitShortName": "Silverstone",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 167.9,
+          "y": 92.5
+        },
+        {
+          "number": 2,
+          "x": 180.3,
+          "y": 92.8
+        },
+        {
+          "number": 3,
+          "x": 196.5,
+          "y": 81.6
+        },
+        {
+          "number": 4,
+          "x": 204,
+          "y": 90.7
+        },
+        {
+          "number": 5,
+          "x": 207.4,
+          "y": 77.1
+        },
+        {
+          "number": 6,
+          "x": 163.5,
+          "y": 42.3
+        },
+        {
+          "number": 7,
+          "x": 154.1,
+          "y": 53
+        },
+        {
+          "number": 8,
+          "x": 164.5,
+          "y": 30.9
+        },
+        {
+          "number": 9,
+          "x": 204.7,
+          "y": 26.3
+        },
+        {
+          "number": 10,
+          "x": 215.7,
+          "y": 66.8
+        },
+        {
+          "number": 11,
+          "x": 217.6,
+          "y": 73.6
+        },
+        {
+          "number": 12,
+          "x": 216.1,
+          "y": 84.9
+        },
+        {
+          "number": 13,
+          "x": 219.5,
+          "y": 95.1
+        },
+        {
+          "number": 14,
+          "x": 211.9,
+          "y": 103.1
+        },
+        {
+          "number": 15,
+          "x": 177.4,
+          "y": 159.9
+        },
+        {
+          "number": 16,
+          "x": 153.7,
+          "y": 135.5
+        },
+        {
+          "number": 17,
+          "x": 147.3,
+          "y": 136.7
+        },
+        {
+          "number": 18,
+          "x": 140.5,
+          "y": 128.6
+        }
+      ],
       "circuitId": "2",
       "circuitName": "銀石賽道",
       "circuitNameEn": "SILVERSTONE CIRCUIT",
@@ -2668,6 +5317,58 @@
       "country": "AUSTRIA",
       "city": "Spielberg",
       "circuitShortName": "Spielberg",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 162,
+          "y": 159.5
+        },
+        {
+          "number": 2,
+          "x": 106.5,
+          "y": 67
+        },
+        {
+          "number": 3,
+          "x": 74.2,
+          "y": 28.7
+        },
+        {
+          "number": 4,
+          "x": 209.6,
+          "y": 41.8
+        },
+        {
+          "number": 5,
+          "x": 189.1,
+          "y": 62.8
+        },
+        {
+          "number": 6,
+          "x": 135.2,
+          "y": 65.2
+        },
+        {
+          "number": 7,
+          "x": 158.4,
+          "y": 107.3
+        },
+        {
+          "number": 8,
+          "x": 186.6,
+          "y": 88.6
+        },
+        {
+          "number": 9,
+          "x": 276.8,
+          "y": 90.3
+        },
+        {
+          "number": 10,
+          "x": 285.8,
+          "y": 120.4
+        }
+      ],
       "circuitId": "19",
       "circuitName": "紅牛賽道",
       "circuitNameEn": "RED BULL RING",
@@ -2745,6 +5446,103 @@
       "country": "BELGIUM",
       "city": "Spa-Francorchamps",
       "circuitShortName": "Spa-Francorchamps",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 151.8,
+          "y": 25.5
+        },
+        {
+          "number": 2,
+          "x": 186.7,
+          "y": 51.9
+        },
+        {
+          "number": 3,
+          "x": 192.2,
+          "y": 56.7
+        },
+        {
+          "number": 4,
+          "x": 193.8,
+          "y": 63
+        },
+        {
+          "number": 5,
+          "x": 221.9,
+          "y": 132
+        },
+        {
+          "number": 6,
+          "x": 218.8,
+          "y": 136.1
+        },
+        {
+          "number": 7,
+          "x": 219.7,
+          "y": 146.7
+        },
+        {
+          "number": 8,
+          "x": 198.7,
+          "y": 158.6
+        },
+        {
+          "number": 9,
+          "x": 207.5,
+          "y": 147.1
+        },
+        {
+          "number": 10,
+          "x": 197.9,
+          "y": 114.5
+        },
+        {
+          "number": 11,
+          "x": 183,
+          "y": 114.9
+        },
+        {
+          "number": 12,
+          "x": 171.9,
+          "y": 140.2
+        },
+        {
+          "number": 13,
+          "x": 162.1,
+          "y": 139.3
+        },
+        {
+          "number": 14,
+          "x": 150.1,
+          "y": 153.9
+        },
+        {
+          "number": 15,
+          "x": 138,
+          "y": 144.5
+        },
+        {
+          "number": 16,
+          "x": 169.3,
+          "y": 110.9
+        },
+        {
+          "number": 17,
+          "x": 175.8,
+          "y": 94.1
+        },
+        {
+          "number": 18,
+          "x": 167,
+          "y": 59.9
+        },
+        {
+          "number": 19,
+          "x": 170.5,
+          "y": 57.8
+        }
+      ],
       "circuitId": "7",
       "circuitName": "斯帕-弗朗科爾尚賽道",
       "circuitNameEn": "CIRCUIT DE SPA-FRANCORCHAMPS",
@@ -2822,6 +5620,88 @@
       "country": "HUNGARY",
       "city": "Budapest",
       "circuitShortName": "Hungaroring",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 121.1,
+          "y": 98.2
+        },
+        {
+          "number": 1,
+          "x": 140.6,
+          "y": 101
+        },
+        {
+          "number": 2,
+          "x": 169.2,
+          "y": 117.8
+        },
+        {
+          "number": 3,
+          "x": 165.3,
+          "y": 99.1
+        },
+        {
+          "number": 4,
+          "x": 190.2,
+          "y": 52.7
+        },
+        {
+          "number": 5,
+          "x": 188.4,
+          "y": 27
+        },
+        {
+          "number": 6,
+          "x": 215.5,
+          "y": 46.2
+        },
+        {
+          "number": 7,
+          "x": 213.8,
+          "y": 50.7
+        },
+        {
+          "number": 8,
+          "x": 219.4,
+          "y": 68
+        },
+        {
+          "number": 9,
+          "x": 233.1,
+          "y": 73.8
+        },
+        {
+          "number": 10,
+          "x": 231.9,
+          "y": 95.1
+        },
+        {
+          "number": 11,
+          "x": 239.1,
+          "y": 115.2
+        },
+        {
+          "number": 12,
+          "x": 209,
+          "y": 146.7
+        },
+        {
+          "number": 12,
+          "x": 198.9,
+          "y": 137.1
+        },
+        {
+          "number": 13,
+          "x": 186.4,
+          "y": 133
+        },
+        {
+          "number": 14,
+          "x": 197.9,
+          "y": 158.3
+        }
+      ],
       "circuitId": "4",
       "circuitName": "匈牙利賽道",
       "circuitNameEn": "HUNGARORING",
@@ -2899,6 +5779,63 @@
       "country": "ITALY",
       "city": "Monza",
       "circuitShortName": "Monza",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 146.7,
+          "y": 73.1
+        },
+        {
+          "number": 2,
+          "x": 149.3,
+          "y": 71.1
+        },
+        {
+          "number": 3,
+          "x": 154,
+          "y": 41
+        },
+        {
+          "number": 4,
+          "x": 192.6,
+          "y": 32.8
+        },
+        {
+          "number": 5,
+          "x": 194.6,
+          "y": 30.3
+        },
+        {
+          "number": 6,
+          "x": 215.9,
+          "y": 26
+        },
+        {
+          "number": 7,
+          "x": 218.5,
+          "y": 45.1
+        },
+        {
+          "number": 8,
+          "x": 166.2,
+          "y": 85.4
+        },
+        {
+          "number": 9,
+          "x": 165.6,
+          "y": 91.1
+        },
+        {
+          "number": 10,
+          "x": 162,
+          "y": 96.2
+        },
+        {
+          "number": 11,
+          "x": 149.9,
+          "y": 160
+        }
+      ],
       "circuitId": "39",
       "circuitName": "蒙札國家賽車場",
       "circuitNameEn": "AUTODROMO NAZIONALE MONZA",
@@ -2976,6 +5913,7 @@
       "country": "SPAIN",
       "city": "Madrid",
       "circuitShortName": "Madring",
+      "turnMarkers": [],
       "circuitId": "153",
       "circuitName": "馬德里賽道",
       "circuitNameEn": "MADRING",
@@ -3053,6 +5991,108 @@
       "country": "AZERBAIJAN",
       "city": "Baku",
       "circuitShortName": "Baku",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 273.6,
+          "y": 52.8
+        },
+        {
+          "number": 2,
+          "x": 261.7,
+          "y": 25
+        },
+        {
+          "number": 3,
+          "x": 189.4,
+          "y": 55.2
+        },
+        {
+          "number": 4,
+          "x": 195.8,
+          "y": 74.3
+        },
+        {
+          "number": 5,
+          "x": 169.7,
+          "y": 89.3
+        },
+        {
+          "number": 6,
+          "x": 170.7,
+          "y": 94.3
+        },
+        {
+          "number": 7,
+          "x": 142.5,
+          "y": 115.4
+        },
+        {
+          "number": 8,
+          "x": 136.2,
+          "y": 99
+        },
+        {
+          "number": 9,
+          "x": 134.4,
+          "y": 97.6
+        },
+        {
+          "number": 10,
+          "x": 131.8,
+          "y": 96.8
+        },
+        {
+          "number": 11,
+          "x": 127.6,
+          "y": 96.2
+        },
+        {
+          "number": 12,
+          "x": 125.6,
+          "y": 91.8
+        },
+        {
+          "number": 13,
+          "x": 92.7,
+          "y": 105.9
+        },
+        {
+          "number": 14,
+          "x": 86.3,
+          "y": 125.4
+        },
+        {
+          "number": 15,
+          "x": 86.7,
+          "y": 145.6
+        },
+        {
+          "number": 16,
+          "x": 115.7,
+          "y": 159.7
+        },
+        {
+          "number": 17,
+          "x": 124.3,
+          "y": 144.9
+        },
+        {
+          "number": 18,
+          "x": 139.6,
+          "y": 129.6
+        },
+        {
+          "number": 19,
+          "x": 144.2,
+          "y": 116.4
+        },
+        {
+          "number": 20,
+          "x": 166.5,
+          "y": 98.7
+        }
+      ],
       "circuitId": "144",
       "circuitName": "巴庫市街賽道",
       "circuitNameEn": "BAKU CITY CIRCUIT",
@@ -3130,6 +6170,78 @@
       "country": "TURKEY",
       "city": "Istanbul",
       "circuitShortName": "Istanbul",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 184.4,
+          "y": 143.1
+        },
+        {
+          "number": 2,
+          "x": 195.6,
+          "y": 113.8
+        },
+        {
+          "number": 3,
+          "x": 233,
+          "y": 105.1
+        },
+        {
+          "number": 4,
+          "x": 234.4,
+          "y": 91.4
+        },
+        {
+          "number": 5,
+          "x": 248.7,
+          "y": 89
+        },
+        {
+          "number": 6,
+          "x": 248.1,
+          "y": 79.8
+        },
+        {
+          "number": 7,
+          "x": 204.9,
+          "y": 53.2
+        },
+        {
+          "number": 8,
+          "x": 253.1,
+          "y": 36.4
+        },
+        {
+          "number": 9,
+          "x": 185.3,
+          "y": 43.9
+        },
+        {
+          "number": 10,
+          "x": 187.1,
+          "y": 52.2
+        },
+        {
+          "number": 11,
+          "x": 171,
+          "y": 103.6
+        },
+        {
+          "number": 12,
+          "x": 106.2,
+          "y": 144.3
+        },
+        {
+          "number": 13,
+          "x": 115.5,
+          "y": 149.1
+        },
+        {
+          "number": 14,
+          "x": 114.9,
+          "y": 158
+        }
+      ],
       "circuitId": "59",
       "circuitName": "伊斯坦堡公園賽道",
       "circuitNameEn": "ISTANBUL PARK",
@@ -3207,6 +6319,103 @@
       "country": "SINGAPORE",
       "city": "Marina Bay",
       "circuitShortName": "Singapore",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 276.6,
+          "y": 34.2
+        },
+        {
+          "number": 2,
+          "x": 267.2,
+          "y": 30.5
+        },
+        {
+          "number": 3,
+          "x": 258.4,
+          "y": 25
+        },
+        {
+          "number": 4,
+          "x": 255.1,
+          "y": 44.9
+        },
+        {
+          "number": 5,
+          "x": 259.6,
+          "y": 82
+        },
+        {
+          "number": 6,
+          "x": 196.4,
+          "y": 79.7
+        },
+        {
+          "number": 7,
+          "x": 146.9,
+          "y": 54.2
+        },
+        {
+          "number": 8,
+          "x": 125.9,
+          "y": 78.2
+        },
+        {
+          "number": 9,
+          "x": 104.4,
+          "y": 61.7
+        },
+        {
+          "number": 10,
+          "x": 72,
+          "y": 114.7
+        },
+        {
+          "number": 11,
+          "x": 86.6,
+          "y": 131.5
+        },
+        {
+          "number": 12,
+          "x": 90.4,
+          "y": 142.8
+        },
+        {
+          "number": 13,
+          "x": 108.1,
+          "y": 160
+        },
+        {
+          "number": 14,
+          "x": 133.7,
+          "y": 85.2
+        },
+        {
+          "number": 15,
+          "x": 159.5,
+          "y": 105.7
+        },
+        {
+          "number": 16,
+          "x": 231.9,
+          "y": 112.6
+        },
+        {
+          "number": 17,
+          "x": 237,
+          "y": 122.4
+        },
+        {
+          "number": 18,
+          "x": 276,
+          "y": 126.3
+        },
+        {
+          "number": 19,
+          "x": 287.2,
+          "y": 114
+        }
+      ],
       "circuitId": "61",
       "circuitName": "濱海灣市街賽道",
       "circuitNameEn": "MARINA BAY STREET CIRCUIT",
@@ -3284,6 +6493,108 @@
       "country": "UNITED STATES",
       "city": "Austin",
       "circuitShortName": "Austin",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 144.4,
+          "y": 159.3
+        },
+        {
+          "number": 2,
+          "x": 140.1,
+          "y": 129.5
+        },
+        {
+          "number": 3,
+          "x": 165.6,
+          "y": 108.4
+        },
+        {
+          "number": 4,
+          "x": 171.4,
+          "y": 98.9
+        },
+        {
+          "number": 5,
+          "x": 181.2,
+          "y": 91.2
+        },
+        {
+          "number": 6,
+          "x": 188.4,
+          "y": 76.2
+        },
+        {
+          "number": 7,
+          "x": 215.6,
+          "y": 77.6
+        },
+        {
+          "number": 8,
+          "x": 230.9,
+          "y": 65.7
+        },
+        {
+          "number": 9,
+          "x": 241.1,
+          "y": 71.2
+        },
+        {
+          "number": 10,
+          "x": 266.8,
+          "y": 64.8
+        },
+        {
+          "number": 11,
+          "x": 296.2,
+          "y": 26.5
+        },
+        {
+          "number": 12,
+          "x": 148,
+          "y": 56.4
+        },
+        {
+          "number": 13,
+          "x": 159.8,
+          "y": 81.3
+        },
+        {
+          "number": 14,
+          "x": 151.3,
+          "y": 81.5
+        },
+        {
+          "number": 15,
+          "x": 133,
+          "y": 68.7
+        },
+        {
+          "number": 16,
+          "x": 143.7,
+          "y": 89.4
+        },
+        {
+          "number": 17,
+          "x": 138.9,
+          "y": 105
+        },
+        {
+          "number": 18,
+          "x": 122,
+          "y": 107.9
+        },
+        {
+          "number": 19,
+          "x": 96.9,
+          "y": 83.5
+        },
+        {
+          "number": 20,
+          "x": 63.6,
+          "y": 99.8
+        }
+      ],
       "circuitId": "9",
       "circuitName": "美洲賽道",
       "circuitNameEn": "CIRCUIT OF THE AMERICAS",
@@ -3361,6 +6672,93 @@
       "country": "MEXICO",
       "city": "Mexico City",
       "circuitShortName": "Mexico City",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 268.4,
+          "y": 49.9
+        },
+        {
+          "number": 2,
+          "x": 268.8,
+          "y": 59.2
+        },
+        {
+          "number": 3,
+          "x": 274.1,
+          "y": 64.9
+        },
+        {
+          "number": 4,
+          "x": 232.6,
+          "y": 144.2
+        },
+        {
+          "number": 5,
+          "x": 238.4,
+          "y": 150.7
+        },
+        {
+          "number": 6,
+          "x": 224.3,
+          "y": 159.7
+        },
+        {
+          "number": 7,
+          "x": 226.4,
+          "y": 117.6
+        },
+        {
+          "number": 8,
+          "x": 215.7,
+          "y": 107.5
+        },
+        {
+          "number": 9,
+          "x": 209.9,
+          "y": 99.6
+        },
+        {
+          "number": 10,
+          "x": 187,
+          "y": 93.2
+        },
+        {
+          "number": 11,
+          "x": 180.4,
+          "y": 81.6
+        },
+        {
+          "number": 12,
+          "x": 111.5,
+          "y": 62.4
+        },
+        {
+          "number": 13,
+          "x": 107,
+          "y": 40.8
+        },
+        {
+          "number": 14,
+          "x": 99.4,
+          "y": 44
+        },
+        {
+          "number": 15,
+          "x": 93.7,
+          "y": 43.2
+        },
+        {
+          "number": 16,
+          "x": 86.1,
+          "y": 40.5
+        },
+        {
+          "number": 17,
+          "x": 92.6,
+          "y": 27.4
+        }
+      ],
       "circuitId": "65",
       "circuitName": "羅德里格斯兄弟賽道",
       "circuitNameEn": "AUTÓDROMO HERMANOS RODRÍGUEZ",
@@ -3438,6 +6836,83 @@
       "country": "BRAZIL",
       "city": "São Paulo",
       "circuitShortName": "Interlagos",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 160.2,
+          "y": 160.1
+        },
+        {
+          "number": 2,
+          "x": 171.2,
+          "y": 154.4
+        },
+        {
+          "number": 3,
+          "x": 194.2,
+          "y": 155.1
+        },
+        {
+          "number": 4,
+          "x": 221.4,
+          "y": 63.3
+        },
+        {
+          "number": 5,
+          "x": 201.9,
+          "y": 58.8
+        },
+        {
+          "number": 6,
+          "x": 165,
+          "y": 101
+        },
+        {
+          "number": 7,
+          "x": 148.9,
+          "y": 97.7
+        },
+        {
+          "number": 8,
+          "x": 145.5,
+          "y": 77.9
+        },
+        {
+          "number": 9,
+          "x": 160.3,
+          "y": 78.6
+        },
+        {
+          "number": 10,
+          "x": 151.3,
+          "y": 46.1
+        },
+        {
+          "number": 11,
+          "x": 173.5,
+          "y": 58.7
+        },
+        {
+          "number": 12,
+          "x": 193.1,
+          "y": 30.2
+        },
+        {
+          "number": 13,
+          "x": 180,
+          "y": 25.1
+        },
+        {
+          "number": 14,
+          "x": 149.9,
+          "y": 37.3
+        },
+        {
+          "number": 15,
+          "x": 137.7,
+          "y": 86.8
+        }
+      ],
       "circuitId": "14",
       "circuitName": "若澤·卡洛斯·佩斯賽道",
       "circuitNameEn": "AUTÓDROMO JOSÉ CARLOS PACE",
@@ -3515,6 +6990,93 @@
       "country": "UNITED STATES",
       "city": "Las Vegas",
       "circuitShortName": "Las Vegas",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 219.6,
+          "y": 137.2
+        },
+        {
+          "number": 2,
+          "x": 214.3,
+          "y": 134.4
+        },
+        {
+          "number": 3,
+          "x": 203.1,
+          "y": 139.7
+        },
+        {
+          "number": 4,
+          "x": 197.6,
+          "y": 134
+        },
+        {
+          "number": 5,
+          "x": 196,
+          "y": 75
+        },
+        {
+          "number": 6,
+          "x": 213.5,
+          "y": 72.3
+        },
+        {
+          "number": 7,
+          "x": 219.2,
+          "y": 60
+        },
+        {
+          "number": 8,
+          "x": 216.3,
+          "y": 57.9
+        },
+        {
+          "number": 9,
+          "x": 217.8,
+          "y": 49.8
+        },
+        {
+          "number": 10,
+          "x": 185,
+          "y": 45.7
+        },
+        {
+          "number": 11,
+          "x": 175.3,
+          "y": 30.4
+        },
+        {
+          "number": 12,
+          "x": 160.9,
+          "y": 25.4
+        },
+        {
+          "number": 13,
+          "x": 141.2,
+          "y": 73.9
+        },
+        {
+          "number": 14,
+          "x": 140.4,
+          "y": 155.2
+        },
+        {
+          "number": 15,
+          "x": 143.9,
+          "y": 157.1
+        },
+        {
+          "number": 16,
+          "x": 147.2,
+          "y": 159.4
+        },
+        {
+          "number": 17,
+          "x": 199.2,
+          "y": 158.7
+        }
+      ],
       "circuitId": "152",
       "circuitName": "拉斯維加斯市街賽道",
       "circuitNameEn": "LAS VEGAS STRIP CIRCUIT",
@@ -3592,6 +7154,88 @@
       "country": "QATAR",
       "city": "Lusail",
       "circuitShortName": "Lusail",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 125.8,
+          "y": 63.5
+        },
+        {
+          "number": 2,
+          "x": 149.8,
+          "y": 71.3
+        },
+        {
+          "number": 3,
+          "x": 152.8,
+          "y": 51.7
+        },
+        {
+          "number": 4,
+          "x": 179.3,
+          "y": 25.1
+        },
+        {
+          "number": 5,
+          "x": 188.8,
+          "y": 34.8
+        },
+        {
+          "number": 6,
+          "x": 175.8,
+          "y": 57.4
+        },
+        {
+          "number": 7,
+          "x": 209,
+          "y": 51
+        },
+        {
+          "number": 8,
+          "x": 201.3,
+          "y": 65.7
+        },
+        {
+          "number": 9,
+          "x": 197.1,
+          "y": 76
+        },
+        {
+          "number": 10,
+          "x": 178.6,
+          "y": 84.6
+        },
+        {
+          "number": 11,
+          "x": 200.4,
+          "y": 99.3
+        },
+        {
+          "number": 12,
+          "x": 228.4,
+          "y": 98
+        },
+        {
+          "number": 13,
+          "x": 237.7,
+          "y": 113.1
+        },
+        {
+          "number": 14,
+          "x": 227.6,
+          "y": 128.2
+        },
+        {
+          "number": 15,
+          "x": 200.9,
+          "y": 124.7
+        },
+        {
+          "number": 16,
+          "x": 177.2,
+          "y": 159.8
+        }
+      ],
       "circuitId": "150",
       "circuitName": "盧賽爾國際賽道",
       "circuitNameEn": "LUSAIL INTERNATIONAL CIRCUIT",
@@ -3669,6 +7313,88 @@
       "country": "UNITED ARAB EMIRATES",
       "city": "Yas Marina",
       "circuitShortName": "Yas Marina Circuit",
+      "turnMarkers": [
+        {
+          "number": 1,
+          "x": 199.6,
+          "y": 96.6
+        },
+        {
+          "number": 2,
+          "x": 196.1,
+          "y": 78.5
+        },
+        {
+          "number": 3,
+          "x": 183.1,
+          "y": 69.3
+        },
+        {
+          "number": 4,
+          "x": 184.5,
+          "y": 54.3
+        },
+        {
+          "number": 5,
+          "x": 180.2,
+          "y": 25
+        },
+        {
+          "number": 6,
+          "x": 148.7,
+          "y": 112.7
+        },
+        {
+          "number": 7,
+          "x": 153.2,
+          "y": 113.2
+        },
+        {
+          "number": 8,
+          "x": 159.2,
+          "y": 127.8
+        },
+        {
+          "number": 9,
+          "x": 211.3,
+          "y": 156.7
+        },
+        {
+          "number": 10,
+          "x": 190.4,
+          "y": 146.3
+        },
+        {
+          "number": 11,
+          "x": 179.9,
+          "y": 139.8
+        },
+        {
+          "number": 12,
+          "x": 178.6,
+          "y": 129.9
+        },
+        {
+          "number": 13,
+          "x": 186.4,
+          "y": 127.5
+        },
+        {
+          "number": 14,
+          "x": 185.6,
+          "y": 118.9
+        },
+        {
+          "number": 15,
+          "x": 165.1,
+          "y": 119.5
+        },
+        {
+          "number": 16,
+          "x": 157.2,
+          "y": 104.3
+        }
+      ],
       "circuitId": "70",
       "circuitName": "亞斯碼頭賽道",
       "circuitNameEn": "YAS MARINA CIRCUIT",

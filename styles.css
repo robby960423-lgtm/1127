@@ -16,8 +16,8 @@
   --green-soft: #e8f3ee;
   --gold: #b47b27;
   --gold-soft: #fbf1dc;
-  --mode-straight: #2f819d;
-  --mode-attack: #c7433d;
+  --mode-straight: #e94f43;
+  --mode-attack: #2f9a75;
   --shadow: 0 14px 35px rgba(20, 38, 61, .055);
   font-family: Inter, "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
   color: var(--ink);
@@ -145,6 +145,7 @@ h3 { margin-bottom: 0; color: var(--navy); font-size: 13px; font-weight: 700; }
 .track-summary-meta strong { color: #293d4d; font-size: 11px; }
 .track-summary-meta span { color: var(--muted); font-size: 10px; }
 .track-map { display: grid; place-items: center; overflow: hidden; border-radius: 9px; background: radial-gradient(ellipse at center, #f0f3e8, #f8faf8 70%); }
+.track-map:not(.is-official) { background: #fff; }
 .track-map svg { display: block; width: min(100%, 410px); height: auto; }
 .track-map.is-official { padding: 4px; background: #fff; }
 .track-map.is-official + .map-legend { display: none; }
@@ -153,12 +154,18 @@ h3 { margin-bottom: 0; color: var(--navy); font-size: 13px; font-weight: 700; }
 .mini-map .official-circuit-map { max-height: 150px; }
 .large-map .official-circuit-map { max-height: none; }
 .official-map-fallback { width: 100%; }
-.track-map .track-shadow { fill: none; stroke: #aebc91; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; opacity: .34; }
-.track-map .track-route { fill: none; stroke: #aabf61; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-.track-map .map-mode-segment { fill: none; stroke: var(--mode-straight); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.track-map .map-attack-checkpoint { fill: var(--mode-attack); stroke: #fff; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.track-map .track-shadow { fill: none; stroke: #202833; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+.track-map .track-surface { fill: none; stroke: #fff; stroke-width: 8.5; stroke-linecap: round; stroke-linejoin: round; }
+.track-map .track-route { fill: none; stroke: #e9bd36; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.track-map .map-mode-segment-outline { fill: none; stroke: #fff; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.track-map .map-mode-segment { fill: none; stroke: var(--mode-straight); stroke-width: 4.8; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.track-map .map-attack-halo { fill: var(--green-soft); stroke: none; }
+.track-map .map-attack-checkpoint { fill: var(--mode-attack); stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.track-map .map-turn-marker circle { fill: #fff; stroke: #202833; stroke-width: 1.1; vector-effect: non-scaling-stroke; }
+.track-map .map-turn-marker text { fill: #202833; font-size: 5px; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
 .mini-map { min-height: 154px; padding: 10px; }
 .mini-map svg { max-height: 145px; }
+.mini-map .map-turn-marker { display: none; }
 .mode-status-list { display: grid; gap: 7px; margin-top: 11px; }
 .mode-status-row { display: flex; align-items: center; justify-content: space-between; gap: 9px; font-size: 10px; }
 .mode-name { display: inline-flex; align-items: center; gap: 7px; color: #53616c; }
