@@ -247,7 +247,7 @@ function formatFiaLocation(location) {
   return value;
 }
 
-async function readFiaModeData(documentUrl, event) {
+async function readFiaCircuitDocument(documentUrl, event) {
   const response = await fetch(documentUrl, { signal: AbortSignal.timeout(30000) });
   if (!response.ok) throw new Error(`${response.status} ${response.statusText} from ${documentUrl}`);
   const data = new Uint8Array(await response.arrayBuffer());
@@ -259,17 +259,14 @@ async function readFiaModeData(documentUrl, event) {
     const rows = groupPdfTextLines(content.items);
     const pageText = rows.flatMap((row) => row.items.map((item) => item.text)).join(" ");
     if (pageNumber === 1) documentHeading = pageText;
-    if (!/STRAIGHT MODE/i.test(pageText) || !/OVERTAKE/i.test(pageText)) continue;
+    if (!/CIRCUIT MAP/i.test(pageText) || !/CIRCUIT DATA|CORNER NUMBER|STRAIGHT MODE|OVERTAKE/i.test(pageText)) continue;
     const normalize = (value) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
     const eventLocation = event.meetingNameEn.replace(/\s*Grand Prix\s*$/i, "");
     if (!documentHeading.includes(String(event.seasonYear)) || !normalize(documentHeading).includes(normalize(eventLocation))) {
       console.warn(`Ignored FIA circuit map for a different season or meeting than ${event.name}.`);
       return null;
     }
-    const modeData = parseFiaModeRows(rows);
-    if (modeData) {
-      return { ...modeData, pageNumber };
-    }
+    return { modeData: parseFiaModeRows(rows), pageNumber };
   }
   return null;
 }
@@ -425,12 +422,18 @@ async function refreshFiaModeInfo(event) {
   try {
     const document = await findFiaCircuitMap(event);
     if (!document) return;
-    const modeData = await readFiaModeData(document.documentUrl, event);
-    if (!modeData) {
+    const fiaDocument = await readFiaCircuitDocument(document.documentUrl, event);
+    if (!fiaDocument) {
       console.log(`No current-season FIA mode document is available for ${event.name} yet.`);
       return;
     }
-    event.officialCircuitMap = await renderOfficialFiaMap(document.documentUrl, modeData.pageNumber, event);
+    event.officialCircuitMap = await renderOfficialFiaMap(document.documentUrl, fiaDocument.pageNumber, event);
+    const modeData = fiaDocument.modeData;
+    if (!modeData) {
+      event.dataSources = { ...(event.dataSources || {}), fiaDocuments: document.eventUrl, officialCircuitMap: document.documentUrl };
+      console.log(`Displayed official FIA circuit map for ${event.name}; mode-zone table is not published or could not be parsed yet.`);
+      return;
+    }
 
     const previous = event.modeZones || {};
     const previousZones = previous.straightModeZones || [];
