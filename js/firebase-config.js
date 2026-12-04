@@ -7,5 +7,5 @@ window.F1FirebaseConfig = Object.freeze({
   messagingSenderId: "720765125084",
   appId: "1:720765125084:web:e498b639626b039c0b0f19",
   // Add the public Web Push certificate key generated in Firebase Console.
-  vapidKey: ""
+  vapidKey: "BEsMZU8uw5OOJY4tKH5ndUCnT7HGNlduic9DJxFO3wo0kK1PpOJ_3dMXmKZVghlRWxDuZsGEZ1YRCSTOejdFLYo"
 });
