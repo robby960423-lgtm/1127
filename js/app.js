@@ -2,7 +2,6 @@
   "use strict";
 
   const services = window.F1MockServices.createMockServices(window.localStorage);
-  const events = services.repository.listEvents();
   const pages = {
     schedule: { id: "page-schedule", title: "賽程總覽" },
     track: { id: "page-track", title: "賽道資訊" },
@@ -10,7 +9,7 @@
     settings: { id: "page-settings", title: "推播設定" }
   };
   let currentPage = "schedule";
-  let selectedEventId = "abu-dhabi-2026";
+  let selectedEventId = null;
   let draftSessionIds = new Set();
   let toastTimer;
 
@@ -19,7 +18,7 @@
   const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 
   function currentUser() { return services.auth.getCurrentUser(); }
-  function selectedEvent() { return services.repository.getEvent(selectedEventId) || events[0]; }
+  function selectedEvent() { return selectedEventId ? services.repository.getEvent(selectedEventId) : null; }
   function selectedForUser() {
     const user = currentUser();
     draftSessionIds = new Set(user ? services.preferences.getSelectedSessionIds(user.uid) : []);
@@ -38,14 +37,22 @@
     return includeDate ? `${weekday} · ${parts.month} 月 ${parts.day} 日 · ${time}` : time;
   }
   function formatDateRange(event) {
-    const dates = event.sessions.map((session) => new Date(session.startsAtUtc)).sort((a, b) => a - b);
+    const dates = event.calendarStartDate && event.calendarEndDate
+      ? [event.calendarStartDate, event.calendarEndDate].map((day) => new Date(`${day}T12:00:00Z`))
+      : event.sessions.map((session) => session.startsAtUtc ? new Date(session.startsAtUtc) : null).filter((date) => date && Number.isFinite(date.getTime())).sort((a, b) => a - b);
+    if (!dates.length) return "日期待公布";
     const first = dateParts(dates[0]);
     const last = dateParts(dates[dates.length - 1]);
     const month = Number(first.month);
     const startDay = Number(first.day);
     const endMonth = Number(last.month);
     const endDay = Number(last.day);
-    return month === endMonth ? `${month} 月 ${startDay}–${endDay} 日` : `${month} 月 ${startDay} 日–${endMonth} 月 ${endDay} 日`;
+    const firstYear = Number(first.year);
+    const lastYear = Number(last.year);
+    const year = firstYear === lastYear ? `${firstYear} 年 ` : `${firstYear}–${lastYear} 年 `;
+    return month === endMonth && firstYear === lastYear
+      ? `${year}${month} 月 ${startDay}–${endDay} 日`
+      : `${year}${month} 月 ${startDay} 日–${endMonth} 月 ${endDay} 日`;
   }
   function sessionCode(session) {
     if (session.type === "race") return "R";
@@ -54,20 +61,11 @@
     return "P";
   }
   function sessionDay(utc) {
+    if (!utc) return "日期待公布";
     const date = new Date(utc);
     const parts = dateParts(date);
     const day = new Intl.DateTimeFormat("zh-TW", { timeZone: "Asia/Taipei", weekday: "short" }).format(date);
     return `${day} · ${parts.month} 月 ${parts.day} 日`;
-  }
-  function getEventOptions() {
-    return events.map((event) => `<option value="${escapeHtml(event.id)}" ${event.id === selectedEventId ? "selected" : ""}>${escapeHtml(String(event.round).padStart(2, "0"))}　${escapeHtml(event.name)}</option>`).join("");
-  }
-  function populateEventSelects() {
-    $$('select[data-event-select], #event-select').forEach((select) => {
-      const value = selectedEventId;
-      select.innerHTML = getEventOptions();
-      select.value = value;
-    });
   }
   function renderAccount() {
     const user = currentUser();
@@ -107,24 +105,35 @@
     const editable = Boolean(currentUser()) && options.editable !== false;
     return event.sessions.map((session) => {
       const checked = draftSessionIds.has(session.id);
-      const reminderAt = services.notifications.calculateReminderAt(session.startsAtUtc, 10);
-      const timeLabel = formatTaipeiTime(session.startsAtUtc, false);
+      const hasStartTime = Boolean(session.startsAtUtc && Number.isFinite(new Date(session.startsAtUtc).getTime()));
+      const reminderAt = hasStartTime ? services.notifications.calculateReminderAt(session.startsAtUtc, 10) : null;
+      const timeLabel = hasStartTime ? formatTaipeiTime(session.startsAtUtc, false) : "時間待公布";
+      const dayLabel = session.dateLabel || sessionDay(session.startsAtUtc);
+      const reminderLabel = reminderAt ? `提醒 ${formatTaipeiTime(reminderAt.toISOString(), false)}` : "開賽時間公布後開放提醒";
       return `<div class="session-row">
         <span class="session-marker ${session.type === "race" ? "is-race" : ""}" aria-hidden="true">${sessionCode(session)}</span>
-        <div class="session-main"><strong>${escapeHtml(session.label)}</strong><small>${sessionDay(session.startsAtUtc)} · 提醒 ${formatTaipeiTime(reminderAt.toISOString(), false)}</small></div>
+        <div class="session-main"><strong>${escapeHtml(session.label)}</strong><small>${escapeHtml(dayLabel)} · ${escapeHtml(reminderLabel)}</small></div>
         <div class="session-time"><strong>${timeLabel}</strong><small>台北時間</small></div>
-        ${editable ? `<span class="session-toggle-cell"><input class="session-toggle" type="checkbox" data-session-id="${escapeHtml(session.id)}" aria-label="設定${escapeHtml(session.label)}提醒" ${checked ? "checked" : ""}></span>` : `<span class="session-toggle-cell empty-cell" aria-hidden="true"></span>`}
+        ${editable ? `<span class="session-toggle-cell"><input class="session-toggle" type="checkbox" data-session-id="${escapeHtml(session.id)}" aria-label="設定${escapeHtml(session.label)}提醒" ${checked ? "checked" : ""} ${hasStartTime ? "" : "disabled"}></span>` : `<span class="session-toggle-cell empty-cell" aria-hidden="true"></span>`}
       </div>`;
     }).join("");
   }
   function renderSchedule() {
     const event = selectedEvent();
+    if (!event) return;
     $("#event-round").textContent = `ROUND ${String(event.round).padStart(2, "0")}`;
     $("#event-country").textContent = event.country;
     $("#event-name").textContent = event.name;
     $("#event-circuit-name").textContent = event.circuitName;
     $("#event-date-range").textContent = formatDateRange(event);
+    $("#event-art-year").textContent = String(event.seasonYear);
     $("#event-sessions-count").textContent = `${event.sessions.length} 個場次`;
+    const now = Date.now();
+    const sessionStarts = event.sessions.map((session) => session.startsAtUtc ? new Date(session.startsAtUtc).getTime() : NaN).filter(Number.isFinite);
+    const calendarStart = event.calendarStartDate ? new Date(`${event.calendarStartDate}T12:00:00Z`).getTime() : NaN;
+    const startsAt = sessionStarts.length ? Math.min(...sessionStarts) : calendarStart;
+    const endsAt = new Date(event.endsAtUtc || Math.max(...sessionStarts) + 3 * 60 * 60 * 1000).getTime();
+    $("#event-status").innerHTML = `<span class="status-dot"></span>${now >= startsAt && now < endsAt ? "賽事進行中" : "即將開賽"}`;
     $("#schedule-session-list").innerHTML = renderSessionRows(event);
     const signedIn = Boolean(currentUser());
     $("#schedule-login-gate").hidden = signedIn;
@@ -135,10 +144,11 @@
   }
   function updateScheduleSummary() {
     const user = currentUser();
-    const count = selectedEvent().sessions.filter((session) => draftSessionIds.has(session.id)).length;
+    const event = selectedEvent();
+    const count = event ? event.sessions.filter((session) => draftSessionIds.has(session.id)).length : 0;
     $("#schedule-reminder-summary").textContent = user
       ? `已選 ${count} 個場次 · 開賽前 10 分鐘提醒（模擬）`
-      : "登入後可選擇個別場次提醒";
+      : event ? "登入後可選擇個別場次提醒" : "目前沒有可設定的未來場次";
   }
   function renderModeStatus(event, detailed = false) {
     const modes = [
@@ -182,6 +192,7 @@
   }
   function renderTrackPage() {
     const event = selectedEvent();
+    if (!event) return;
     $("#track-detail-location").textContent = `${event.circuitNameEn} · ${event.city.toUpperCase()}`;
     $("#track-detail-name").textContent = event.circuitName;
     $("#track-description").textContent = event.description;
@@ -207,6 +218,7 @@
   }
   function renderHistoryPage() {
     const event = selectedEvent();
+    if (!event) return;
     const history = services.repository.getHistory(event.id);
     const target = $("#history-detail");
     if (!history) {
@@ -241,12 +253,16 @@
       return;
     }
     const pushEnabled = services.notifications.isEnabled(user.uid);
-    const eventCards = events.map((event) => `<article class="settings-event">
-      <div class="settings-event-heading"><div><strong>第 ${String(event.round).padStart(2, "0")} 站　${escapeHtml(event.name)}</strong><small>${escapeHtml(event.circuitName)} · ${formatDateRange(event)} · 台北時間</small></div><button type="button" data-jump-event="${escapeHtml(event.id)}">查看分站</button></div>
+    const upcomingEvents = services.repository.listUpcomingEvents();
+    const eventCards = upcomingEvents.map((event) => `<article class="settings-event">
+      <div class="settings-event-heading"><div><strong>${event.seasonYear} 賽季 · 第 ${String(event.round).padStart(2, "0")} 站　${escapeHtml(event.name)}</strong><small>${escapeHtml(event.circuitName)} · ${formatDateRange(event)} · 台北時間</small></div></div>
       ${event.sessions.map((session) => {
-        const reminderAt = services.notifications.calculateReminderAt(session.startsAtUtc, 10);
+        const hasStartTime = Boolean(session.startsAtUtc && Number.isFinite(new Date(session.startsAtUtc).getTime()));
+        const reminderAt = hasStartTime ? services.notifications.calculateReminderAt(session.startsAtUtc, 10) : null;
         const checked = draftSessionIds.has(session.id);
-        return `<div class="settings-session"><input type="checkbox" data-setting-session="${escapeHtml(session.id)}" id="setting-${escapeHtml(session.id)}" ${checked ? "checked" : ""}><label for="setting-${escapeHtml(session.id)}">${escapeHtml(session.label)}</label><time>${formatTaipeiTime(session.startsAtUtc)}<small>提醒 ${formatTaipeiTime(reminderAt.toISOString(), false)}</small></time></div>`;
+        const scheduledTime = hasStartTime ? formatTaipeiTime(session.startsAtUtc) : `${escapeHtml(session.dateLabel || "日期待公布")} · 時間待公布`;
+        const reminderLabel = reminderAt ? `提醒 ${formatTaipeiTime(reminderAt.toISOString(), false)}` : "開賽時間公布後開放設定";
+        return `<div class="settings-session"><input type="checkbox" data-setting-session="${escapeHtml(session.id)}" id="setting-${escapeHtml(session.id)}" ${checked ? "checked" : ""} ${hasStartTime ? "" : "disabled"}><label for="setting-${escapeHtml(session.id)}">${escapeHtml(session.label)}</label><time>${scheduledTime}<small>${escapeHtml(reminderLabel)}</small></time></div>`;
       }).join("")}
     </article>`).join("");
     target.innerHTML = `<div class="settings-layout">
@@ -259,7 +275,7 @@
         <section class="settings-info"><h3>Apple 裝置使用說明</h3><p>正式網頁推播需 iOS／iPadOS 16.4 以上，將網站加入主畫面並允許通知。此展示版只模擬狀態，不會申請通知權限。</p></section>
         <div class="settings-note">提醒時間固定為預定開賽前 10 分鐘。正式版排程可能受 GitHub Actions 執行延遲影響。</div>
       </div>
-      <section class="panel"><div class="panel-heading"><div><p class="eyebrow">SESSION SELECTION</p><h2>選擇提醒場次</h2></div><span class="quiet-chip">${draftSessionIds.size} 個場次已選</span></div><div class="settings-event-list">${eventCards}</div><div class="settings-save-row"><span id="settings-save-status" aria-live="polite">設定尚未儲存</span><button class="button button-primary" id="save-settings" type="button">儲存提醒設定</button></div></section>
+      <section class="panel"><div class="panel-heading"><div><p class="eyebrow">SESSION SELECTION</p><h2>選擇提醒場次</h2></div><span class="quiet-chip">${draftSessionIds.size} 個場次已選</span></div><div class="settings-event-list">${eventCards || `<div class="empty-note">目前沒有已公布的未來場次。</div>`}</div><div class="settings-save-row"><span id="settings-save-status" aria-live="polite">設定尚未儲存</span><button class="button button-primary" id="save-settings" type="button">儲存提醒設定</button></div></section>
     </div>`;
     $("#push-enabled").addEventListener("change", (event) => {
       services.notifications.setEnabled(user.uid, event.target.checked);
@@ -276,12 +292,7 @@
     }));
     $("#save-settings").addEventListener("click", saveAllPreferences);
     $("#sign-out").addEventListener("click", handleSignOut);
-    $$("[data-jump-event]").forEach((button) => button.addEventListener("click", () => {
-      selectedEventId = button.dataset.jumpEvent;
-      populateEventSelects();
-      renderAll();
-      showPage("schedule");
-    }));
+
   }
   function saveAllPreferences() {
     const user = currentUser();
@@ -319,18 +330,55 @@
     showToast("已登出模擬帳號");
   }
   function renderAll() {
-    populateEventSelects();
+    const nextEvent = services.repository.getNextEvent();
+    selectedEventId = nextEvent ? nextEvent.id : null;
     renderAccount();
-    renderSchedule();
-    renderTrackPage();
-    renderHistoryPage();
+    if (nextEvent) {
+      renderSchedule();
+      renderTrackPage();
+      renderHistoryPage();
+    } else {
+      renderNoUpcomingEvent();
+    }
     renderSettingsPage();
     renderNavigation();
   }
-  function handleEventChange(event) {
-    selectedEventId = event.target.value;
+  function renderNoUpcomingEvent() {
+    const note = `<div class="empty-note">目前沒有已公布的未來場次；新賽季賽程資料更新後，首頁會自動切換至下一站。</div>`;
+    $("#event-round").textContent = "NEXT RACE";
+    $("#event-country").textContent = "賽程資料待更新";
+    $("#event-name").textContent = "下一站賽事尚未公布";
+    $("#event-circuit-name").textContent = "官方賽程發布後自動更新";
+    $("#event-date-range").textContent = "等待賽程資料";
+    $("#event-art-year").textContent = "—";
+    $("#event-sessions-count").textContent = "目前沒有未來場次";
+    $("#event-status").innerHTML = `<span class="status-dot"></span>等待新賽程`;
+    $("#schedule-session-list").innerHTML = note;
+    $("#schedule-login-gate").hidden = true;
+    $("#save-schedule").hidden = true;
+    $("#schedule-reminder-summary").textContent = "目前沒有可設定的未來場次";
+    $("#schedule-track-map").innerHTML = "";
+    $("#track-summary-name").textContent = "等待賽道資料";
+    $("#track-summary-length").textContent = "—";
+    $("#schedule-mode-status").innerHTML = "";
+    $("#track-summary-foot").textContent = "下一站公布後自動顯示賽道資訊。";
+    $("#schedule-history-summary").innerHTML = note;
+    $("#track-detail-location").textContent = "等待新賽季賽程";
+    $("#track-detail-name").textContent = "下一站賽道尚未公布";
+    $("#track-description").textContent = "官方公布下一站後，這裡會自動顯示賽道介紹。";
+    $("#track-facts").innerHTML = "";
+    $("#track-detail-map").innerHTML = "";
+    $("#mode-detail-list").innerHTML = note;
+    $("#mode-release-chip").textContent = "等待資料";
+    $("#mode-source-line").textContent = "";
+    $("#track-note-body").innerHTML = note;
+    $("#track-source-line").textContent = "";
+    $("#history-detail").innerHTML = `<section class="panel">${note}</section>`;
+  }
+  function refreshUpcomingEvent() {
+    const nextEvent = services.repository.getNextEvent();
+    if ((nextEvent ? nextEvent.id : null) === selectedEventId) return;
     $("#schedule-save-status").textContent = "";
-    populateEventSelects();
     renderAll();
   }
 
@@ -343,8 +391,6 @@
   });
   $("#account-button").addEventListener("click", () => currentUser() ? handleSignOut() : openAuthDialog());
   $("#demo-login").addEventListener("click", handleLogin);
-  $("#event-select").addEventListener("change", handleEventChange);
-  $$('select[data-event-select]').forEach((select) => select.addEventListener("change", handleEventChange));
   $("#schedule-session-list").addEventListener("change", (event) => {
     const input = event.target.closest("[data-session-id]");
     if (!input) return;
@@ -358,4 +404,8 @@
 
   selectedForUser();
   renderAll();
+  window.setInterval(refreshUpcomingEvent, 60 * 1000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refreshUpcomingEvent();
+  });
 })();

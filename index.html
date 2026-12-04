@@ -47,8 +47,7 @@
       <div class="page-wrap">
         <section class="page-view is-visible" id="page-schedule" aria-labelledby="schedule-title">
           <div class="page-heading">
-            <div><p class="eyebrow">RACE WEEKEND</p><h1 id="schedule-title">賽程總覽</h1><p class="page-subtitle">選擇分站，查看各場次時間與賽道資訊。</p></div>
-            <label class="event-picker"><span>選擇分站</span><select id="event-select" aria-label="選擇分站"></select></label>
+            <div><p class="eyebrow">NEXT RACE</p><h1 id="schedule-title">最近一站賽程</h1><p class="page-subtitle">自動顯示進行中的分站或下一場賽事，時間以台北時間呈現。</p></div>
           </div>
 
           <section class="event-hero" aria-label="目前分站摘要">
@@ -58,7 +57,7 @@
               <p class="hero-track-line"><span id="event-circuit-name">亞斯碼頭賽道</span><span class="hero-bullet">·</span><span id="event-date-range">12 月 4–6 日</span><span class="hero-bullet">·</span>台北時間</p>
               <div class="hero-meta"><span class="meta-pill" id="event-status"><span class="status-dot"></span>賽程示意</span><span class="meta-text" id="event-sessions-count">5 個場次</span></div>
             </div>
-            <div class="hero-art" aria-hidden="true"><div class="art-glow"></div><span class="art-lap">F1</span><svg viewBox="0 0 300 170" class="hero-track-svg"><path d="M38 108 C25 87 39 66 63 64 L103 61 C122 60 126 40 143 36 C159 32 171 45 178 58 L199 98 C207 115 227 119 245 107 L270 90 C286 80 297 89 293 104 C289 120 272 128 253 125 L234 123 C216 121 203 133 187 145 C170 157 151 146 145 130 L128 92 C122 78 106 77 96 90 L81 109 C69 125 48 125 38 108 Z"/></svg><span class="art-caption">TRACK NOTES <b>2026</b></span></div>
+              <div class="hero-art" aria-hidden="true"><div class="art-glow"></div><span class="art-lap">F1</span><svg viewBox="0 0 300 170" class="hero-track-svg"><path d="M38 108 C25 87 39 66 63 64 L103 61 C122 60 126 40 143 36 C159 32 171 45 178 58 L199 98 C207 115 227 119 245 107 L270 90 C286 80 297 89 293 104 C289 120 272 128 253 125 L234 123 C216 121 203 133 187 145 C170 157 151 146 145 130 L128 92 C122 78 106 77 96 90 L81 109 C69 125 48 125 38 108 Z"/></svg><span class="art-caption">TRACK NOTES <b id="event-art-year">2026</b></span></div>
           </section>
 
           <div class="content-grid schedule-grid">
@@ -87,7 +86,7 @@
         </section>
 
         <section class="page-view" id="page-track" aria-labelledby="track-title" hidden>
-          <div class="page-heading"><div><p class="eyebrow">CIRCUIT GUIDE</p><h1 id="track-title">賽道資訊</h1><p class="page-subtitle">賽道圖與分站資訊；模式區尚未公布時仍會保留賽道底圖。</p></div><label class="event-picker"><span>選擇分站</span><select data-event-select aria-label="選擇分站"></select></label></div>
+          <div class="page-heading"><div><p class="eyebrow">CIRCUIT GUIDE</p><h1 id="track-title">賽道資訊</h1><p class="page-subtitle">自動對應目前顯示的最近一站；模式區尚未公布時仍會保留賽道底圖。</p></div></div>
           <section class="track-detail-hero panel">
             <div class="track-detail-copy"><p class="eyebrow" id="track-detail-location">YAS MARINA CIRCUIT · ABU DHABI</p><h2 id="track-detail-name">亞斯碼頭賽道</h2><p id="track-description" class="track-description"></p><div class="track-facts" id="track-facts"></div></div>
             <div class="track-map-group"><div class="track-map large-map" id="track-detail-map" aria-label="賽道示意圖；直線模式區以線段標示，攻擊模式檢查點以圓點標示"></div>
@@ -100,12 +99,12 @@
         </section>
 
         <section class="page-view" id="page-history" aria-labelledby="history-title" hidden>
-          <div class="page-heading"><div><p class="eyebrow">RACE ARCHIVE</p><h1 id="history-title">歷史資料</h1><p class="page-subtitle">每個分站分別配對上一年同站；若該年未舉辦，改顯示同賽道最近一次賽事。</p></div><label class="event-picker"><span>選擇分站</span><select data-event-select aria-label="選擇分站"></select></label></div>
+          <div class="page-heading"><div><p class="eyebrow">RACE ARCHIVE</p><h1 id="history-title">歷史資料</h1><p class="page-subtitle">自動顯示最近一站的歷史賽事，優先配對上一年同站資料。</p></div></div>
           <div id="history-detail"></div>
         </section>
 
         <section class="page-view" id="page-settings" aria-labelledby="settings-title" hidden>
-          <div class="page-heading"><div><p class="eyebrow">PERSONAL REMINDERS</p><h1 id="settings-title">推播設定</h1><p class="page-subtitle">登入後選擇分站與場次；提醒時間固定為開賽前 10 分鐘。</p></div></div>
+          <div class="page-heading"><div><p class="eyebrow">PERSONAL REMINDERS</p><h1 id="settings-title">推播設定</h1><p class="page-subtitle">登入後自由勾選想追蹤的分站與場次；提醒時間固定為開賽前 10 分鐘。</p></div></div>
           <div id="settings-content"></div>
         </section>
       </div>

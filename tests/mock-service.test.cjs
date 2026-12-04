@@ -15,7 +15,7 @@ class MemoryStorage {
 test("訪客可讀取賽程與分站資料，不需要登入", () => {
   const services = createMockServices(new MemoryStorage());
   const events = services.repository.listEvents();
-  assert.equal(events.length, 3);
+  assert.equal(events.length, 4);
   assert.ok(events.every((event) => event.sessions.length > 0));
   assert.equal(services.auth.getCurrentUser(), null);
 });
@@ -50,6 +50,15 @@ test("固定提醒時間計算為開賽前十分鐘", () => {
   const reminder = services.notifications.calculateReminderAt("2026-12-06T13:00:00Z", 10);
   assert.equal(reminder.toISOString(), "2026-12-06T12:50:00.000Z");
   assert.equal(services.notifications.calculateReminderAt("not-a-date"), null);
+  assert.equal(services.notifications.calculateReminderAt(null), null);
+});
+
+test("首頁賽站自動選目前週末，完賽後切到 2027 首站", () => {
+  const data = globalThis.F1MockData;
+  assert.equal(data.getNextEvent(new Date("2026-12-06T15:59:59Z")).id, "abu-dhabi-2026");
+  assert.equal(data.getNextEvent(new Date("2026-12-06T16:00:00Z")).id, "bahrain-2027");
+  assert.equal(data.getNextEvent(new Date("2027-03-15T00:00:00Z")), null);
+  assert.ok(data.events.find((event) => event.id === "bahrain-2027").sessions.every((session) => session.startsAtUtc === null));
 });
 
 test("歷史資料先配對上一年同站，否則回退同賽道最近一場", () => {

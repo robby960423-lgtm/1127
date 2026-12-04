@@ -51,6 +51,8 @@
 
     const repository = {
       listEvents() { return root.F1MockData.events.map((event) => ({ ...event })); },
+      listUpcomingEvents(now = new Date()) { return root.F1MockData.getUpcomingEvents(now).map((event) => ({ ...event })); },
+      getNextEvent(now = new Date()) { return root.F1MockData.getNextEvent(now); },
       getEvent(eventId) { return root.F1MockData.events.find((event) => event.id === eventId) || null; },
       getHistory(eventId) {
         const event = root.F1MockData.events.find((item) => item.id === eventId);
@@ -81,6 +83,7 @@
         return Boolean(enabled);
       },
       calculateReminderAt(startsAtUtc, minutesBefore = 10) {
+        if (!startsAtUtc) return null;
         const start = new Date(startsAtUtc);
         if (Number.isNaN(start.getTime())) return null;
         return new Date(start.getTime() - minutesBefore * 60 * 1000);

@@ -4,6 +4,7 @@
       id: "china-2026",
       seasonYear: 2026,
       round: 2,
+      endsAtUtc: "2026-03-15T10:00:00Z",
       name: "中國大獎賽",
       country: "CHINA",
       city: "上海",
@@ -32,6 +33,7 @@
       id: "monaco-2026",
       seasonYear: 2026,
       round: 8,
+      endsAtUtc: "2026-05-24T16:00:00Z",
       name: "摩納哥大獎賽",
       country: "MONACO",
       city: "蒙地卡羅",
@@ -60,6 +62,7 @@
       id: "abu-dhabi-2026",
       seasonYear: 2026,
       round: 24,
+      endsAtUtc: "2026-12-06T16:00:00Z",
       name: "阿布達比大獎賽",
       country: "UNITED ARAB EMIRATES",
       city: "阿布達比",
@@ -95,8 +98,57 @@
           ]
         }
       ]
+    },
+    {
+      id: "bahrain-2027",
+      seasonYear: 2027,
+      round: 1,
+      calendarStartDate: "2027-03-12",
+      calendarEndDate: "2027-03-14",
+      endsAtUtc: "2027-03-15T00:00:00Z",
+      name: "巴林大獎賽",
+      country: "BAHRAIN",
+      city: "薩基爾",
+      circuitId: "bahrain-international",
+      circuitName: "巴林國際賽道",
+      circuitNameEn: "BAHRAIN INTERNATIONAL CIRCUIT",
+      lengthKm: 5.412,
+      laps: 57,
+      lapRecord: "1:31.447 · Pedro de la Rosa · 2005",
+      description: "巴林國際賽道位於薩基爾沙漠，長直線末端的重煞車區提供多個超車機會。2027 年賽程已公布為 3 月 12–14 日；場次精確時間仍待官方公布。",
+      trackNotes: ["多段長直線與重煞車彎讓煞車穩定性格外重要。", "沙塵與賽道溫度變化會影響抓地力與輪胎管理。"],
+      mapPath: "M63 112 C47 100 46 80 60 68 L85 49 C99 39 117 42 125 56 L136 77 C142 90 156 94 167 85 L190 65 C203 54 222 57 229 72 C235 85 227 99 214 107 L193 120 C179 128 181 144 196 149 L226 159 C243 165 259 154 258 138 C257 124 269 115 283 120 C297 126 298 142 290 154 C278 173 258 181 235 176 L197 168 C177 164 159 155 150 138 L136 112 C128 98 113 96 102 107 L83 126 C77 132 68 122 63 112 Z",
+      modeZones: { status: "unpublished", straightModeZones: [], attackModeCheckpoints: [], publishedAt: null, sourceUrl: null },
+      sessions: [
+        { id: "bahrain-2027-fp1", type: "practice", label: "自由練習一", startsAtUtc: null, dateLabel: "週五 · 3 月 12 日" },
+        { id: "bahrain-2027-sprint-quali", type: "sprintQualifying", label: "衝刺排位賽", startsAtUtc: null, dateLabel: "週五 · 3 月 12 日" },
+        { id: "bahrain-2027-sprint", type: "sprint", label: "衝刺賽", startsAtUtc: null, dateLabel: "週六 · 3 月 13 日" },
+        { id: "bahrain-2027-quali", type: "qualifying", label: "排位賽", startsAtUtc: null, dateLabel: "週六 · 3 月 13 日" },
+        { id: "bahrain-2027-race", type: "race", label: "正賽", startsAtUtc: null, dateLabel: "週日 · 3 月 14 日" }
+      ],
+      historyRecords: []
     }
   ];
+
+  function getEventStart(event) {
+    const starts = (event.sessions || []).map((session) => session.startsAtUtc ? new Date(session.startsAtUtc).getTime() : NaN).filter(Number.isFinite);
+    if (starts.length) return Math.min(...starts);
+    const calendarStart = event.calendarStartDate ? new Date(`${event.calendarStartDate}T12:00:00Z`).getTime() : NaN;
+    return Number.isFinite(calendarStart) ? calendarStart : Infinity;
+  }
+  function getEventEnd(event) {
+    const explicitEnd = event.endsAtUtc ? new Date(event.endsAtUtc).getTime() : NaN;
+    if (Number.isFinite(explicitEnd)) return explicitEnd;
+    const starts = (event.sessions || []).map((session) => session.startsAtUtc ? new Date(session.startsAtUtc).getTime() : NaN).filter(Number.isFinite);
+    return starts.length ? Math.max(...starts) + 3 * 60 * 60 * 1000 : -Infinity;
+  }
+  function getUpcomingEvents(now = new Date()) {
+    const nowMs = new Date(now).getTime();
+    return events.filter((event) => getEventEnd(event) > nowMs).sort((a, b) => getEventStart(a) - getEventStart(b));
+  }
+  function getNextEvent(now = new Date()) {
+    return getUpcomingEvents(now)[0] || null;
+  }
 
   function resolveHistory(event) {
     if (!event || !Array.isArray(event.historyRecords) || event.historyRecords.length === 0) return null;
@@ -109,7 +161,7 @@
     return latestAtCircuit ? { ...latestAtCircuit, matchType: "latest-at-circuit" } : null;
   }
 
-  const api = { events, resolveHistory };
+  const api = { events, resolveHistory, getUpcomingEvents, getNextEvent };
   root.F1MockData = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : window);
