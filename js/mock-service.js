@@ -24,6 +24,11 @@
   function createMockServices(storage) {
     const store = storage === undefined ? root.localStorage : storage;
     let state = safeRead(store);
+    const authListeners = new Set();
+
+    function emitAuthChange() {
+      authListeners.forEach((listener) => listener(state.currentUser ? { ...state.currentUser } : null));
+    }
 
     function persist() {
       if (!store) return;
@@ -36,16 +41,21 @@
     }
 
     const auth = {
+      ready: Promise.resolve(),
+      onChange(listener) { authListeners.add(listener); return () => authListeners.delete(listener); },
       getCurrentUser() { return state.currentUser ? { ...state.currentUser } : null; },
       mockSignIn() {
         state.currentUser = { ...DEMO_USER };
         getUserSettings(DEMO_USER.uid);
         persist();
+        emitAuthChange();
         return { ...state.currentUser };
       },
+      async signInWithGoogle() { return this.mockSignIn(); },
       signOut() {
         state.currentUser = null;
         persist();
+        emitAuthChange();
       }
     };
 

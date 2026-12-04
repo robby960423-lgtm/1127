@@ -1,0 +1,73 @@
+rules_version = '2';
+
+// Private profile and reminder settings are scoped to the signed-in owner.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function parentUserExists(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    function validSessionId(sessionId) {
+      return sessionId is string &&
+        sessionId.size() > 0 &&
+        sessionId.size() <= 64 &&
+        sessionId.matches('^[a-zA-Z0-9-]+$');
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list, delete: if false;
+      allow create: if isOwner(userId) &&
+        request.resource.data.keys().hasOnly(['uid', 'createdAt', 'updatedAt']) &&
+        request.resource.data.keys().hasAll(['uid', 'createdAt', 'updatedAt']) &&
+        request.resource.data.uid == userId &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time;
+      allow update: if isOwner(userId) &&
+        request.resource.data.keys().hasOnly(['uid', 'createdAt', 'updatedAt']) &&
+        request.resource.data.keys().hasAll(['uid', 'createdAt', 'updatedAt']) &&
+        request.resource.data.uid == userId &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.updatedAt == request.time;
+
+      match /sessionPreferences/{sessionId} {
+        allow get, list, delete: if isOwner(userId) && parentUserExists(userId);
+        allow create: if isOwner(userId) && parentUserExists(userId) &&
+          validSessionId(sessionId) &&
+          request.resource.data.keys().hasOnly(['sessionId', 'enabled', 'createdAt', 'updatedAt']) &&
+          request.resource.data.keys().hasAll(['sessionId', 'enabled', 'createdAt', 'updatedAt']) &&
+          request.resource.data.sessionId == sessionId &&
+          request.resource.data.enabled == true &&
+          request.resource.data.createdAt == request.time &&
+          request.resource.data.updatedAt == request.time;
+        allow update: if isOwner(userId) && parentUserExists(userId) &&
+          validSessionId(sessionId) &&
+          request.resource.data.keys().hasOnly(['sessionId', 'enabled', 'createdAt', 'updatedAt']) &&
+          request.resource.data.keys().hasAll(['sessionId', 'enabled', 'createdAt', 'updatedAt']) &&
+          request.resource.data.sessionId == sessionId &&
+          request.resource.data.enabled == true &&
+          request.resource.data.createdAt == resource.data.createdAt &&
+          request.resource.data.updatedAt == request.time;
+      }
+
+      match /settings/{settingId} {
+        allow get: if isOwner(userId) && parentUserExists(userId) && settingId == 'notifications';
+        allow list, delete: if false;
+        allow create, update: if isOwner(userId) && parentUserExists(userId) &&
+          settingId == 'notifications' &&
+          request.resource.data.keys().hasOnly(['pushEnabled', 'updatedAt']) &&
+          request.resource.data.keys().hasAll(['pushEnabled', 'updatedAt']) &&
+          request.resource.data.pushEnabled is bool &&
+          request.resource.data.updatedAt == request.time;
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

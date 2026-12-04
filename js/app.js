@@ -1,7 +1,10 @@
 (function () {
   "use strict";
 
-  const services = window.F1MockServices.createMockServices(window.localStorage);
+  const usingFirebase = Boolean(window.F1FirebaseServices && window.firebase && window.F1FirebaseConfig);
+  const services = usingFirebase
+    ? window.F1FirebaseServices.createFirebaseServices(window.firebase)
+    : window.F1MockServices.createMockServices(window.localStorage);
   const pages = {
     schedule: { id: "page-schedule", title: "賽程總覽" },
     track: { id: "page-track", title: "賽道資訊" },
@@ -70,9 +73,12 @@
   function renderAccount() {
     const user = currentUser();
     const avatar = $("#account-avatar");
-    $("#account-label").textContent = user ? "示範帳號　登出" : "Google 登入";
-    avatar.textContent = user ? "示" : "訪";
+    $("#account-label").textContent = user ? "登出 Google 帳號" : "Google 登入";
+    avatar.textContent = user ? (user.displayName || "G").trim().charAt(0) : "訪";
     avatar.classList.toggle("is-user", Boolean(user));
+    if (!usingFirebase) {
+      $("#service-banner").innerHTML = `<span class="demo-banner-icon">i</span><span>Firebase SDK 尚未載入；目前使用本機模擬登入與偏好資料，請確認網路連線後重新整理。</span>`;
+    }
   }
   function renderNavigation() {
     $$("[data-page]").forEach((button) => button.classList.toggle("is-active", button.dataset.page === currentPage));
@@ -147,7 +153,7 @@
     const event = selectedEvent();
     const count = event ? event.sessions.filter((session) => draftSessionIds.has(session.id)).length : 0;
     $("#schedule-reminder-summary").textContent = user
-      ? `已選 ${count} 個場次 · 開賽前 10 分鐘提醒（模擬）`
+      ? `已選 ${count} 個場次 · 固定於開賽前 10 分鐘提醒`
       : event ? "登入後可選擇個別場次提醒" : "目前沒有可設定的未來場次";
   }
   function renderModeStatus(event, detailed = false) {
@@ -249,7 +255,7 @@
     const target = $("#settings-content");
     const user = currentUser();
     if (!user) {
-      target.innerHTML = `<section class="panel guest-settings"><span class="gate-icon" aria-hidden="true">♧</span><h2>登入後設定推播</h2><p>選擇想接收提醒的分站與場次，推播偏好會保存在此瀏覽器的模擬資料中。正式版將由 Firebase 同步至你的帳號。</p><button class="button button-primary" type="button" data-login>模擬 Google 登入</button></section>`;
+      target.innerHTML = `<section class="panel guest-settings"><span class="gate-icon" aria-hidden="true">♧</span><h2>登入後設定推播</h2><p>選擇想接收提醒的分站與場次，提醒偏好會同步保存在你的 Firebase 帳號。</p><button class="button button-primary" type="button" data-login>Google 登入以設定提醒</button></section>`;
       return;
     }
     const pushEnabled = services.notifications.isEnabled(user.uid);
@@ -267,20 +273,27 @@
     </article>`).join("");
     target.innerHTML = `<div class="settings-layout">
       <div class="settings-side">
-        <section class="panel"><p class="eyebrow">ACCOUNT</p><div class="settings-profile"><span class="profile-avatar">示</span><div><strong>${escapeHtml(user.displayName)}</strong><small>${escapeHtml(user.email)} · 模擬 Google 帳號</small></div></div>
-          <div class="settings-toggle-row"><div class="settings-toggle-copy"><strong>啟用模擬推播</strong><small>不會向裝置發出通知</small></div><label class="switch"><input type="checkbox" id="push-enabled" ${pushEnabled ? "checked" : ""} aria-label="啟用模擬推播"><span class="switch-track"></span></label></div>
-          <div class="push-status ${pushEnabled ? "is-ready" : ""}" id="push-status"><span class="push-status-icon" aria-hidden="true">${pushEnabled ? "✓" : "◷"}</span><div><strong>${pushEnabled ? "模擬推播已啟用" : "尚未啟用推播"}</strong><p>${pushEnabled ? "此狀態只保存在本瀏覽器；正式版需另外授權瀏覽器通知。" : "開啟後可預覽設定流程；目前不會呼叫通知服務。"}</p></div></div>
+        <section class="panel"><p class="eyebrow">ACCOUNT</p><div class="settings-profile"><span class="profile-avatar">${escapeHtml((user.displayName || "G").trim().charAt(0))}</span><div><strong>${escapeHtml(user.displayName)}</strong><small>${escapeHtml(user.email)} · Google 帳號</small></div></div>
+          <div class="settings-toggle-row"><div class="settings-toggle-copy"><strong>希望接收賽事推播</strong><small>同步保存接收偏好</small></div><label class="switch"><input type="checkbox" id="push-enabled" ${pushEnabled ? "checked" : ""} aria-label="設定接收賽事推播"><span class="switch-track"></span></label></div>
+          <div class="push-status ${pushEnabled ? "is-ready" : ""}" id="push-status"><span class="push-status-icon" aria-hidden="true">${pushEnabled ? "✓" : "◷"}</span><div><strong>${pushEnabled ? "已保存推播偏好" : "尚未訂閱賽事推播"}</strong><p>偏好已同步至 Firebase；通知派送與裝置授權將在後續階段接上。</p></div></div>
           <div class="settings-actions"><button class="button button-outline button-small" id="sign-out" type="button">登出</button></div>
         </section>
-        <section class="settings-info"><h3>Apple 裝置使用說明</h3><p>正式網頁推播需 iOS／iPadOS 16.4 以上，將網站加入主畫面並允許通知。此展示版只模擬狀態，不會申請通知權限。</p></section>
+        <section class="settings-info"><h3>Apple 裝置使用說明</h3><p>正式網頁推播需 iOS／iPadOS 16.4 以上，將網站加入主畫面並允許通知。目前階段尚未申請通知權限。</p></section>
         <div class="settings-note">提醒時間固定為預定開賽前 10 分鐘。正式版排程可能受 GitHub Actions 執行延遲影響。</div>
       </div>
       <section class="panel"><div class="panel-heading"><div><p class="eyebrow">SESSION SELECTION</p><h2>選擇提醒場次</h2></div><span class="quiet-chip">${draftSessionIds.size} 個場次已選</span></div><div class="settings-event-list">${eventCards || `<div class="empty-note">目前沒有已公布的未來場次。</div>`}</div><div class="settings-save-row"><span id="settings-save-status" aria-live="polite">設定尚未儲存</span><button class="button button-primary" id="save-settings" type="button">儲存提醒設定</button></div></section>
     </div>`;
     $("#push-enabled").addEventListener("change", (event) => {
-      services.notifications.setEnabled(user.uid, event.target.checked);
-      renderSettingsPage();
-      showToast(event.target.checked ? "模擬推播已啟用" : "已關閉模擬推播");
+      const enabled = event.target.checked;
+      event.target.disabled = true;
+      services.notifications.setEnabled(user.uid, enabled).then(() => {
+        renderSettingsPage();
+        showToast(enabled ? "推播偏好已同步" : "已取消推播偏好");
+      }).catch((error) => {
+        console.error("Unable to save notification preference.", error);
+        renderSettingsPage();
+        showToast("同步失敗，請稍後再試");
+      });
     });
     $$("[data-setting-session]").forEach((input) => input.addEventListener("change", () => {
       if (input.checked) draftSessionIds.add(input.dataset.settingSession);
@@ -294,40 +307,83 @@
     $("#sign-out").addEventListener("click", handleSignOut);
 
   }
-  function saveAllPreferences() {
+  async function saveAllPreferences() {
     const user = currentUser();
     if (!user) { openAuthDialog(); return; }
-    services.preferences.saveSelectedSessionIds(user.uid, [...draftSessionIds]);
-    $("#settings-save-status").textContent = "已儲存至此瀏覽器（模擬）";
-    $("#settings-save-status").style.color = "var(--green)";
-    renderSchedule();
-    showToast("提醒設定已儲存（模擬）");
+    const button = $("#save-settings");
+    if (button) button.disabled = true;
+    try {
+      await services.preferences.saveSelectedSessionIds(user.uid, [...draftSessionIds]);
+      $("#settings-save-status").textContent = "已同步至 Firebase 帳號";
+      $("#settings-save-status").style.color = "var(--green)";
+      renderSchedule();
+      showToast("提醒設定已同步");
+    } catch (error) {
+      console.error("Unable to save session preferences.", error);
+      const status = $("#settings-save-status");
+      if (status) { status.textContent = "同步失敗，請檢查網路或稍後重試"; status.style.color = "var(--red)"; }
+      showToast("提醒設定同步失敗");
+    } finally {
+      if (button) button.disabled = false;
+    }
   }
-  function saveCurrentEventPreferences() {
+  async function saveCurrentEventPreferences() {
     const user = currentUser();
     if (!user) { openAuthDialog(); return; }
-    services.preferences.saveSelectedSessionIds(user.uid, [...draftSessionIds]);
-    $("#schedule-save-status").textContent = "已儲存至此瀏覽器（模擬）";
-    updateScheduleSummary();
-    showToast("此分站提醒設定已儲存");
+    const button = $("#save-schedule");
+    button.disabled = true;
+    try {
+      await services.preferences.saveSelectedSessionIds(user.uid, [...draftSessionIds]);
+      $("#schedule-save-status").textContent = "已同步至 Firebase 帳號";
+      updateScheduleSummary();
+      showToast("此分站提醒設定已同步");
+    } catch (error) {
+      console.error("Unable to save schedule preferences.", error);
+      $("#schedule-save-status").textContent = "同步失敗，請檢查網路或稍後重試";
+      showToast("提醒設定同步失敗");
+    } finally {
+      button.disabled = false;
+    }
   }
   function openAuthDialog() {
     const dialog = $("#auth-dialog");
     if (!dialog.open) dialog.showModal();
   }
-  function handleLogin() {
-    services.auth.mockSignIn();
+  async function handleLogin() {
+    const button = $("#demo-login");
+    let signedIn = false;
+    button.disabled = true;
+    try {
+      await services.auth.signInWithGoogle();
+      signedIn = true;
+    } catch (error) {
+      console.error("Google sign-in failed.", error);
+      const message = error && error.code === "auth/unauthorized-domain"
+        ? "此網站網域尚未加入 Firebase 授權網域。"
+        : error && error.code === "auth/popup-closed-by-user"
+          ? "登入視窗已關閉。"
+          : "Google 登入失敗，請稍後重試。";
+      showToast(message);
+    } finally {
+      button.disabled = false;
+    }
     selectedForUser();
-    $("#auth-dialog").close();
+    if (signedIn) $("#auth-dialog").close();
     renderAll();
-    showToast("已進入模擬帳號；資料只儲存在此瀏覽器");
+    if (signedIn && currentUser()) showToast("已登入 Google 帳號");
   }
-  function handleSignOut() {
-    services.auth.signOut();
+  async function handleSignOut() {
+    try {
+      await services.auth.signOut();
+    } catch (error) {
+      console.error("Sign-out failed.", error);
+      showToast("登出失敗，請稍後重試");
+      return;
+    }
     selectedForUser();
     renderAll();
     showPage("schedule");
-    showToast("已登出模擬帳號");
+    showToast("已登出 Google 帳號");
   }
   function renderAll() {
     const nextEvent = services.repository.getNextEvent();
@@ -402,8 +458,20 @@
   });
   $("#save-schedule").addEventListener("click", saveCurrentEventPreferences);
 
-  selectedForUser();
-  renderAll();
+  let appReady = false;
+  services.auth.onChange(() => {
+    if (!appReady) return;
+    selectedForUser();
+    renderAll();
+  });
+  services.auth.ready.then(() => {
+    appReady = true;
+    selectedForUser();
+    renderAll();
+  }).catch((error) => {
+    console.error("Service initialization failed.", error);
+    renderAll();
+  });
   window.setInterval(refreshUpcomingEvent, 60 * 1000);
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) refreshUpcomingEvent();
