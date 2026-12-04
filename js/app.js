@@ -255,11 +255,12 @@
     const target = $("#settings-content");
     const user = currentUser();
     if (!user) {
-      target.innerHTML = `<section class="panel guest-settings"><span class="gate-icon" aria-hidden="true">♧</span><h2>登入後設定推播</h2><p>選擇想接收提醒的分站與場次，提醒偏好會同步保存在你的 Firebase 帳號。</p><button class="button button-primary" type="button" data-login>Google 登入以設定提醒</button></section>`;
+      target.innerHTML = `<section class="panel guest-settings"><span class="gate-icon" aria-hidden="true">♧</span><h2>登入後設定推播</h2><p>選擇最近一站要接收提醒的場次，提醒偏好會同步保存在你的 Firebase 帳號。</p><button class="button button-primary" type="button" data-login>Google 登入以設定提醒</button></section>`;
       return;
     }
     const pushEnabled = services.notifications.isEnabled(user.uid);
-    const upcomingEvents = services.repository.listUpcomingEvents();
+    const nearestEvent = services.repository.getNextEvent();
+    const upcomingEvents = nearestEvent ? [nearestEvent] : [];
     const eventCards = upcomingEvents.map((event) => `<article class="settings-event">
       <div class="settings-event-heading"><div><strong>${event.seasonYear} 賽季 · 第 ${String(event.round).padStart(2, "0")} 站　${escapeHtml(event.name)}</strong><small>${escapeHtml(event.circuitName)} · ${formatDateRange(event)} · 台北時間</small></div></div>
       ${event.sessions.map((session) => {
