@@ -10,6 +10,7 @@
     const listeners = new Set();
     const userLoads = new Map();
     let currentUser = null;
+    let currentDeviceId = null;
     let readyResolve;
     let initialAuthResolved = false;
     const ready = new Promise((resolve) => { readyResolve = resolve; });
@@ -66,6 +67,85 @@
       return load;
     }
 
+    function getMessaging() {
+      if (!firebase.messaging || !firebase.messaging.isSupported) throw new Error("這個瀏覽器不支援網頁推播。");
+      return app.messaging();
+    }
+
+    if (firebase.messaging?.isSupported) {
+      firebase.messaging.isSupported().then((supported) => {
+        if (!supported) return;
+        getMessaging().onMessage((payload) => {
+          const notification = payload.notification;
+          if (!notification || !root.navigator?.serviceWorker) return;
+          root.navigator.serviceWorker.ready.then((registration) => registration.showNotification(notification.title || "F1 賽事提醒", {
+            body: notification.body || "賽事即將開始。",
+            icon: `${root.location.origin}${root.location.pathname.replace(/[^/]*$/, "")}icons/f1-icon.svg`,
+            tag: notification.tag || "f1-race-reminder"
+          })).catch((error) => console.warn("Unable to show a foreground FCM notification.", error));
+        });
+      }).catch((error) => console.warn("FCM foreground listener is unavailable.", error));
+    }
+
+    async function deviceDocumentId(token) {
+      if (!root.crypto?.subtle) throw new Error("此瀏覽器無法安全註冊推播裝置。");
+      const bytes = await root.crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
+      return [...new Uint8Array(bytes)].map((value) => value.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function registerPushDevice(uid) {
+      if (!root.F1FirebaseConfig.vapidKey) throw new Error("Firebase 尚未設定 Web Push 公開金鑰。");
+      if (!root.isSecureContext || !root.navigator?.serviceWorker || !root.Notification) {
+        throw new Error("目前環境不支援安全的網頁推播。");
+      }
+      const userAgent = root.navigator.userAgent || "";
+      const appleDevice = /iPhone|iPad|iPod/i.test(userAgent) || (userAgent.includes("Mac") && "ontouchend" in root.document);
+      if (appleDevice && !root.navigator.standalone && !root.matchMedia("(display-mode: standalone)").matches) {
+        throw new Error("請先將 F1資訊通加入主畫面，再從主畫面開啟並允許通知。");
+      }
+      const permission = root.Notification.permission === "granted"
+        ? "granted"
+        : await root.Notification.requestPermission();
+      if (permission !== "granted") throw new Error("尚未允許通知權限，因此沒有開啟推播。");
+      const support = await firebase.messaging.isSupported();
+      if (!support) throw new Error("此瀏覽器或裝置不支援 Firebase 網頁推播。");
+      const registration = await root.navigator.serviceWorker.register("./firebase-messaging-sw.js", { scope: "./" });
+      const messaging = getMessaging();
+      const token = await messaging.getToken({ vapidKey: root.F1FirebaseConfig.vapidKey, serviceWorkerRegistration: registration });
+      if (!token) throw new Error("無法取得這部裝置的推播識別碼。");
+      const deviceId = await deviceDocumentId(token);
+      const ref = db.collection("users").doc(uid).collection("devices").doc(deviceId);
+      const old = await ref.get();
+      const timestamp = firebase.firestore.FieldValue.serverTimestamp();
+      await ref.set({
+        token,
+        platform: appleDevice ? "apple-web" : "web",
+        createdAt: old.exists ? old.data().createdAt : timestamp,
+        updatedAt: timestamp
+      });
+      currentDeviceId = deviceId;
+      return { messaging, token, deviceId };
+    }
+
+    async function removePushDevice(uid) {
+      if (!uid || !root.F1FirebaseConfig.vapidKey || !root.navigator?.serviceWorker || !firebase.messaging?.isSupported) return;
+      try {
+        if (!root.Notification || root.Notification.permission !== "granted") return;
+        const support = await firebase.messaging.isSupported();
+        if (!support) return;
+        const registration = await root.navigator.serviceWorker.getRegistration("./");
+        if (!registration) return;
+        const messaging = getMessaging();
+        const token = await messaging.getToken({ vapidKey: root.F1FirebaseConfig.vapidKey, serviceWorkerRegistration: registration });
+        const deviceId = currentDeviceId || (token ? await deviceDocumentId(token) : null);
+        if (deviceId) await db.collection("users").doc(uid).collection("devices").doc(deviceId).delete();
+        currentDeviceId = null;
+        if (token) await messaging.deleteToken();
+      } catch (error) {
+        console.warn("Could not remove this browser's FCM registration.", error);
+      }
+    }
+
     authClient.onAuthStateChanged(async (firebaseUser) => {
       currentUser = toPublicUser(firebaseUser);
       if (!firebaseUser) {
@@ -106,6 +186,7 @@
         return currentUser;
       },
       async signOut() {
+        if (currentUser) await removePushDevice(currentUser.uid);
         await authClient.signOut();
         currentUser = null;
         clearUserCaches();
@@ -145,9 +226,12 @@
 
     const notifications = {
       isEnabled(uid) { return Boolean(uid && notificationCache.get(uid)); },
+      isConfigured() { return Boolean(root.F1FirebaseConfig.vapidKey); },
       async setEnabled(uid, enabled) {
         if (!uid || !currentUser || currentUser.uid !== uid) throw new Error("請先登入再設定推播。");
         const pushEnabled = Boolean(enabled);
+        if (pushEnabled) await registerPushDevice(uid);
+        else await removePushDevice(uid);
         await db.collection("users").doc(uid).collection("settings").doc("notifications").set({
           pushEnabled,
           updatedAt: firebase.firestore.FieldValue.serverTimestamp()

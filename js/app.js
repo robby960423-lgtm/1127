@@ -176,7 +176,7 @@
   }
   function renderTrackSummary(event) {
     $("#track-summary-name").textContent = event.circuitName;
-    $("#track-summary-length").textContent = `${event.lengthKm.toFixed(3)} 公里`;
+    $("#track-summary-length").textContent = Number.isFinite(event.lengthKm) ? `${event.lengthKm.toFixed(3)} 公里` : "長度待補";
     $("#schedule-track-map").innerHTML = window.F1MapRenderer.renderTrackSvg(event);
     $("#schedule-mode-status").innerHTML = renderModeStatus(event);
     $("#track-summary-foot").textContent = event.modeZones.status === "published"
@@ -202,18 +202,21 @@
     $("#track-detail-location").textContent = `${event.circuitNameEn} · ${event.city.toUpperCase()}`;
     $("#track-detail-name").textContent = event.circuitName;
     $("#track-description").textContent = event.description;
+    const lapRecord = event.lapRecord || "待同步";
     $("#track-facts").innerHTML = [
-      ["賽道長度", `${event.lengthKm.toFixed(3)} 公里`],
-      ["正賽圈數", `${event.laps} 圈`],
-      ["單圈紀錄", event.lapRecord.split(" · ")[0]],
-      ["紀錄車手／年份", event.lapRecord.split(" · ").slice(1).join(" · ")]
+      ["賽道長度", Number.isFinite(event.lengthKm) ? `${event.lengthKm.toFixed(3)} 公里` : "待同步"],
+      ["正賽圈數", Number.isFinite(event.laps) ? `${event.laps} 圈` : "待同步"],
+      ["單圈紀錄", lapRecord.split(" · ")[0]],
+      ["紀錄車手／年份", lapRecord.split(" · ").slice(1).join(" · ") || (lapRecord === "待同步" ? "待同步" : "")]
     ].map(([label, value]) => `<div class="fact-chip"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`).join("");
     $("#track-detail-map").innerHTML = window.F1MapRenderer.renderTrackSvg(event);
     $("#mode-detail-list").innerHTML = renderModeStatus(event, true);
     $("#mode-release-chip").textContent = event.modeZones.status === "published" ? "已公布" : "等待官方資料";
     $("#mode-source-line").textContent = event.modeZones.sourceUrl ? `資料來源：官方公告 · 更新 ${event.modeZones.publishedAt || ""}` : "資料來源：官方發布後同步 · 目前尚未公布";
     $("#track-note-body").innerHTML = `<p>${escapeHtml(event.description)}</p><ul>${event.trackNotes.map((note) => `<li>${escapeHtml(note)}</li>`).join("")}</ul>`;
-    $("#track-source-line").textContent = "賽道基本資料：前端模擬內容；正式資料來源待串接。";
+    $("#track-source-line").textContent = event.dataSources?.circuitMap
+      ? "賽道地圖：MultiViewer 公開賽道資料 · 長度、圈數與紀錄尚待補入可靠來源。"
+      : "賽道地圖：示意底圖 · 賽道基本資料尚待補入可靠來源。";
   }
   function renderTyres(tyres) {
     return (tyres || []).map((tyre, index) => {
@@ -247,7 +250,7 @@
       <div class="history-feature"><span class="history-year-large">${history.year}</span><div class="history-feature-copy"><span class="history-label">${escapeHtml(history.eventName)} · ${historyTypeLabel(history)}</span><h2>${escapeHtml(history.winner || "賽果未提供")}</h2><p>正賽冠軍 · 桿位 ${escapeHtml(history.pole || "未提供")}</p></div></div>
       <div class="history-meta-grid"><div class="history-meta-box"><span>歷史年度</span><strong>${history.year}</strong></div><div class="history-meta-box"><span>正賽圈數</span><strong>${history.raceLaps ? `${history.raceLaps} 圈` : "未提供"}</strong></div><div class="history-meta-box"><span>資料配對</span><strong>${historyTypeLabel(history)}</strong></div></div>
       <div class="history-section"><div class="panel-heading"><div><p class="eyebrow">RACE STRATEGY</p><h2>實際輪胎策略</h2></div><span class="quiet-chip">主流與特殊策略</span></div><div class="strategy-grid">${strategyMarkup}</div></div>
-      <div class="strategy-disclaimer">策略資料依模擬來源欄位呈現。主流與特殊策略需由實際 stint 樣本彙整；來源未提供的車手數與樣本數不會自行推算。此展示版不連接外部資料 API。</div>
+      <div class="strategy-disclaimer">輪胎策略依正賽 stint 記錄彙整；主流策略採用人數最多的輪胎序列，特殊策略優先顯示不同停站數的次高樣本。未提供的樣本數不推測補值。</div>
       <div class="strategy-source">資料來源：${source} · ${escapeHtml(history.year)} 年資料</div>
     </section>`;
   }
@@ -275,16 +278,17 @@
     target.innerHTML = `<div class="settings-layout">
       <div class="settings-side">
         <section class="panel"><p class="eyebrow">ACCOUNT</p><div class="settings-profile"><span class="profile-avatar">${escapeHtml((user.displayName || "G").trim().charAt(0))}</span><div><strong>${escapeHtml(user.displayName)}</strong><small>${escapeHtml(user.email)} · Google 帳號</small></div></div>
-          <div class="settings-toggle-row"><div class="settings-toggle-copy"><strong>希望接收賽事推播</strong><small>同步保存接收偏好</small></div><label class="switch"><input type="checkbox" id="push-enabled" ${pushEnabled ? "checked" : ""} aria-label="設定接收賽事推播"><span class="switch-track"></span></label></div>
-          <div class="push-status ${pushEnabled ? "is-ready" : ""}" id="push-status"><span class="push-status-icon" aria-hidden="true">${pushEnabled ? "✓" : "◷"}</span><div><strong>${pushEnabled ? "已保存推播偏好" : "尚未訂閱賽事推播"}</strong><p>偏好已同步至 Firebase；通知派送與裝置授權將在後續階段接上。</p></div></div>
+          <div class="settings-toggle-row"><div class="settings-toggle-copy"><strong>希望接收賽事推播</strong><small>同步保存接收偏好</small></div><label class="switch"><input type="checkbox" id="push-enabled" ${pushEnabled ? "checked" : ""} ${services.notifications.isConfigured() || pushEnabled ? "" : "disabled"} aria-label="設定接收賽事推播"><span class="switch-track"></span></label></div>
+          <div class="push-status ${pushEnabled && services.notifications.isConfigured() ? "is-ready" : ""}" id="push-status"><span class="push-status-icon" aria-hidden="true">${pushEnabled && services.notifications.isConfigured() ? "✓" : "◷"}</span><div><strong>${services.notifications.isConfigured() ? (pushEnabled ? "已保存推播偏好" : "尚未訂閱賽事推播") : "推播服務待完成設定"}</strong><p>${services.notifications.isConfigured() ? "此裝置通知權限、FCM Token 與帳號偏好會同步至 Firebase。" : "尚缺 Firebase Web Push 公開金鑰；設定完成後即可註冊本裝置通知。"}</p></div></div>
           <div class="settings-actions"><button class="button button-outline button-small" id="sign-out" type="button">登出</button></div>
         </section>
-        <section class="settings-info"><h3>Apple 裝置使用說明</h3><p>正式網頁推播需 iOS／iPadOS 16.4 以上，將網站加入主畫面並允許通知。目前階段尚未申請通知權限。</p></section>
+        <section class="settings-info"><h3>Apple 裝置使用說明</h3><p>iPhone／iPad 請使用 iOS／iPadOS 16.4 以上，先將網站加入主畫面，再從主畫面開啟並允許通知。</p></section>
         <div class="settings-note">提醒時間固定為預定開賽前 10 分鐘。正式版排程可能受 GitHub Actions 執行延遲影響。</div>
       </div>
       <section class="panel"><div class="panel-heading"><div><p class="eyebrow">SESSION SELECTION</p><h2>選擇提醒場次</h2></div><span class="quiet-chip">${draftSessionIds.size} 個場次已選</span></div><div class="settings-event-list">${eventCards || `<div class="empty-note">目前沒有已公布的未來場次。</div>`}</div><div class="settings-save-row"><span id="settings-save-status" aria-live="polite">設定尚未儲存</span><button class="button button-primary" id="save-settings" type="button">儲存提醒設定</button></div></section>
     </div>`;
-    $("#push-enabled").addEventListener("change", (event) => {
+    const pushToggle = $("#push-enabled");
+    if (pushToggle) pushToggle.addEventListener("change", (event) => {
       const enabled = event.target.checked;
       event.target.disabled = true;
       services.notifications.setEnabled(user.uid, enabled).then(() => {
@@ -293,7 +297,7 @@
       }).catch((error) => {
         console.error("Unable to save notification preference.", error);
         renderSettingsPage();
-        showToast("同步失敗，請稍後再試");
+        showToast(error?.message || "同步失敗，請稍後再試");
       });
     });
     $$("[data-setting-session]").forEach((input) => input.addEventListener("change", () => {

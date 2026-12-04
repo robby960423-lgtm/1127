@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "F1資訊通",
+  "short_name": "F1資訊通",
+  "description": "F1賽程、賽道情報與開賽提醒",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#14263d",
+  "icons": [
+    { "src": "./icons/f1-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

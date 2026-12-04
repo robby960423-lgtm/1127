@@ -1,0 +1,12 @@
+{
+  "name": "f1-info-1127-backend-jobs",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "sync:calendar": "node scripts/sync-calendar.mjs",
+    "dispatch:reminders": "node scripts/dispatch-reminders.cjs"
+  },
+  "dependencies": {
+    "firebase-admin": "14.5.1"
+  }
+}

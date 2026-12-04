@@ -5,5 +5,7 @@ window.F1FirebaseConfig = Object.freeze({
   projectId: "f1-info-1127",
   storageBucket: "f1-info-1127.firebasestorage.app",
   messagingSenderId: "720765125084",
-  appId: "1:720765125084:web:e498b639626b039c0b0f19"
+  appId: "1:720765125084:web:e498b639626b039c0b0f19",
+  // Add the public Web Push certificate key generated in Firebase Console.
+  vapidKey: ""
 });

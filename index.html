@@ -5,17 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14263d">
   <meta name="description" content="F1資訊通：瀏覽賽程、賽道介紹與分站歷史，並設定場次提醒。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.webmanifest">
   <title>F1資訊通｜賽程與賽道情報</title>
   <link rel="stylesheet" href="./styles.css">
+  <script src="./js/calendar-data.js" defer></script>
   <script src="./js/mock-data.js" defer></script>
   <script src="./js/mock-service.js" defer></script>
   <script src="./js/map-renderer.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging-compat.js" defer></script>
   <script src="./js/firebase-config.js" defer></script>
-  <script src="./js/firebase-service.js?v=auth-cache-fix-20261204" defer></script>
-  <script src="./js/app.js?v=auth-cache-fix-20261204" defer></script>
+  <script src="./js/firebase-service.js?v=backend-calendar-push-20261204" defer></script>
+  <script src="./js/app.js?v=backend-calendar-push-20261204" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -47,7 +52,7 @@
         </div>
       </header>
 
-      <div class="demo-banner" id="service-banner" role="status"><span class="demo-banner-icon">i</span><span>賽程、賽道與歷史資料目前使用展示資料；Google 登入及提醒偏好已串接 Firebase，實際推播排程尚未啟用。</span></div>
+      <div class="demo-banner" id="service-banner" role="status"><span class="demo-banner-icon">i</span><span>賽程每日由 OpenF1 同步；登入與偏好儲存在 Firebase。推播服務待完成 Web Push 金鑰及 GitHub Secret 設定。</span></div>
 
       <div class="page-wrap">
         <section class="page-view is-visible" id="page-schedule" aria-labelledby="schedule-title">

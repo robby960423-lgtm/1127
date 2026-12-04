@@ -1,5 +1,5 @@
 (function (root) {
-  const events = [
+  const fallbackEvents = [
     {
       id: "china-2026",
       seasonYear: 2026,
@@ -129,6 +129,16 @@
       historyRecords: []
     }
   ];
+
+  const calendarEvents = root.F1CalendarData && Array.isArray(root.F1CalendarData.events)
+    ? root.F1CalendarData.events
+    : null;
+  const events = calendarEvents
+    ? calendarEvents.map((event) => {
+      const fallback = fallbackEvents.find((item) => item.id === event.id || (item.seasonYear === event.seasonYear && item.name === event.name));
+      return fallback ? { ...fallback, ...event } : event;
+    })
+    : fallbackEvents;
 
   function getEventStart(event) {
     const starts = (event.sessions || []).map((session) => session.startsAtUtc ? new Date(session.startsAtUtc).getTime() : NaN).filter(Number.isFinite);

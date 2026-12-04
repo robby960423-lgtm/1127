@@ -1,10 +1,27 @@
 rules_version = '2';
 
-// Private profile and reminder settings are scoped to the signed-in owner.
+// Data model:
+// users/{uid}: uid, createdAt, updatedAt (account metadata only)
+// users/{uid}/sessionPreferences/{sessionId}: enabled, createdAt, updatedAt
+// users/{uid}/settings/notifications: pushEnabled, updatedAt
+// users/{uid}/devices/{sha256Token}: token, platform, createdAt, updatedAt
+// Push tokens are visible only to their signed-in owner and the Admin SDK.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
     function isOwner(userId) {
-      return request.auth != null && request.auth.uid == userId;
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function uidNotModified(userId) {
+      return request.resource.data.uid == userId;
+    }
+
+    function uidUnchanged() {
+      return request.resource.data.uid == resource.data.uid;
     }
 
     function parentUserExists(userId) {
@@ -18,38 +35,65 @@ service cloud.firestore {
         sessionId.matches('^[a-zA-Z0-9-]+$');
     }
 
+    function isValidUser() {
+      return request.resource.data.keys().hasOnly(['uid', 'createdAt', 'updatedAt']) &&
+        request.resource.data.keys().hasAll(['uid', 'createdAt', 'updatedAt']) &&
+        request.resource.data.uid is string &&
+        request.resource.data.createdAt is timestamp &&
+        request.resource.data.updatedAt is timestamp;
+    }
+
+    function isValidSessionPreference(sessionId) {
+      return validSessionId(sessionId) &&
+        request.resource.data.keys().hasOnly(['sessionId', 'enabled', 'createdAt', 'updatedAt']) &&
+        request.resource.data.keys().hasAll(['sessionId', 'enabled', 'createdAt', 'updatedAt']) &&
+        request.resource.data.sessionId == sessionId &&
+        request.resource.data.enabled == true &&
+        request.resource.data.createdAt is timestamp &&
+        request.resource.data.updatedAt is timestamp;
+    }
+
+    function isValidNotificationSetting() {
+      return request.resource.data.keys().hasOnly(['pushEnabled', 'updatedAt']) &&
+        request.resource.data.keys().hasAll(['pushEnabled', 'updatedAt']) &&
+        request.resource.data.pushEnabled is bool &&
+        request.resource.data.updatedAt is timestamp;
+    }
+
+    function isValidDevice(deviceId) {
+      return deviceId is string &&
+        deviceId.matches('^[a-f0-9]{64}$') &&
+        request.resource.data.keys().hasOnly(['token', 'platform', 'createdAt', 'updatedAt']) &&
+        request.resource.data.keys().hasAll(['token', 'platform', 'createdAt', 'updatedAt']) &&
+        request.resource.data.token is string &&
+        request.resource.data.token.size() > 0 &&
+        request.resource.data.token.size() <= 4096 &&
+        request.resource.data.platform in ['web', 'apple-web'];
+    }
+
     match /users/{userId} {
       allow get: if isOwner(userId);
       allow list, delete: if false;
       allow create: if isOwner(userId) &&
-        request.resource.data.keys().hasOnly(['uid', 'createdAt', 'updatedAt']) &&
-        request.resource.data.keys().hasAll(['uid', 'createdAt', 'updatedAt']) &&
-        request.resource.data.uid == userId &&
+        isValidUser() &&
+        uidNotModified(userId) &&
         request.resource.data.createdAt == request.time &&
         request.resource.data.updatedAt == request.time;
       allow update: if isOwner(userId) &&
-        request.resource.data.keys().hasOnly(['uid', 'createdAt', 'updatedAt']) &&
-        request.resource.data.keys().hasAll(['uid', 'createdAt', 'updatedAt']) &&
-        request.resource.data.uid == userId &&
+        isValidUser() &&
+        uidUnchanged() &&
+        uidNotModified(userId) &&
         request.resource.data.createdAt == resource.data.createdAt &&
         request.resource.data.updatedAt == request.time;
 
       match /sessionPreferences/{sessionId} {
         allow get, list, delete: if isOwner(userId) && parentUserExists(userId);
         allow create: if isOwner(userId) && parentUserExists(userId) &&
-          validSessionId(sessionId) &&
-          request.resource.data.keys().hasOnly(['sessionId', 'enabled', 'createdAt', 'updatedAt']) &&
-          request.resource.data.keys().hasAll(['sessionId', 'enabled', 'createdAt', 'updatedAt']) &&
-          request.resource.data.sessionId == sessionId &&
-          request.resource.data.enabled == true &&
+          isValidSessionPreference(sessionId) &&
           request.resource.data.createdAt == request.time &&
           request.resource.data.updatedAt == request.time;
         allow update: if isOwner(userId) && parentUserExists(userId) &&
-          validSessionId(sessionId) &&
-          request.resource.data.keys().hasOnly(['sessionId', 'enabled', 'createdAt', 'updatedAt']) &&
-          request.resource.data.keys().hasAll(['sessionId', 'enabled', 'createdAt', 'updatedAt']) &&
-          request.resource.data.sessionId == sessionId &&
-          request.resource.data.enabled == true &&
+          isValidSessionPreference(sessionId) &&
           request.resource.data.createdAt == resource.data.createdAt &&
           request.resource.data.updatedAt == request.time;
       }
@@ -59,9 +103,21 @@ service cloud.firestore {
         allow list, delete: if false;
         allow create, update: if isOwner(userId) && parentUserExists(userId) &&
           settingId == 'notifications' &&
-          request.resource.data.keys().hasOnly(['pushEnabled', 'updatedAt']) &&
-          request.resource.data.keys().hasAll(['pushEnabled', 'updatedAt']) &&
-          request.resource.data.pushEnabled is bool &&
+          isValidNotificationSetting() &&
+          request.resource.data.updatedAt == request.time;
+      }
+
+      match /devices/{deviceId} {
+        allow get: if isOwner(userId) && parentUserExists(userId);
+        allow list: if false;
+        allow delete: if isOwner(userId) && parentUserExists(userId);
+        allow create: if isOwner(userId) && parentUserExists(userId) &&
+          isValidDevice(deviceId) &&
+          request.resource.data.createdAt == request.time &&
+          request.resource.data.updatedAt == request.time;
+        allow update: if isOwner(userId) && parentUserExists(userId) &&
+          isValidDevice(deviceId) &&
+          request.resource.data.createdAt == resource.data.createdAt &&
           request.resource.data.updatedAt == request.time;
       }
     }

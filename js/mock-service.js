@@ -86,6 +86,7 @@
 
     const notifications = {
       isEnabled(uid) { return Boolean(uid && getUserSettings(uid).pushEnabled); },
+      isConfigured() { return false; },
       setEnabled(uid, enabled) {
         if (!uid) throw new Error("請先登入再設定推播。");
         getUserSettings(uid).pushEnabled = Boolean(enabled);

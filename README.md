@@ -1,44 +1,47 @@
 # F1資訊通
 
-使用原生 HTML、CSS 與 JavaScript 的響應式 Web App，包含賽程總覽、賽道資訊、歷史資料及登入後的逐分站／逐場提醒偏好。
+使用原生 HTML、CSS 與 JavaScript 的響應式 Web App，支援訪客瀏覽、Google 登入、個人場次提醒及 Apple 主畫面網頁 App。
 
-## 本階段行為
+## 自動工作
 
-- 使用 `js/mock-data.js` 提供示範賽程、賽道、上一年同站賽果與策略資料；首頁會自動顯示進行中的賽站，週末結束後切到最近的未來賽站。
-- 分站瀏覽頁不提供手動選站下拉選單；登入後可在推播設定中勾選最近一站的提醒場次。
-- 推播設定僅顯示首頁目前的最近一站；賽事結束後會隨首頁自動切換至下一站。
-- 賽站切換會在時間到達後自動更新，使用者返回頁面時也會重新確認下一站。
-- 若官方公布了賽事日期但還沒公布場次時間，場次先列出日期並停用提醒勾選；精確時間同步後即可設定開賽前 10 分鐘提醒。
-- 使用 Firebase Authentication 的 Google 登入，以及 Firestore 同步個人提醒偏好。
-- 賽程、賽道、歷史賽果與策略仍為展示資料；本階段尚未接外部賽程 API、AI API 或實際推播派送。
-- 所有賽事時間由 UTC 轉為 `Asia/Taipei` 顯示；提醒時間以開賽前 10 分鐘計算。
-- 歷史資料先配對上一年同站；找不到時回退同賽道最近一次賽事；沒有資料時顯示空狀態。
-- 賽道圖在直線模式區或攻擊模式檢查點未公布時仍會顯示底圖。
+- `scripts/sync-calendar.mjs` 每日讀取 OpenF1 當年度與下一年度賽程，排除取消的分站，同步練習、衝刺、排位與正賽時間。
+- `.github/workflows/sync-calendar.yml` 每日台北時間 11:13 執行。賽程有變更時，會提交 `js/calendar-data.js` 至 `main`，GitHub Pages 隨之更新；也可手動執行 workflow。
+- 賽道線圖優先取自 MultiViewer 公開賽道資料；來源暫缺時保留靜態或通用底圖。賽道長度、圈數與單圈紀錄仍依既有來源提供，缺少時標示待補。
+- 目前最近一站的歷史正賽、冠軍、桿位及輪胎策略會從 OpenF1 匯入；優先找上一年同賽道，沒有該年比賽時回查同賽道最近一次有結果的賽事。
+- `.github/workflows/dispatch-reminders.yml` 每 5 分鐘檢查目前提醒窗口，透過 Firebase Admin SDK 派送推播。GitHub Actions 可能延遲，無法保證剛好在預定時間執行。
+
+## Firebase 資料
+
+- Firebase 專案：`f1-info-1127`；Firestore Standard、`asia-east1`、Spark 免費方案，未連結 Cloud Billing。
+- `js/firebase-service.js` 負責 Google 登入、提醒偏好與裝置 Token 註冊。
+- `firebase-messaging-sw.js` 負責網頁背景通知；`manifest.webmanifest` 提供主畫面網頁 App 資訊。
+- Firestore 使用 `users/{uid}`、`users/{uid}/sessionPreferences/{sessionId}`、`users/{uid}/settings/notifications` 及 `users/{uid}/devices/{sha256Token}`。裝置 Token 只允許擁有人存取。
+- `users/{uid}/notificationDispatches/{sessionId}` 由 Admin SDK 保存派送紀錄，避免同一場次重複寄送；前端規則預設拒絕存取。
+- Firestore 安全規則已部署；未登入者與其他使用者不能讀取帳號偏好或推播 Token。
+
+## 啟用實際推播
+
+Firebase／GitHub 的推播憑證尚未設定。完成以下項目後，網站才會開放裝置訂閱，排程工作才會派送通知：
+
+1. Firebase Console → Project settings → Cloud Messaging → Web Push certificates，產生金鑰組，將**公開金鑰**填入 `js/firebase-config.js` 的 `vapidKey`。公開金鑰會隨網站程式部署；私鑰不可放進 Repo。
+2. 在 Google Cloud IAM 建立專用服務帳戶，僅授予 `Cloud Datastore User` (`roles/datastore.user`) 及 `Firebase Cloud Messaging API Admin` (`roles/firebasecloudmessaging.admin`)，下載 JSON 金鑰。這兩項權限分別供 Firestore 讀寫與 FCM 發送使用。
+3. GitHub Repo → Settings → Secrets and variables → Actions，新增 Secret `FIREBASE_SERVICE_ACCOUNT`，值為整份服務帳戶 JSON；新增 Repository variable `FCM_DISPATCH_ENABLED`，值設為 `true`。
+4. 提交 `vapidKey` 公開設定後，可手動執行 `Dispatch F1 reminders` workflow 確認排程環境與帳戶連線。
+
+推播程式只在預定開賽前 10 分鐘至開賽時間之間派送。這符合已選定的零費用方案，但 GitHub Actions 執行延遲可能影響提醒時間；Firestore 用量另受 Spark 免費配額限制。
+
+Apple 裝置支援 iOS／iPadOS 16.4 以上：使用者需先將網站「加入主畫面」，再從主畫面開啟網站並允許通知。
+
+## 資料限制
+
+OpenF1 與 MultiViewer 是非官方資料來源，可能晚於官方更正。歷史結果及策略只同步目前最近一站；完整賽道介紹與直線模式／攻擊模式公告目前尚未自動匯入，來源缺漏時不以推測補值。
 
 ## 本機開啟
 
-直接開啟 `index.html`，或在此資料夾執行：
+直接開啟 `index.html`，或執行：
 
 ```sh
 python -m http.server 8000
 ```
 
 再瀏覽 `http://localhost:8000`。
-
-## Firebase 設定
-
-Firebase 專案 ID 為 `f1-info-1127`，Firestore 區域為 `asia-east1`。前端公開設定放在 `js/firebase-config.js`；Firebase Web API key 是用來識別專案的公開設定值，存取保護由 Firestore Rules 負責。服務帳戶私鑰不得放進這個公開 Repo。
-
-- `js/firebase-service.js` 負責 Google 登入、使用者資料載入、場次偏好與推播意願保存。
-- `js/mock-service.js` 保留賽程、賽道與歷史資料的 repository，等後續資料匯入時可替換。
-- Firestore 使用 `users/{uid}`、`users/{uid}/sessionPreferences/{sessionId}` 與 `users/{uid}/settings/notifications`。
-- `firestore.rules` 限制使用者只能讀寫自己的帳號資料，其他集合預設拒絕。
-- Firebase 專案尚未連結 Cloud Billing；維持 Spark 免費方案，不啟用 Blaze。
-
-### Google 登入網域
-
-Firebase Console 的 Authentication → Settings → Authorized domains 需包含 `robby960423-lgtm.github.io`，登入才可從 GitHub Pages 使用。Firebase 的授權設定以整個網域為單位，不能只限制在 `/1127/`。本設定需由專案管理者在 Console 加入。
-
-### 本階段未涵蓋
-
-推播選擇及接收意願可寫入 Firestore，但尚未註冊裝置通知權限、FCM token 或排程派送。賽程、賽道與歷史策略目前也尚未自動同步；GitHub Actions 賽程同步與推播排程留待後續階段。
