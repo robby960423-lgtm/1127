@@ -228,7 +228,15 @@ function parseFiaModeRows(rows) {
 
   const detection = checkpoint("DETECTION");
   const activation = checkpoint("ACTIVATION");
-  if (!zones.length) return null;
+  const expectedZoneIds = [...new Set(rows.flatMap((row) => row.items.flatMap((item) =>
+    [...item.text.matchAll(/\bZONE\s+(A\d+)\b/gi)].map((match) => match[1].toUpperCase())
+  )))];
+  const parsedZoneIds = new Set(zones.map((zone) => zone.id));
+  const missingZoneIds = expectedZoneIds.filter((id) => !parsedZoneIds.has(id));
+  if (!zones.length || missingZoneIds.length) {
+    if (missingZoneIds.length) console.warn(`FIA mode table is incomplete; could not parse ${missingZoneIds.join(", ")}.`);
+    return null;
+  }
   return {
     zones,
     checkpoints: [
@@ -286,14 +294,13 @@ async function renderOfficialFiaMap(documentUrl, pageNumber, event) {
 
   const marginX = Math.round(18 * scale);
   const cropWidth = Math.max(1, pageCanvas.width - marginX * 2);
-  const cropHeight = pageCanvas.height;
-  const mapCanvas = createCanvas(cropWidth, cropHeight);
-  mapCanvas.getContext("2d").drawImage(pageCanvas, marginX, 0, cropWidth, cropHeight, 0, 0, cropWidth, cropHeight);
+  const mapCanvas = createCanvas(cropWidth, pageCanvas.height);
+  mapCanvas.getContext("2d").drawImage(pageCanvas, marginX, 0, cropWidth, pageCanvas.height, 0, 0, cropWidth, pageCanvas.height);
 
   const relativePath = `assets/official-circuit-maps/${event.id}.png`;
-  const absoluteDirectory = path.join(root, "assets", "official-circuit-maps");
-  await mkdir(absoluteDirectory, { recursive: true });
-  await writeFile(path.join(root, relativePath), mapCanvas.toBuffer("image/png"));
+  const directory = path.join(root, "assets", "official-circuit-maps");
+  await mkdir(directory, { recursive: true });
+  await writeFile(path.join(directory, `${event.id}.png`), mapCanvas.toBuffer("image/png"));
   return relativePath;
 }
 
@@ -314,12 +321,7 @@ function projectedCircuitGeometry(data) {
     x: offsetX + (point.x - minX) * scale,
     y: offsetY + (maxY - point.y) * scale
   });
-  const distances = [0];
-  for (let index = 1; index < points.length; index++) {
-    distances[index] = distances[index - 1] + Math.hypot(points[index].x - points[index - 1].x, points[index].y - points[index - 1].y);
-  }
-  const loopLength = distances.at(-1) + Math.hypot(points[0].x - points.at(-1).x, points[0].y - points.at(-1).y);
-  return { points, corners: data.corners || [], distances, loopLength, toSvg };
+  return { points, toSvg };
 }
 
 function circuitPath(data) {
@@ -333,129 +335,62 @@ function circuitPath(data) {
     }).join(" ") + " Z";
 }
 
-function makeTrackLocator(event) {
-  const geometry = event._geometry;
-  if (!geometry?.points?.length || !event.lengthKm || !geometry.corners?.length) return null;
-  const corners = new Map();
-  for (const corner of geometry.corners) {
-    const position = corner.trackPosition;
-    if (!Number.isFinite(Number(corner.number)) || !Number.isFinite(position?.x) || !Number.isFinite(position?.y)) continue;
-    let nearestIndex = 0, nearestDistance = Infinity;
-    geometry.points.forEach((point, index) => {
-      const distance = (point.x - position.x) ** 2 + (point.y - position.y) ** 2;
-      if (distance < nearestDistance) { nearestDistance = distance; nearestIndex = index; }
-    });
-    corners.set(Number(corner.number), geometry.distances[nearestIndex]);
-  }
-  const trackLengthMeters = event.lengthKm * 1000;
-  const rawLengthPerMeter = geometry.loopLength / trackLengthMeters;
-  const total = geometry.loopLength;
-  const mod = (value) => ((value % total) + total) % total;
-
-  function pointAt(distance) {
-    const target = mod(distance);
-    let index = geometry.distances.findIndex((value, i) => value <= target && (geometry.distances[i + 1] ?? total) >= target);
-    if (index < 0) index = geometry.points.length - 1;
-    const start = geometry.distances[index], end = geometry.distances[index + 1] ?? total;
-    const next = geometry.points[(index + 1) % geometry.points.length];
-    const current = geometry.points[index];
-    const fraction = end === start ? 0 : (target - start) / (end - start);
-    const coordinate = { x: current.x + (next.x - current.x) * fraction, y: current.y + (next.y - current.y) * fraction };
-    return { ...geometry.toSvg(coordinate), distance: target };
-  }
-
-  function distanceAtTurn(turn) { return corners.get(Number(turn)); }
-  function distanceFromTurn(turn, meters, direction = 1) {
-    const atTurn = distanceAtTurn(turn);
-    return atTurn == null ? null : mod(atTurn + direction * meters * rawLengthPerMeter);
-  }
-  function pathBetween(start, end) {
-    if (start == null || end == null) return null;
-    const startPoint = pointAt(start), endPoint = pointAt(end);
-    let forwardDistance = mod(end - start);
-    if (forwardDistance < 1) return null;
-    const inner = [];
-    if (end >= start) {
-      geometry.distances.forEach((distance, index) => { if (distance > start && distance < end) inner.push(geometry.points[index]); });
-    } else {
-      geometry.distances.forEach((distance, index) => { if (distance > start) inner.push(geometry.points[index]); });
-      geometry.distances.forEach((distance, index) => { if (distance < end) inner.push(geometry.points[index]); });
-    }
-    const points = [startPoint, ...inner.map(geometry.toSvg), endPoint];
-    return points.map((point, index) => `${index ? "L" : "M"}${point.x.toFixed(1)} ${point.y.toFixed(1)}`).join(" ");
-  }
-
-  function positionFromReference(reference) {
-    const location = String(reference || "").toLowerCase();
-    const relative = location.match(/(\d+(?:\.\d+)?)\s*m\s+(after|before)\s+t(\d+)/i);
-    const entry = location.match(/entry\s+t(\d+)/i);
-    if (entry) {
-      const distance = distanceAtTurn(Number(entry[1]));
-      return distance == null ? null : pointAt(distance);
-    }
-    if (!relative) return null;
-    const [, rawMeters, relation, rawTurn] = relative;
-    const distance = distanceFromTurn(Number(rawTurn), Number(rawMeters), relation === "after" ? 1 : -1);
-    return distance == null ? null : pointAt(distance);
-  }
-
-  function zonePath(reference) {
-    const location = String(reference || "");
-    const relative = location.match(/(\d+(?:\.\d+)?)\s*m\s+(after|before)\s+t(\d+)/i);
-    if (!relative) return null;
-    const [, rawMeters, relation, rawTurn] = relative;
-    const turn = Number(rawTurn), meters = Number(rawMeters);
-    const turns = [...corners.keys()].sort((a, b) => a - b);
-    const maxTurn = turns.at(-1), minTurn = turns[0];
-    const previousTurn = (turn - 1 < minTurn ? maxTurn : turn - 1);
-    const nextTurn = (turn + 1 > maxTurn ? minTurn : turn + 1);
-    if (relation === "after") {
-      return pathBetween(distanceFromTurn(turn, meters), distanceAtTurn(nextTurn));
-    }
-    return pathBetween(distanceAtTurn(previousTurn), distanceFromTurn(turn, meters, -1));
-  }
-
-  return { positionFromReference, zonePath };
-}
-
 async function refreshFiaModeInfo(event) {
   try {
     const document = await findFiaCircuitMap(event);
-    if (!document) return;
+    if (!document) {
+      event.modeZones = {
+        status: "unpublished",
+        straightModeZones: [],
+        attackModeCheckpoints: [],
+        publishedAt: null,
+        sourceUrl: null
+      };
+      console.log(`No current-season FIA mode document is available for ${event.name}; removed stale mode geometry.`);
+      return;
+    }
     const fiaDocument = await readFiaCircuitDocument(document.documentUrl, event);
     if (!fiaDocument) {
-      console.log(`No current-season FIA mode document is available for ${event.name} yet.`);
+      event.modeZones = {
+        status: "unpublished",
+        straightModeZones: [],
+        attackModeCheckpoints: [],
+        publishedAt: null,
+        sourceUrl: document.documentUrl,
+        geometryWarnings: ["FIA 模式區資料未通過完整性檢查"]
+      };
+      event.dataSources = { ...(event.dataSources || {}), modeZones: document.documentUrl };
+      console.warn(`FIA mode data for ${event.name} failed the meeting or completeness check; stale zone paths were cleared.`);
       return;
     }
     event.officialCircuitMap = await renderOfficialFiaMap(document.documentUrl, fiaDocument.pageNumber, event);
+    event.dataSources = { ...(event.dataSources || {}), officialCircuitMap: document.documentUrl };
     const modeData = fiaDocument.modeData;
     if (!modeData) {
-      event.dataSources = { ...(event.dataSources || {}), fiaDocuments: document.eventUrl, officialCircuitMap: document.documentUrl };
-      console.log(`Displayed official FIA circuit map for ${event.name}; mode-zone table is not published or could not be parsed yet.`);
+      event.modeZones = {
+        status: "unpublished",
+        straightModeZones: [],
+        attackModeCheckpoints: [],
+        publishedAt: null,
+        sourceUrl: document.documentUrl,
+        geometryWarnings: ["FIA 模式區資料未通過完整性檢查"]
+      };
+      event.dataSources = { ...(event.dataSources || {}), fiaDocuments: document.eventUrl, modeZones: document.documentUrl };
+      console.warn(`FIA mode-zone data for ${event.name} did not pass completeness checks; stale zone paths were cleared.`);
       return;
     }
 
-    const previous = event.modeZones || {};
-    const previousZones = previous.straightModeZones || [];
-    const previousPoints = previous.attackModeCheckpoints || [];
-    const locator = makeTrackLocator(event);
     const straightModeZones = modeData.zones.map((zone) => {
-      const old = previousZones.find((item) => typeof item !== "string" && new RegExp(`\\b${zone.id}\\b`, "i").test(item.label || ""));
       const activation = `一般抓地力啟動點：${formatFiaLocation(zone.normalGrip)}`;
       const lowGrip = zone.lowGrip && !/^n\/?a$/i.test(zone.lowGrip) ? `；低抓地力：${formatFiaLocation(zone.lowGrip)}` : "";
-      const path = old?.path || locator?.zonePath(zone.normalGrip);
       return {
-        label: old?.label || `${zone.id}｜直線模式區`,
-        description: `${activation}${lowGrip}`,
-        ...(path ? { path } : {})
+        id: zone.id,
+        label: `${zone.id}｜${zone.id === "A1" ? "主直道（T16–T1）" : "直線模式區"}`,
+        description: `${activation}${lowGrip}`
       };
     });
     const attackModeCheckpoints = modeData.checkpoints.map((point) => {
-      const old = previousPoints.find((item) => String(item.label || "").startsWith(point.kind));
-      const mapped = locator?.positionFromReference(point.location);
       return {
-        ...(Number.isFinite(old?.x) ? { x: old.x } : Number.isFinite(mapped?.x) ? { x: Number(mapped.x.toFixed(1)) } : {}),
-        ...(Number.isFinite(old?.y) ? { y: old.y } : Number.isFinite(mapped?.y) ? { y: Number(mapped.y.toFixed(1)) } : {}),
         label: `${point.kind}｜${formatFiaLocation(point.location)}`
       };
     });
@@ -467,7 +402,7 @@ async function refreshFiaModeInfo(event) {
       publishedAt,
       sourceUrl: document.documentUrl
     };
-    event.dataSources = { ...(event.dataSources || {}), modeZones: document.documentUrl, fiaDocuments: document.eventUrl };
+    event.dataSources = { ...(event.dataSources || {}), modeZones: document.documentUrl, fiaDocuments: document.eventUrl, officialCircuitMap: document.documentUrl };
     console.log(`Updated ${event.name} mode zones from FIA document (${publishedAt}).`);
   } catch (error) {
     console.warn(`FIA mode-zone update unavailable for ${event.name}: ${error.message}`);
@@ -628,12 +563,6 @@ for (let i = 0; i < years.length; i++) {
     const fallbackSessions = (fallback?.sessions || []).map((session) => ({ ...session }));
     const normalizedSessions = normalizeSessions(meetingSessions, eventId, fallbackSessions, meeting);
     const geometry = projectedCircuitGeometry(mapData);
-    const turnMarkers = (geometry?.corners || []).map((corner) => {
-      const point = corner.trackPosition;
-      if (!Number.isFinite(point?.x) || !Number.isFinite(point?.y)) return null;
-      const projected = geometry.toSvg(point);
-      return { number: Number(corner.number), x: Number(projected.x.toFixed(1)), y: Number(projected.y.toFixed(1)) };
-    }).filter((corner) => Number.isFinite(corner?.number));
     return {
       id: eventId,
       seasonYear: years[i],
@@ -646,11 +575,11 @@ for (let i = 0; i < years.length; i++) {
       city: meeting.location || "",
       circuitShortName: meeting.circuit_short_name || "",
       _geometry: geometry,
-      turnMarkers,
       circuitId: fallback?.circuitId || String(meeting.circuit_key),
       circuitName: circuit[0],
       circuitNameEn: circuit[1],
       circuitImage: meeting.circuit_image || null,
+      officialCircuitMap: fallback?.officialCircuitMap || null,
       lengthKm: fallback?.lengthKm ?? null,
       laps: fallback?.laps ?? null,
       lapRecord: fallback?.lapRecord || "待同步",

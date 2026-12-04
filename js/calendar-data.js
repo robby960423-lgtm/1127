@@ -3491,6 +3491,11 @@
       "circuitId": "yas-marina",
       "circuitName": "亞斯碼頭賽道",
       "circuitNameEn": "YAS MARINA CIRCUIT",
+      "startFinishPosition": {
+        "x": 182.5,
+        "y": 99.7,
+        "angle": 0
+      },
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Abu Dhabi%20carbon.png",
       "lengthKm": 5.281,
       "laps": 58,
@@ -3507,34 +3512,26 @@
         "straightModeZones": [
           {
             "label": "A1｜主直道（T16–T1）",
-            "description": "一般抓地力啟動點：T16 後 70 公尺；低抓地力：T16 後 90 公尺",
-            "path": "M174.3 101.0 L176.9 100.7 L179.6 100.4 L182.5 100.0 L185.1 99.8 L187.9 99.4 L190.8 99.1 L193.7 98.8 L196.0 98.4 L197.8 98.0 L199.1 97.2"
+            "description": "一般抓地力啟動點：T16 後 70 公尺；低抓地力：T16 後 90 公尺"
           },
           {
             "label": "A2｜T3 至 T4",
-            "description": "一般抓地力啟動點：T4 前 75 公尺",
-            "path": "M195.2 77.7 L193.1 76.6 L190.8 75.7 L188.5 74.8 L186.4 73.6 L184.6 71.9 L183.1 69.4 L182.6 66.7"
+            "description": "一般抓地力啟動點：T4 前 75 公尺"
           },
           {
             "label": "A3｜T5 至 T6",
-            "description": "一般抓地力啟動點：T5 後 90 公尺；低抓地力：T5 後 140 公尺",
-            "path": "M182.6 66.7 L182.8 63.9 L183.3 61.1 L183.8 58.4 L184.3 55.6 L184.7 52.9 L184.8 50.0 L184.7 47.0 L184.6 44.0 L184.5 41.5 L184.4 38.6 L184.2 35.9 L183.9 33.2 L183.7 31.0"
+            "description": "一般抓地力啟動點：T5 後 90 公尺；低抓地力：T5 後 140 公尺"
           },
           {
             "label": "A4｜T8 至 T9",
-            "description": "一般抓地力啟動點：T8 後 70 公尺；低抓地力：T8 後 50 公尺",
-            "path": "M176.7 28.2 L176.2 29.6 L175.8 31.2 L175.5 33.0 L175.1 35.0 L174.5 37.2 L173.7 39.5 L172.8 41.8 L172.0 44.2 L171.0 46.8 L170.2 49.1 L169.3 51.6 L168.4 53.9 L167.5 56.4 L166.6 59.0 L165.6 61.7 L164.6 64.6 L163.5 67.5 L162.4 70.5 L161.4 73.4 L160.3 76.4 L159.3 79.2 L158.3 82.0 L157.2 84.8 L156.2 87.6 L155.2 90.4 L154.2 93.1 L152.7 97.3 L151.7 100.1 L150.7 102.8"
+            "description": "一般抓地力啟動點：T8 後 70 公尺；低抓地力：T8 後 50 公尺"
           }
         ],
         "attackModeCheckpoints": [
           {
-            "x": 169.7,
-            "y": 101.5,
             "label": "偵測點｜T16 入口"
           },
           {
-            "x": 174.3,
-            "y": 101,
             "label": "啟動點｜T16 後 75 公尺"
           }
         ],
@@ -7398,6 +7395,11 @@
       "circuitId": "70",
       "circuitName": "亞斯碼頭賽道",
       "circuitNameEn": "YAS MARINA CIRCUIT",
+      "startFinishPosition": {
+        "x": 182.5,
+        "y": 99.7,
+        "angle": 0
+      },
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Abu Dhabi%20carbon.png",
       "lengthKm": null,
       "laps": null,

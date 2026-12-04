@@ -156,56 +156,56 @@
       ? `已選 ${count} 個場次 · 固定於開賽前 10 分鐘提醒`
       : event ? "登入後可選擇個別場次提醒" : "目前沒有可設定的未來場次";
   }
-  function renderModeStatus(event, detailed = false) {
+  function renderModeStatus(event) {
     const modes = [
       { key: "straightModeZones", label: "直線模式區" },
       { key: "attackModeCheckpoints", label: "攻擊模式檢查點" }
     ];
-    if (!detailed) return modes.map((mode) => {
-      const published = event.modeZones.status === "published" && event.modeZones[mode.key].length > 0;
-      const symbol = mode.key === "straightModeZones" ? "legend-straight-line" : "legend-attack-point";
-      return `<div class="mode-status-row"><span class="mode-name"><i class="legend-mark ${symbol}" aria-hidden="true"></i>${mode.label}</span><span class="mode-badge ${published ? "is-published" : ""}">${published ? "已公布" : "待官方發布"}</span></div>`;
-    }).join("");
     return modes.map((mode) => {
       const items = event.modeZones[mode.key] || [];
       const published = event.modeZones.status === "published" && items.length > 0;
+      const validationWarning = (event.modeZones.geometryWarnings || []).some((warning) => /FIA/.test(warning) || (mode.key === "straightModeZones" ? /^A\d+/.test(warning) : /偵測點|啟動點/.test(warning)));
       const detail = published ? items.map((item, index) => {
         if (typeof item === "string") return item;
         const label = item.label || `${mode.label} ${index + 1}`;
         return item.description ? `${label}｜${item.description}` : label;
-      }).join("、") : "公布前維持賽道底圖，資訊發布後更新。";
+      }).join("、") : validationWarning ? "來源資料未通過完整性檢查，暫不列出模式資訊。" : "官方公告發布後於此更新。";
       const symbol = mode.key === "straightModeZones" ? "legend-straight-line" : "legend-attack-point";
-      return `<div class="mode-detail-item"><div class="mode-detail-copy"><span class="mode-name"><i class="legend-mark ${symbol}" aria-hidden="true"></i><strong>${mode.label}</strong></span><small>${escapeHtml(detail)}</small></div><span class="mode-badge ${published ? "is-published" : ""}">${published ? "已公布" : "尚未公布"}</span></div>`;
+      const status = !published ? validationWarning ? "資料待校驗" : "尚未公布" : "已公布";
+      return `<div class="mode-detail-item"><div class="mode-detail-copy"><span class="mode-name"><i class="legend-mark ${symbol}" aria-hidden="true"></i><strong>${mode.label}</strong></span><small>${escapeHtml(detail)}</small></div><span class="mode-badge ${published ? "is-published" : ""}">${status}</span></div>`;
     }).join("");
   }
-  function renderCircuitMap(target, event) {
-    const fallback = window.F1MapRenderer.renderTrackSvg(event);
-    target.classList.toggle("is-official", Boolean(event.officialCircuitMap));
-    if (!event.officialCircuitMap) {
-      target.innerHTML = fallback;
+  function renderCircuitOutline(target, event) {
+    target.classList.remove("is-official");
+    target.innerHTML = window.F1MapRenderer.renderTrackOutlineSvg(event);
+  }
+  function renderOfficialCircuitMap(target, event) {
+    const officialMap = event.officialCircuitMap || event.circuitImage;
+    if (!officialMap) {
+      target.classList.add("is-official");
+      target.innerHTML = `<div class="official-map-empty">目前尚無可用的官方賽道圖。</div>`;
       return;
     }
-    const mapPath = escapeHtml(event.officialCircuitMap);
-    const alt = escapeHtml(`${event.name} FIA 官方賽道圖；點擊可放大查看`);
-    target.innerHTML = `<a class="official-map-link" href="${mapPath}" target="_blank" rel="noopener noreferrer" aria-label="放大查看 FIA 官方賽道圖"><img class="official-circuit-map" src="${mapPath}" alt="${alt}" decoding="async"></a><div class="official-map-fallback" hidden>${fallback}</div>`;
+    target.classList.add("is-official");
+    const alt = escapeHtml(`${event.circuitName || event.name}官方賽道圖`);
+    target.innerHTML = `<a class="official-map-link" href="${escapeHtml(officialMap)}" target="_blank" rel="noopener noreferrer" aria-label="開啟官方賽道圖"><img class="official-circuit-map" src="${escapeHtml(officialMap)}" alt="${alt}" decoding="async"></a>`;
     const image = target.querySelector(".official-circuit-map");
+    let usingF1Icon = !event.officialCircuitMap;
     image?.addEventListener("error", () => {
-      target.classList.remove("is-official");
-      target.querySelector(".official-map-link")?.remove();
-      const fallbackNode = target.querySelector(".official-map-fallback");
-      if (fallbackNode) fallbackNode.hidden = false;
-    }, { once: true });
+      if (!usingF1Icon && event.circuitImage && event.officialCircuitMap !== event.circuitImage) {
+        usingF1Icon = true;
+        image.src = event.circuitImage;
+        image.alt = `${event.circuitName || event.name}F1 官方賽道圖`;
+        image.closest("a").href = event.circuitImage;
+        return;
+      }
+      target.innerHTML = `<div class="official-map-empty">官方賽道圖暫時無法載入。</div>`;
+    });
   }
   function renderTrackSummary(event) {
     $("#track-summary-name").textContent = event.circuitName;
     $("#track-summary-length").textContent = Number.isFinite(event.lengthKm) ? `${event.lengthKm.toFixed(3)} 公里` : "長度待補";
-    renderCircuitMap($("#schedule-track-map"), event);
-    $("#schedule-mode-status").innerHTML = renderModeStatus(event);
-    $("#track-summary-foot").textContent = event.officialCircuitMap
-      ? `FIA 官方賽道圖 · 點圖可放大 · 公告 ${event.modeZones.publishedAt || "已發布"}`
-      : event.modeZones.status === "published"
-      ? `模式資訊已發布 · ${event.modeZones.publishedAt || "資料同步完成"}`
-      : "賽道底圖已提供；直線模式區與攻擊模式檢查點待官方發布。";
+    renderCircuitOutline($("#schedule-track-map"), event);
   }
   function historyTypeLabel(history) {
     return history.matchType === "previous-year-same-event" ? "上一年同站" : "同賽道最近一次賽事";
@@ -236,21 +236,24 @@
       ["單圈紀錄", lapRecord.split(" · ")[0]],
       ["紀錄車手／年份", lapRecord.split(" · ").slice(1).join(" · ") || (lapRecord === "待同步" ? "待同步" : "")]
     ].map(([label, value]) => `<div class="fact-chip"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`).join("");
-    renderCircuitMap($("#track-detail-map"), event);
-    $("#mode-detail-list").innerHTML = renderModeStatus(event, true);
-    $("#mode-release-chip").textContent = event.modeZones.status === "published" ? "已公布" : "等待官方資料";
+    renderOfficialCircuitMap($("#track-detail-map"), event);
+    $("#mode-detail-list").innerHTML = renderModeStatus(event);
+    $("#mode-release-chip").textContent = event.modeZones.status === "published" ? "已公布" : event.modeZones.geometryWarnings?.length ? "資料待校驗" : "等待公告";
     if (event.modeZones.sourceUrl) {
-      const officialLink = `<a href="${escapeHtml(event.modeZones.sourceUrl)}" target="_blank" rel="noopener noreferrer">FIA 官方賽道圖</a>`;
+      const officialLink = `<a href="${escapeHtml(event.modeZones.sourceUrl)}" target="_blank" rel="noopener noreferrer">FIA 模式區公告資料</a>`;
       const referenceLink = event.modeZones.referenceUrl
         ? ` · <a href="${escapeHtml(event.modeZones.referenceUrl)}" target="_blank" rel="noopener noreferrer">F1 賽道指南</a>`
         : "";
-      $("#mode-source-line").innerHTML = `資料來源：${officialLink}${referenceLink} · 更新 ${escapeHtml(event.modeZones.publishedAt || "")}`;
+      const reviewNote = event.modeZones.geometryWarnings?.length ? " · 資料待校驗" : "";
+      $("#mode-source-line").innerHTML = `資料來源：${officialLink}${referenceLink} · 更新 ${escapeHtml(event.modeZones.publishedAt || "")}${reviewNote}`;
     } else {
-      $("#mode-source-line").textContent = "資料來源：官方發布後同步 · 目前尚未公布";
+      $("#mode-source-line").textContent = "資料來源：賽事公告 · 目前尚未公布";
     }
     $("#track-note-body").innerHTML = `<p>${escapeHtml(event.description)}</p><ul>${event.trackNotes.map((note) => `<li>${escapeHtml(note)}</li>`).join("")}</ul>`;
     const trackSources = [];
-    if (event.dataSources?.circuitMap) trackSources.push(`<a href="${escapeHtml(event.dataSources.circuitMap)}" target="_blank" rel="noopener noreferrer">MultiViewer 賽道圖</a>`);
+    if (event.modeZones?.sourceUrl) trackSources.push(`<a href="${escapeHtml(event.modeZones.sourceUrl)}" target="_blank" rel="noopener noreferrer">FIA 官方賽道圖與模式公告</a>`);
+    else if (event.circuitImage) trackSources.push(`<a href="${escapeHtml(event.circuitImage)}" target="_blank" rel="noopener noreferrer">F1 官方賽道圖</a>`);
+    if (event.dataSources?.circuitMap) trackSources.push(`<a href="${escapeHtml(event.dataSources.circuitMap)}" target="_blank" rel="noopener noreferrer">自製賽道圖路線資料（MultiViewer）</a>`);
     if (event.dataSources?.circuitDetails) trackSources.push(`<a href="${escapeHtml(event.dataSources.circuitDetails)}" target="_blank" rel="noopener noreferrer">F1DB 賽道數據</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）`);
     if (event.dataSources?.trackOverview) trackSources.push(`<a href="${escapeHtml(event.dataSources.trackOverview)}" target="_blank" rel="noopener noreferrer">維基百科賽道介紹</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>）`);
     $("#track-source-line").innerHTML = `${trackSources.length ? `資料來源：${trackSources.join(" · ")}` : "賽道資料來源尚未取得。"}${event.trackInfoUpdatedAt ? ` · 每日同步 ${escapeHtml(event.trackInfoUpdatedAt)}` : ""}`;
@@ -458,8 +461,6 @@
     $("#schedule-track-map").innerHTML = "";
     $("#track-summary-name").textContent = "等待賽道資料";
     $("#track-summary-length").textContent = "—";
-    $("#schedule-mode-status").innerHTML = "";
-    $("#track-summary-foot").textContent = "下一站公布後自動顯示賽道資訊。";
     $("#schedule-history-summary").innerHTML = note;
     $("#track-detail-location").textContent = "等待新賽季賽程";
     $("#track-detail-name").textContent = "下一站賽道尚未公布";
