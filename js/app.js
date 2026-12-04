@@ -209,6 +209,9 @@
     const lapRecord = event.lapRecord || "待同步";
     $("#track-facts").innerHTML = [
       ["賽道長度", Number.isFinite(event.lengthKm) ? `${event.lengthKm.toFixed(3)} 公里` : "待同步"],
+      ["彎道數", Number.isFinite(event.trackTurns) ? `${event.trackTurns} 個彎` : "待同步"],
+      ["賽道方向", event.trackDirection || "待同步"],
+      ["賽道類型", event.trackType || "待同步"],
       ["正賽圈數", Number.isFinite(event.laps) ? `${event.laps} 圈` : "待同步"],
       ["單圈紀錄", lapRecord.split(" · ")[0]],
       ["紀錄車手／年份", lapRecord.split(" · ").slice(1).join(" · ") || (lapRecord === "待同步" ? "待同步" : "")]
@@ -226,9 +229,11 @@
       $("#mode-source-line").textContent = "資料來源：官方發布後同步 · 目前尚未公布";
     }
     $("#track-note-body").innerHTML = `<p>${escapeHtml(event.description)}</p><ul>${event.trackNotes.map((note) => `<li>${escapeHtml(note)}</li>`).join("")}</ul>`;
-    $("#track-source-line").textContent = event.dataSources?.circuitMap
-      ? "賽道地圖：MultiViewer 公開賽道資料 · 長度、圈數與紀錄尚待補入可靠來源。"
-      : "賽道地圖：示意底圖 · 賽道基本資料尚待補入可靠來源。";
+    const trackSources = [];
+    if (event.dataSources?.circuitMap) trackSources.push(`<a href="${escapeHtml(event.dataSources.circuitMap)}" target="_blank" rel="noopener noreferrer">MultiViewer 賽道圖</a>`);
+    if (event.dataSources?.circuitDetails) trackSources.push(`<a href="${escapeHtml(event.dataSources.circuitDetails)}" target="_blank" rel="noopener noreferrer">F1DB 賽道數據</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）`);
+    if (event.dataSources?.trackOverview) trackSources.push(`<a href="${escapeHtml(event.dataSources.trackOverview)}" target="_blank" rel="noopener noreferrer">維基百科賽道介紹</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>）`);
+    $("#track-source-line").innerHTML = `${trackSources.length ? `資料來源：${trackSources.join(" · ")}` : "賽道資料來源尚未取得。"}${event.trackInfoUpdatedAt ? ` · 每日同步 ${escapeHtml(event.trackInfoUpdatedAt)}` : ""}`;
   }
   function renderTyres(tyres) {
     return (tyres || []).map((tyre, index) => {

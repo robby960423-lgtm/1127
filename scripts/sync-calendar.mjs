@@ -2,11 +2,13 @@ import { writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import OpenCC from "opencc-js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
 const require = createRequire(import.meta.url);
 const mockData = require(path.join(root, "js", "mock-data.js"));
+const toTraditionalChinese = OpenCC.Converter({ from: "cn", to: "tw" });
 
 const EVENT_NAMES = {
   "Australian Grand Prix": "澳洲大獎賽",
@@ -68,6 +70,36 @@ const CIRCUITS = {
   "Kuala Lumpur": ["吉隆坡賽道", "KUALA LUMPUR CIRCUIT"]
 };
 
+const F1DB_CIRCUITS = {
+  Melbourne: "melbourne",
+  Shanghai: "shanghai",
+  Suzuka: "suzuka",
+  Sakhir: "bahrain",
+  Jeddah: "jeddah",
+  Miami: "miami",
+  Montreal: "montreal",
+  "Monte Carlo": "monaco",
+  Catalunya: "catalunya",
+  "Algarve International Circuit": "portimao",
+  Spielberg: "spielberg",
+  Silverstone: "silverstone",
+  "Spa-Francorchamps": "spa-francorchamps",
+  Hungaroring: "hungaroring",
+  Zandvoort: "zandvoort",
+  Monza: "monza",
+  Madring: "madring",
+  Baku: "baku",
+  Istanbul: "istanbul",
+  Singapore: "marina-bay",
+  Austin: "austin",
+  "Mexico City": "mexico-city",
+  Interlagos: "interlagos",
+  "Las Vegas": "las-vegas",
+  Lusail: "lusail",
+  "Yas Marina Circuit": "yas-marina",
+  "Kuala Lumpur": "sepang"
+};
+
 const COUNTRY_ZH = {
   Australia: "AUSTRALIA", China: "CHINA", Japan: "JAPAN", Bahrain: "BAHRAIN",
   "Saudi Arabia": "SAUDI ARABIA", "United States": "UNITED STATES", Canada: "CANADA",
@@ -91,7 +123,10 @@ const SESSION_META = {
 
 async function fetchJson(url) {
   for (let attempt = 0; attempt < 5; attempt++) {
-    const response = await fetch(url, { signal: AbortSignal.timeout(25000) });
+    const response = await fetch(url, {
+      signal: AbortSignal.timeout(25000),
+      headers: { "User-Agent": "F1Info1127/1.0 (daily track data refresh)" }
+    });
     if (response.ok) return response.json();
     if (response.status !== 429 && response.status < 500) {
       throw new Error(`${response.status} ${response.statusText} from ${url}`);
@@ -102,6 +137,80 @@ async function fetchJson(url) {
     await new Promise((resolve) => setTimeout(resolve, retryAfter > 0 ? retryAfter * 1000 : backoff));
   }
   throw new Error(`Failed to fetch ${url}`);
+}
+
+async function fetchText(url) {
+  const response = await fetch(url, {
+    signal: AbortSignal.timeout(25000),
+    headers: { "User-Agent": "F1Info1127/1.0 (daily track data refresh)" }
+  });
+  if (!response.ok) throw new Error(`${response.status} ${response.statusText} from ${url}`);
+  return response.text();
+}
+
+function parseF1DbCircuit(yaml) {
+  const scalar = (key) => yaml.match(new RegExp(`^${key}:\\s*(.+?)\\s*$`, "m"))?.[1]?.trim();
+  const lengthKm = Number(scalar("length"));
+  const turns = Number(scalar("turns"));
+  const direction = scalar("direction");
+  const type = scalar("type");
+  const placeName = scalar("placeName");
+  return {
+    lengthKm: Number.isFinite(lengthKm) ? lengthKm : null,
+    trackTurns: Number.isFinite(turns) ? turns : null,
+    trackDirection: direction === "CLOCKWISE" ? "順時針" : direction === "ANTI_CLOCKWISE" ? "逆時針" : null,
+    trackType: type === "STREET" ? "市街賽道" : type === "RACE" ? "永久賽道" : null,
+    trackPlaceName: placeName || null
+  };
+}
+
+async function fetchWikipediaTrackSummary(event) {
+  const url = `https://zh.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(event.circuitName)}`;
+  const summary = await fetchJson(url);
+  if (summary.type === "disambiguation" || !summary.extract || !summary.title) return null;
+  const simplify = OpenCC.Converter({ from: "tw", to: "cn" });
+  const normalizedTitle = simplify(summary.title).toLowerCase().replace(/[\s\p{P}\p{S}]/gu, "");
+  const requestedTitle = simplify(event.circuitName).toLowerCase().replace(/[\s\p{P}\p{S}]/gu, "");
+  if (!normalizedTitle || (!normalizedTitle.includes(requestedTitle) && !requestedTitle.includes(normalizedTitle))) return null;
+  return {
+    description: toTraditionalChinese(summary.extract.replace(/\s+/g, " "))
+      .replace(/([\p{Script=Han}])\s+([\p{Script=Han}])/gu, "$1$2")
+      .replaceAll("阿布扎比", "阿布達比")
+      .trim(),
+    sourceUrl: summary.content_urls?.desktop?.page || `https://zh.wikipedia.org/wiki/${encodeURIComponent(summary.title.replace(/ /g, "_"))}`
+  };
+}
+
+async function refreshNearestTrackInfo(event) {
+  if (!event) return;
+  const sources = { ...(event.dataSources || {}) };
+  const f1dbId = F1DB_CIRCUITS[event.circuitShortName];
+  if (f1dbId) {
+    const sourceUrl = `https://raw.githubusercontent.com/f1db/f1db/main/src/data/circuits/${f1dbId}.yml`;
+    try {
+      Object.assign(event, parseF1DbCircuit(await fetchText(sourceUrl)));
+      sources.circuitDetails = sourceUrl;
+    } catch (error) {
+      console.warn(`Circuit facts unavailable for ${event.circuitName}: ${error.message}`);
+    }
+  } else {
+    console.warn(`No F1DB circuit mapping for ${event.circuitShortName || event.circuitName}.`);
+  }
+
+  try {
+    const summary = await fetchWikipediaTrackSummary(event);
+    if (summary) {
+      event.description = summary.description;
+      sources.trackOverview = summary.sourceUrl;
+    } else {
+      console.warn(`No matching Wikipedia track overview for ${event.circuitName}.`);
+    }
+  } catch (error) {
+    console.warn(`Track overview unavailable for ${event.circuitName}: ${error.message}`);
+  }
+
+  event.dataSources = sources;
+  event.trackInfoUpdatedAt = new Date().toISOString().slice(0, 10);
 }
 
 function circuitPath(data) {
@@ -218,6 +327,7 @@ for (let i = 0; i < years.length; i++) {
       name: translatedName,
       country: COUNTRY_ZH[meeting.country_name] || String(meeting.country_name || "FORMULA 1").toUpperCase(),
       city: meeting.location || "",
+      circuitShortName: meeting.circuit_short_name || "",
       circuitId: fallback?.circuitId || String(meeting.circuit_key),
       circuitName: circuit[0],
       circuitNameEn: circuit[1],
@@ -255,11 +365,12 @@ async function historyYear(year) {
 }
 
 const now = new Date();
-const nearestEvent = records.filter((event) => event.endsAtUtc && new Date(event.endsAtUtc) > now)
+const upcomingEvents = records.filter((event) => event.endsAtUtc && new Date(event.endsAtUtc) > now)
   .sort((a, b) => {
     const start = (event) => event.sessions.map((session) => session.startsAtUtc ? new Date(session.startsAtUtc).getTime() : Infinity).reduce((min, value) => Math.min(min, value), Infinity);
     return start(a) - start(b);
-  })[0];
+  });
+const nearestEvent = upcomingEvents[0] || null;
 
 function summarizeStrategies(stints, drivers) {
   const driverNames = new Map(drivers.map((driver) => [driver.driver_number, `${driver.first_name || ""} ${driver.last_name || ""}`.trim() || driver.full_name || driver.broadcast_name || `車手 ${driver.driver_number}`]));
@@ -335,6 +446,8 @@ async function fetchHistoryForCircuit(event) {
   }
   return null;
 }
+
+for (const event of upcomingEvents.slice(0, 2)) await refreshNearestTrackInfo(event);
 
 if (nearestEvent) {
   try {
