@@ -1760,11 +1760,11 @@
       "circuitName": "亞斯碼頭賽道",
       "circuitNameEn": "YAS MARINA CIRCUIT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Abu Dhabi%20carbon.png",
-      "officialCircuitMap": "assets/official-circuit-maps/abu-dhabi-2026.png",
+      "officialCircuitMap": null,
       "lengthKm": 5.281,
       "laps": 58,
       "lapRecord": "1:26.103 · Max Verstappen · 2021",
-      "description": "亞斯碼頭賽道是一級方程式賽車阿布達比大獎賽的比賽地點。賽道由赫爾曼·提爾克所設計，坐落於亞斯島，距離阿拉伯聯合酋長國首都阿布達比有30分鐘的車程。亞斯碼頭賽道是一級方程式賽車在中東地區的第二條賽道，第一條賽道是由同一設計者所設計的巴林國際賽道。賽道開幕的當天官方舉辦了為期兩天的GP2亞洲系列賽測試賽，一週後進行了2009年阿布達比大獎賽。賽道並於2010年2月舉行了V8超級房車賽的揭幕戰，亞斯 V8 400大獎賽。",
+      "description": "亞斯碼頭賽道沿著碼頭與海灣而建，夜賽在日落後進入主賽段。賽道包含長直線、重煞車區與低速彎，車隊需要在直線速度及出彎牽引力之間取得平衡。",
       "trackNotes": [
         "長直線接重煞車彎，對煞車穩定性與直線速度要求高。",
         "連續低速彎需要良好的後輪牽引力。",
@@ -1775,36 +1775,41 @@
         "status": "published",
         "straightModeZones": [
           {
-            "id": "A1",
             "label": "A1｜主直道（T16–T1）",
-            "description": "一般抓地力啟動點：T16 後 70 公尺；低抓地力：T16 後 90 公尺"
+            "description": "一般抓地力啟動點：T16 後 70 m；低抓地力：T16 後 90 m。",
+            "path": "M174.3 101.0 L176.9 100.7 L179.6 100.4 L182.5 100.0 L185.1 99.8 L187.9 99.4 L190.8 99.1 L193.7 98.8 L196.0 98.4 L197.8 98.0 L199.1 97.2"
           },
           {
-            "id": "A2",
-            "label": "A2｜直線模式區",
-            "description": "一般抓地力啟動點：T4 前 75 公尺"
+            "label": "A2｜T3 至 T4",
+            "description": "一般抓地力啟動點：T4 前 75 m。",
+            "path": "M195.2 77.7 L193.1 76.6 L190.8 75.7 L188.5 74.8 L186.4 73.6 L184.6 71.9 L183.1 69.4 L182.6 66.7"
           },
           {
-            "id": "A3",
-            "label": "A3｜直線模式區",
-            "description": "一般抓地力啟動點：T5 後 90 公尺；低抓地力：T5 後 140 公尺"
+            "label": "A3｜T5 至 T6",
+            "description": "一般抓地力啟動點：T5 後 90 m；低抓地力：T5 後 140 m。",
+            "path": "M182.6 66.7 L182.8 63.9 L183.3 61.1 L183.8 58.4 L184.3 55.6 L184.7 52.9 L184.8 50.0 L184.7 47.0 L184.6 44.0 L184.5 41.5 L184.4 38.6 L184.2 35.9 L183.9 33.2 L183.7 31.0"
           },
           {
-            "id": "A4",
-            "label": "A4｜直線模式區",
-            "description": "一般抓地力啟動點：T8 後 70 公尺；低抓地力：T8 後 50 公尺"
+            "label": "A4｜T8 至 T9",
+            "description": "一般抓地力啟動點：進入 T8 後 70 m；低抓地力：T8 後 50 m。",
+            "path": "M176.7 28.2 L176.2 29.6 L175.8 31.2 L175.5 33.0 L175.1 35.0 L174.5 37.2 L173.7 39.5 L172.8 41.8 L172.0 44.2 L171.0 46.8 L170.2 49.1 L169.3 51.6 L168.4 53.9 L167.5 56.4 L166.6 59.0 L165.6 61.7 L164.6 64.6 L163.5 67.5 L162.4 70.5 L161.4 73.4 L160.3 76.4 L159.3 79.2 L158.3 82.0 L157.2 84.8 L156.2 87.6 L155.2 90.4 L154.2 93.1 L152.7 97.3 L151.7 100.1 L150.7 102.8"
           }
         ],
         "attackModeCheckpoints": [
           {
+            "x": 169.7,
+            "y": 101.5,
             "label": "偵測點｜T16 入口"
           },
           {
-            "label": "啟動點｜T16 後 75 公尺"
+            "x": 174.3,
+            "y": 101,
+            "label": "啟動點｜T16 後 75 m"
           }
         ],
         "publishedAt": "2026-12-03",
-        "sourceUrl": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_and_red_zone.pdf"
+        "sourceUrl": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_and_red_zone.pdf",
+        "referenceUrl": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-yas-marina-circuit.1aaIXECMvzP6cSYaC79vaf"
       },
       "calendarStartDate": "2026-12-04",
       "calendarEndDate": "2026-12-06",
@@ -1853,51 +1858,41 @@
           "winner": "Max Verstappen",
           "pole": "Max Verstappen",
           "raceLaps": 58,
+          "sourceLabel": "Pirelli 賽後策略紀錄",
+          "sourceUrl": "https://press.pirelli.com/norris-chooses-a-different-tyre-strategy-to-seal-his-first-title/",
           "strategies": [
             {
               "kind": "mainstream",
               "label": "主流策略",
-              "driver": "Carlos Sainz",
+              "driver": "Max Verstappen",
               "stops": 1,
               "tyres": [
-                "中性胎",
-                "硬胎"
+                "中性胎 C4",
+                "硬胎 C3"
               ],
-              "detail": "依 9 位車手的正賽 stint 資料彙整。",
-              "sampleCount": 9
+              "detail": "第 24 圈進站，其後使用硬胎至終點。",
+              "sampleCount": null
             },
             {
               "kind": "special",
               "label": "特殊策略",
-              "driver": "Pierre Gasly",
+              "driver": "Lando Norris",
               "stops": 2,
               "tyres": [
-                "中性胎",
-                "硬胎",
-                "中性胎"
+                "中性胎 C4",
+                "硬胎 C3",
+                "硬胎 C3"
               ],
-              "detail": "依 3 位車手的正賽 stint 資料彙整。",
-              "sampleCount": 3
+              "detail": "兩停替代策略；各車手使用人數未由目前展示資料統計。",
+              "sampleCount": null
             }
-          ],
-          "sourceLabel": "OpenF1 公開賽事與輪胎 stint 資料",
-          "sourceUrl": "https://openf1.org/"
+          ]
         }
       ],
       "dataSources": {
         "schedule": "OpenF1 API",
-        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/70/2026",
-        "circuitDetails": "https://raw.githubusercontent.com/f1db/f1db/main/src/data/circuits/yas-marina.yml",
-        "trackOverview": "https://zh.wikipedia.org/wiki/%E4%BA%9A%E6%96%AF%E7%A0%81%E5%A4%B4%E8%B5%9B%E9%81%93",
-        "officialCircuitMap": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_and_red_zone.pdf",
-        "modeZones": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_and_red_zone.pdf",
-        "fiaDocuments": "https://www.fia.com/documents/season/event/Abu%20Dhabi%20Grand%20Prix"
-      },
-      "trackTurns": 16,
-      "trackDirection": "逆時針",
-      "trackType": "永久賽道",
-      "trackPlaceName": "Abu Dhabi",
-      "trackInfoUpdatedAt": "2026-12-06"
+        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/70/2026"
+      }
     },
     {
       "id": "bahrain-2027",
@@ -1974,7 +1969,46 @@
           "dateLabel": "週日 · 3 月 14 日"
         }
       ],
-      "historyRecords": [],
+      "historyRecords": [
+        {
+          "year": 2025,
+          "eventName": "巴林大獎賽",
+          "winner": "Oscar Piastri",
+          "pole": "Oscar Piastri",
+          "raceLaps": 57,
+          "strategies": [
+            {
+              "kind": "mainstream",
+              "label": "主流策略",
+              "driver": "Isack Hadjar",
+              "stops": 2,
+              "tyres": [
+                "軟胎",
+                "中性胎",
+                "硬胎"
+              ],
+              "detail": "依 5 位車手的正賽 stint 資料彙整。",
+              "sampleCount": 5
+            },
+            {
+              "kind": "special",
+              "label": "特殊策略",
+              "driver": "Kimi Antonelli",
+              "stops": 3,
+              "tyres": [
+                "軟胎",
+                "中性胎",
+                "軟胎",
+                "軟胎"
+              ],
+              "detail": "依 1 位車手的正賽 stint 資料彙整。",
+              "sampleCount": 1
+            }
+          ],
+          "sourceLabel": "OpenF1 公開賽事與輪胎 stint 資料",
+          "sourceUrl": "https://openf1.org/"
+        }
+      ],
       "dataSources": {
         "schedule": "OpenF1 API",
         "circuitMap": "https://api.multiviewer.app/api/v1/circuits/63/2027",
@@ -1986,7 +2020,7 @@
       "trackDirection": "順時針",
       "trackType": "永久賽道",
       "trackPlaceName": "Sakhir",
-      "trackInfoUpdatedAt": "2026-12-06"
+      "trackInfoUpdatedAt": "2026-12-07"
     },
     {
       "id": "saudi-arabian-2027",
@@ -2004,10 +2038,10 @@
       "circuitNameEn": "JEDDAH CORNICHE CIRCUIT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Saudi Arabia%20carbon.png",
       "officialCircuitMap": null,
-      "lengthKm": null,
+      "lengthKm": 6.174,
       "laps": null,
       "lapRecord": "待同步",
-      "description": "Jeddah舉辦的 沙烏地阿拉伯大獎賽，賽道資料將依公開來源逐步補齊。",
+      "description": "吉達濱海賽道，位於沙特阿拉伯的紅海港口城市吉達（Jeddah），是一座長6.174公里（3.836英里）的賽車賽道。該賽道於2021年12月5日舉辦了首屆沙特阿拉伯大獎賽，作為2021年世界一級方程式錦標賽比賽日曆中的倒數第二場比賽。",
       "trackNotes": [
         "賽道介紹尚待賽道資料來源補齊。",
         "賽事時間以台北時間顯示。"
@@ -2018,7 +2052,10 @@
         "straightModeZones": [],
         "attackModeCheckpoints": [],
         "publishedAt": null,
-        "sourceUrl": null
+        "sourceUrl": "https://www.fia.com/system/files/decision-document/2025_saudi_arabian_grand_prix_-_event_notes_-_circuit_map_pit_lane_and_quarantine_zone.pdf",
+        "geometryWarnings": [
+          "FIA 模式區資料未通過完整性檢查"
+        ]
       },
       "calendarStartDate": "2027-03-19",
       "calendarEndDate": "2027-03-21",
@@ -2063,8 +2100,16 @@
       "historyRecords": [],
       "dataSources": {
         "schedule": "OpenF1 API",
-        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/149/2027"
-      }
+        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/149/2027",
+        "circuitDetails": "https://raw.githubusercontent.com/f1db/f1db/main/src/data/circuits/jeddah.yml",
+        "trackOverview": "https://zh.wikipedia.org/wiki/%E5%90%89%E8%BE%BE%E6%BB%A8%E6%B5%B7%E8%B5%9B%E9%81%93",
+        "modeZones": "https://www.fia.com/system/files/decision-document/2025_saudi_arabian_grand_prix_-_event_notes_-_circuit_map_pit_lane_and_quarantine_zone.pdf"
+      },
+      "trackTurns": 27,
+      "trackDirection": "逆時針",
+      "trackType": "市街賽道",
+      "trackPlaceName": "Jeddah",
+      "trackInfoUpdatedAt": "2026-12-07"
     },
     {
       "id": "australian-2027",
