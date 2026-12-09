@@ -1931,41 +1931,41 @@
       },
       "calendarStartDate": "2027-03-12",
       "calendarEndDate": "2027-03-14",
-      "endsAtUtc": "2027-03-14T13:00:00+00:00",
+      "endsAtUtc": "2027-03-14T17:00:00+00:00",
       "sessions": [
         {
           "id": "bahrain-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-03-12T08:00:00+00:00",
+          "startsAtUtc": "2027-03-12T11:30:00+00:00",
           "dateLabel": "週五 · 3 月 12 日"
         },
         {
           "id": "bahrain-2027-sprint-quali",
           "type": "sprintQualifying",
           "label": "衝刺排位賽",
-          "startsAtUtc": "2027-03-12T11:00:00+00:00",
+          "startsAtUtc": "2027-03-12T15:30:00+00:00",
           "dateLabel": "週五 · 3 月 12 日"
         },
         {
           "id": "bahrain-2027-sprint",
           "type": "sprint",
           "label": "衝刺賽",
-          "startsAtUtc": "2027-03-13T08:00:00+00:00",
+          "startsAtUtc": "2027-03-13T12:00:00+00:00",
           "dateLabel": "週六 · 3 月 13 日"
         },
         {
           "id": "bahrain-2027-quali",
           "type": "qualifying",
           "label": "排位賽",
-          "startsAtUtc": "2027-03-13T11:00:00+00:00",
-          "dateLabel": "週六 · 3 月 13 日"
+          "startsAtUtc": "2027-03-13T16:00:00+00:00",
+          "dateLabel": "週日 · 3 月 14 日"
         },
         {
           "id": "bahrain-2027-race",
           "type": "race",
           "label": "正賽",
-          "startsAtUtc": "2027-03-14T11:00:00+00:00",
+          "startsAtUtc": "2027-03-14T15:00:00+00:00",
           "dateLabel": "週日 · 3 月 14 日"
         }
       ],
@@ -2020,7 +2020,7 @@
       "trackDirection": "順時針",
       "trackType": "永久賽道",
       "trackPlaceName": "Sakhir",
-      "trackInfoUpdatedAt": "2026-12-08"
+      "trackInfoUpdatedAt": "2026-12-09"
     },
     {
       "id": "saudi-arabian-2027",
@@ -2059,42 +2059,42 @@
       },
       "calendarStartDate": "2027-03-19",
       "calendarEndDate": "2027-03-21",
-      "endsAtUtc": "2027-03-21T13:00:00+00:00",
+      "endsAtUtc": "2027-03-21T20:00:00+00:00",
       "sessions": [
         {
           "id": "saudi-arabian-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-03-19T08:00:00+00:00",
+          "startsAtUtc": "2027-03-19T13:30:00+00:00",
           "dateLabel": "週五 · 3 月 19 日"
         },
         {
           "id": "saudi-arabian-2027-fp2",
           "type": "practice",
           "label": "自由練習二",
-          "startsAtUtc": "2027-03-19T11:00:00+00:00",
-          "dateLabel": "週五 · 3 月 19 日"
+          "startsAtUtc": "2027-03-19T17:00:00+00:00",
+          "dateLabel": "週六 · 3 月 20 日"
         },
         {
           "id": "saudi-arabian-2027-fp3",
           "type": "practice",
           "label": "自由練習三",
-          "startsAtUtc": "2027-03-20T08:00:00+00:00",
+          "startsAtUtc": "2027-03-20T13:30:00+00:00",
           "dateLabel": "週六 · 3 月 20 日"
         },
         {
           "id": "saudi-arabian-2027-quali",
           "type": "qualifying",
           "label": "排位賽",
-          "startsAtUtc": "2027-03-20T11:00:00+00:00",
-          "dateLabel": "週六 · 3 月 20 日"
+          "startsAtUtc": "2027-03-20T17:00:00+00:00",
+          "dateLabel": "週日 · 3 月 21 日"
         },
         {
           "id": "saudi-arabian-2027-race",
           "type": "race",
           "label": "正賽",
-          "startsAtUtc": "2027-03-21T11:00:00+00:00",
-          "dateLabel": "週日 · 3 月 21 日"
+          "startsAtUtc": "2027-03-21T18:00:00+00:00",
+          "dateLabel": "週一 · 3 月 22 日"
         }
       ],
       "historyRecords": [],
@@ -2109,7 +2109,7 @@
       "trackDirection": "逆時針",
       "trackType": "市街賽道",
       "trackPlaceName": "Jeddah",
-      "trackInfoUpdatedAt": "2026-12-08"
+      "trackInfoUpdatedAt": "2026-12-09"
     },
     {
       "id": "australian-2027",
@@ -2145,41 +2145,41 @@
       },
       "calendarStartDate": "2027-04-02",
       "calendarEndDate": "2027-04-04",
-      "endsAtUtc": "2027-04-04T06:00:00+00:00",
+      "endsAtUtc": "2027-04-04T07:00:00+00:00",
       "sessions": [
         {
           "id": "australian-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-04-02T01:00:00+00:00",
+          "startsAtUtc": "2027-04-02T02:30:00+00:00",
           "dateLabel": "週五 · 4 月 2 日"
         },
         {
           "id": "australian-2027-sprint-quali",
           "type": "sprintQualifying",
           "label": "衝刺排位賽",
-          "startsAtUtc": "2027-04-02T04:00:00+00:00",
+          "startsAtUtc": "2027-04-02T06:30:00+00:00",
           "dateLabel": "週五 · 4 月 2 日"
         },
         {
           "id": "australian-2027-sprint",
           "type": "sprint",
           "label": "衝刺賽",
-          "startsAtUtc": "2027-04-03T01:00:00+00:00",
+          "startsAtUtc": "2027-04-03T02:00:00+00:00",
           "dateLabel": "週六 · 4 月 3 日"
         },
         {
           "id": "australian-2027-quali",
           "type": "qualifying",
           "label": "排位賽",
-          "startsAtUtc": "2027-04-03T04:00:00+00:00",
+          "startsAtUtc": "2027-04-03T06:00:00+00:00",
           "dateLabel": "週六 · 4 月 3 日"
         },
         {
           "id": "australian-2027-race",
           "type": "race",
           "label": "正賽",
-          "startsAtUtc": "2027-04-04T04:00:00+00:00",
+          "startsAtUtc": "2027-04-04T05:00:00+00:00",
           "dateLabel": "週日 · 4 月 4 日"
         }
       ],
@@ -2223,20 +2223,20 @@
       },
       "calendarStartDate": "2027-04-09",
       "calendarEndDate": "2027-04-11",
-      "endsAtUtc": "2027-04-11T07:00:00+00:00",
+      "endsAtUtc": "2027-04-11T08:00:00+00:00",
       "sessions": [
         {
           "id": "japanese-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-04-09T02:00:00+00:00",
+          "startsAtUtc": "2027-04-09T02:30:00+00:00",
           "dateLabel": "週五 · 4 月 9 日"
         },
         {
           "id": "japanese-2027-sprint-quali",
           "type": "sprintQualifying",
           "label": "衝刺排位賽",
-          "startsAtUtc": "2027-04-09T05:00:00+00:00",
+          "startsAtUtc": "2027-04-09T06:30:00+00:00",
           "dateLabel": "週五 · 4 月 9 日"
         },
         {
@@ -2250,14 +2250,14 @@
           "id": "japanese-2027-quali",
           "type": "qualifying",
           "label": "排位賽",
-          "startsAtUtc": "2027-04-10T05:00:00+00:00",
+          "startsAtUtc": "2027-04-10T06:00:00+00:00",
           "dateLabel": "週六 · 4 月 10 日"
         },
         {
           "id": "japanese-2027-race",
           "type": "race",
           "label": "正賽",
-          "startsAtUtc": "2027-04-11T05:00:00+00:00",
+          "startsAtUtc": "2027-04-11T06:00:00+00:00",
           "dateLabel": "週日 · 4 月 11 日"
         }
       ],
@@ -2301,41 +2301,41 @@
       },
       "calendarStartDate": "2027-04-16",
       "calendarEndDate": "2027-04-18",
-      "endsAtUtc": "2027-04-18T08:00:00+00:00",
+      "endsAtUtc": "2027-04-18T09:00:00+00:00",
       "sessions": [
         {
           "id": "chinese-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-04-16T03:00:00+00:00",
+          "startsAtUtc": "2027-04-16T05:30:00+00:00",
           "dateLabel": "週五 · 4 月 16 日"
         },
         {
           "id": "chinese-2027-fp2",
           "type": "practice",
           "label": "自由練習二",
-          "startsAtUtc": "2027-04-16T06:00:00+00:00",
+          "startsAtUtc": "2027-04-16T09:00:00+00:00",
           "dateLabel": "週五 · 4 月 16 日"
         },
         {
           "id": "chinese-2027-fp3",
           "type": "practice",
           "label": "自由練習三",
-          "startsAtUtc": "2027-04-17T03:00:00+00:00",
+          "startsAtUtc": "2027-04-17T04:30:00+00:00",
           "dateLabel": "週六 · 4 月 17 日"
         },
         {
           "id": "chinese-2027-quali",
           "type": "qualifying",
           "label": "排位賽",
-          "startsAtUtc": "2027-04-17T06:00:00+00:00",
+          "startsAtUtc": "2027-04-17T08:00:00+00:00",
           "dateLabel": "週六 · 4 月 17 日"
         },
         {
           "id": "chinese-2027-race",
           "type": "race",
           "label": "正賽",
-          "startsAtUtc": "2027-04-18T06:00:00+00:00",
+          "startsAtUtc": "2027-04-18T07:00:00+00:00",
           "dateLabel": "週日 · 4 月 18 日"
         }
       ],
@@ -2385,21 +2385,21 @@
           "id": "miami-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-04-30T17:00:00+00:00",
+          "startsAtUtc": "2027-04-30T17:30:00+00:00",
           "dateLabel": "週六 · 5 月 1 日"
         },
         {
           "id": "miami-2027-fp2",
           "type": "practice",
           "label": "自由練習二",
-          "startsAtUtc": "2027-04-30T20:00:00+00:00",
+          "startsAtUtc": "2027-04-30T21:00:00+00:00",
           "dateLabel": "週六 · 5 月 1 日"
         },
         {
           "id": "miami-2027-fp3",
           "type": "practice",
           "label": "自由練習三",
-          "startsAtUtc": "2027-05-01T17:00:00+00:00",
+          "startsAtUtc": "2027-05-01T16:30:00+00:00",
           "dateLabel": "週日 · 5 月 2 日"
         },
         {
@@ -2457,27 +2457,27 @@
       },
       "calendarStartDate": "2027-05-21",
       "calendarEndDate": "2027-05-23",
-      "endsAtUtc": "2027-05-23T22:00:00+00:00",
+      "endsAtUtc": "2027-05-23T21:00:00+00:00",
       "sessions": [
         {
           "id": "canadian-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-05-21T17:00:00+00:00",
+          "startsAtUtc": "2027-05-21T16:30:00+00:00",
           "dateLabel": "週六 · 5 月 22 日"
         },
         {
           "id": "canadian-2027-sprint-quali",
           "type": "sprintQualifying",
           "label": "衝刺排位賽",
-          "startsAtUtc": "2027-05-21T20:00:00+00:00",
+          "startsAtUtc": "2027-05-21T20:30:00+00:00",
           "dateLabel": "週六 · 5 月 22 日"
         },
         {
           "id": "canadian-2027-sprint",
           "type": "sprint",
           "label": "衝刺賽",
-          "startsAtUtc": "2027-05-22T17:00:00+00:00",
+          "startsAtUtc": "2027-05-22T16:00:00+00:00",
           "dateLabel": "週日 · 5 月 23 日"
         },
         {
@@ -2491,7 +2491,7 @@
           "id": "canadian-2027-race",
           "type": "race",
           "label": "正賽",
-          "startsAtUtc": "2027-05-23T20:00:00+00:00",
+          "startsAtUtc": "2027-05-23T19:00:00+00:00",
           "dateLabel": "週一 · 5 月 24 日"
         }
       ],
@@ -2541,14 +2541,14 @@
           "id": "monaco-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-06-04T10:00:00+00:00",
+          "startsAtUtc": "2027-06-04T10:30:00+00:00",
           "dateLabel": "週五 · 6 月 4 日"
         },
         {
           "id": "monaco-2027-sprint-quali",
           "type": "sprintQualifying",
           "label": "衝刺排位賽",
-          "startsAtUtc": "2027-06-04T13:00:00+00:00",
+          "startsAtUtc": "2027-06-04T14:30:00+00:00",
           "dateLabel": "週五 · 6 月 4 日"
         },
         {
@@ -2562,7 +2562,7 @@
           "id": "monaco-2027-quali",
           "type": "qualifying",
           "label": "排位賽",
-          "startsAtUtc": "2027-06-05T13:00:00+00:00",
+          "startsAtUtc": "2027-06-05T14:00:00+00:00",
           "dateLabel": "週六 · 6 月 5 日"
         },
         {
@@ -2619,28 +2619,28 @@
           "id": "portuguese-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-06-18T11:00:00+00:00",
+          "startsAtUtc": "2027-06-18T12:30:00+00:00",
           "dateLabel": "週五 · 6 月 18 日"
         },
         {
           "id": "portuguese-2027-fp2",
           "type": "practice",
           "label": "自由練習二",
-          "startsAtUtc": "2027-06-18T14:00:00+00:00",
-          "dateLabel": "週五 · 6 月 18 日"
+          "startsAtUtc": "2027-06-18T16:00:00+00:00",
+          "dateLabel": "週六 · 6 月 19 日"
         },
         {
           "id": "portuguese-2027-fp3",
           "type": "practice",
           "label": "自由練習三",
-          "startsAtUtc": "2027-06-19T11:00:00+00:00",
+          "startsAtUtc": "2027-06-19T11:30:00+00:00",
           "dateLabel": "週六 · 6 月 19 日"
         },
         {
           "id": "portuguese-2027-quali",
           "type": "qualifying",
           "label": "排位賽",
-          "startsAtUtc": "2027-06-19T14:00:00+00:00",
+          "startsAtUtc": "2027-06-19T15:00:00+00:00",
           "dateLabel": "週六 · 6 月 19 日"
         },
         {
@@ -2697,14 +2697,14 @@
           "id": "british-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-07-02T11:00:00+00:00",
+          "startsAtUtc": "2027-07-02T11:30:00+00:00",
           "dateLabel": "週五 · 7 月 2 日"
         },
         {
           "id": "british-2027-sprint-quali",
           "type": "sprintQualifying",
           "label": "衝刺排位賽",
-          "startsAtUtc": "2027-07-02T14:00:00+00:00",
+          "startsAtUtc": "2027-07-02T15:30:00+00:00",
           "dateLabel": "週五 · 7 月 2 日"
         },
         {
@@ -2718,7 +2718,7 @@
           "id": "british-2027-quali",
           "type": "qualifying",
           "label": "排位賽",
-          "startsAtUtc": "2027-07-03T14:00:00+00:00",
+          "startsAtUtc": "2027-07-03T15:00:00+00:00",
           "dateLabel": "週六 · 7 月 3 日"
         },
         {
@@ -2775,28 +2775,28 @@
           "id": "austrian-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-07-09T10:00:00+00:00",
+          "startsAtUtc": "2027-07-09T11:30:00+00:00",
           "dateLabel": "週五 · 7 月 9 日"
         },
         {
           "id": "austrian-2027-fp2",
           "type": "practice",
           "label": "自由練習二",
-          "startsAtUtc": "2027-07-09T13:00:00+00:00",
+          "startsAtUtc": "2027-07-09T15:00:00+00:00",
           "dateLabel": "週五 · 7 月 9 日"
         },
         {
           "id": "austrian-2027-fp3",
           "type": "practice",
           "label": "自由練習三",
-          "startsAtUtc": "2027-07-10T10:00:00+00:00",
+          "startsAtUtc": "2027-07-10T10:30:00+00:00",
           "dateLabel": "週六 · 7 月 10 日"
         },
         {
           "id": "austrian-2027-quali",
           "type": "qualifying",
           "label": "排位賽",
-          "startsAtUtc": "2027-07-10T13:00:00+00:00",
+          "startsAtUtc": "2027-07-10T14:00:00+00:00",
           "dateLabel": "週六 · 7 月 10 日"
         },
         {
@@ -2853,28 +2853,28 @@
           "id": "belgian-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-07-23T10:00:00+00:00",
+          "startsAtUtc": "2027-07-23T11:30:00+00:00",
           "dateLabel": "週五 · 7 月 23 日"
         },
         {
           "id": "belgian-2027-fp2",
           "type": "practice",
           "label": "自由練習二",
-          "startsAtUtc": "2027-07-23T13:00:00+00:00",
+          "startsAtUtc": "2027-07-23T15:00:00+00:00",
           "dateLabel": "週五 · 7 月 23 日"
         },
         {
           "id": "belgian-2027-fp3",
           "type": "practice",
           "label": "自由練習三",
-          "startsAtUtc": "2027-07-24T10:00:00+00:00",
+          "startsAtUtc": "2027-07-24T10:30:00+00:00",
           "dateLabel": "週六 · 7 月 24 日"
         },
         {
           "id": "belgian-2027-quali",
           "type": "qualifying",
           "label": "排位賽",
-          "startsAtUtc": "2027-07-24T13:00:00+00:00",
+          "startsAtUtc": "2027-07-24T14:00:00+00:00",
           "dateLabel": "週六 · 7 月 24 日"
         },
         {
@@ -2931,28 +2931,28 @@
           "id": "hungarian-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-07-30T10:00:00+00:00",
+          "startsAtUtc": "2027-07-30T11:30:00+00:00",
           "dateLabel": "週五 · 7 月 30 日"
         },
         {
           "id": "hungarian-2027-fp2",
           "type": "practice",
           "label": "自由練習二",
-          "startsAtUtc": "2027-07-30T13:00:00+00:00",
+          "startsAtUtc": "2027-07-30T15:00:00+00:00",
           "dateLabel": "週五 · 7 月 30 日"
         },
         {
           "id": "hungarian-2027-fp3",
           "type": "practice",
           "label": "自由練習三",
-          "startsAtUtc": "2027-07-31T10:00:00+00:00",
+          "startsAtUtc": "2027-07-31T10:30:00+00:00",
           "dateLabel": "週六 · 7 月 31 日"
         },
         {
           "id": "hungarian-2027-quali",
           "type": "qualifying",
           "label": "排位賽",
-          "startsAtUtc": "2027-07-31T13:00:00+00:00",
+          "startsAtUtc": "2027-07-31T14:00:00+00:00",
           "dateLabel": "週六 · 7 月 31 日"
         },
         {
@@ -3009,14 +3009,14 @@
           "id": "italian-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-09-03T10:00:00+00:00",
+          "startsAtUtc": "2027-09-03T10:30:00+00:00",
           "dateLabel": "週五 · 9 月 3 日"
         },
         {
           "id": "italian-2027-sprint-quali",
           "type": "sprintQualifying",
           "label": "衝刺排位賽",
-          "startsAtUtc": "2027-09-03T13:00:00+00:00",
+          "startsAtUtc": "2027-09-03T14:30:00+00:00",
           "dateLabel": "週五 · 9 月 3 日"
         },
         {
@@ -3030,7 +3030,7 @@
           "id": "italian-2027-quali",
           "type": "qualifying",
           "label": "排位賽",
-          "startsAtUtc": "2027-09-04T13:00:00+00:00",
+          "startsAtUtc": "2027-09-04T14:00:00+00:00",
           "dateLabel": "週六 · 9 月 4 日"
         },
         {
@@ -3087,28 +3087,28 @@
           "id": "spanish-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-09-10T10:00:00+00:00",
+          "startsAtUtc": "2027-09-10T11:30:00+00:00",
           "dateLabel": "週五 · 9 月 10 日"
         },
         {
           "id": "spanish-2027-fp2",
           "type": "practice",
           "label": "自由練習二",
-          "startsAtUtc": "2027-09-10T13:00:00+00:00",
+          "startsAtUtc": "2027-09-10T15:00:00+00:00",
           "dateLabel": "週五 · 9 月 10 日"
         },
         {
           "id": "spanish-2027-fp3",
           "type": "practice",
           "label": "自由練習三",
-          "startsAtUtc": "2027-09-11T10:00:00+00:00",
+          "startsAtUtc": "2027-09-11T10:30:00+00:00",
           "dateLabel": "週六 · 9 月 11 日"
         },
         {
           "id": "spanish-2027-quali",
           "type": "qualifying",
           "label": "排位賽",
-          "startsAtUtc": "2027-09-11T13:00:00+00:00",
+          "startsAtUtc": "2027-09-11T14:00:00+00:00",
           "dateLabel": "週六 · 9 月 11 日"
         },
         {
@@ -3159,41 +3159,41 @@
       },
       "calendarStartDate": "2027-09-24",
       "calendarEndDate": "2027-09-26",
-      "endsAtUtc": "2027-09-26T12:00:00+00:00",
+      "endsAtUtc": "2027-09-26T13:00:00+00:00",
       "sessions": [
         {
           "id": "azerbaijan-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-09-24T07:00:00+00:00",
+          "startsAtUtc": "2027-09-24T08:30:00+00:00",
           "dateLabel": "週五 · 9 月 24 日"
         },
         {
           "id": "azerbaijan-2027-fp2",
           "type": "practice",
           "label": "自由練習二",
-          "startsAtUtc": "2027-09-24T10:00:00+00:00",
+          "startsAtUtc": "2027-09-24T12:00:00+00:00",
           "dateLabel": "週五 · 9 月 24 日"
         },
         {
           "id": "azerbaijan-2027-fp3",
           "type": "practice",
           "label": "自由練習三",
-          "startsAtUtc": "2027-09-25T07:00:00+00:00",
+          "startsAtUtc": "2027-09-25T08:30:00+00:00",
           "dateLabel": "週六 · 9 月 25 日"
         },
         {
           "id": "azerbaijan-2027-quali",
           "type": "qualifying",
           "label": "排位賽",
-          "startsAtUtc": "2027-09-25T10:00:00+00:00",
+          "startsAtUtc": "2027-09-25T12:00:00+00:00",
           "dateLabel": "週六 · 9 月 25 日"
         },
         {
           "id": "azerbaijan-2027-race",
           "type": "race",
           "label": "正賽",
-          "startsAtUtc": "2027-09-26T10:00:00+00:00",
+          "startsAtUtc": "2027-09-26T11:00:00+00:00",
           "dateLabel": "週日 · 9 月 26 日"
         }
       ],
@@ -3237,41 +3237,41 @@
       },
       "calendarStartDate": "2027-10-01",
       "calendarEndDate": "2027-10-03",
-      "endsAtUtc": "2027-10-03T13:00:00+00:00",
+      "endsAtUtc": "2027-10-03T14:00:00+00:00",
       "sessions": [
         {
           "id": "turkish-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-10-01T08:00:00+00:00",
+          "startsAtUtc": "2027-10-01T10:30:00+00:00",
           "dateLabel": "週五 · 10 月 1 日"
         },
         {
           "id": "turkish-2027-fp2",
           "type": "practice",
           "label": "自由練習二",
-          "startsAtUtc": "2027-10-01T11:00:00+00:00",
+          "startsAtUtc": "2027-10-01T14:00:00+00:00",
           "dateLabel": "週五 · 10 月 1 日"
         },
         {
           "id": "turkish-2027-fp3",
           "type": "practice",
           "label": "自由練習三",
-          "startsAtUtc": "2027-10-02T08:00:00+00:00",
+          "startsAtUtc": "2027-10-02T09:30:00+00:00",
           "dateLabel": "週六 · 10 月 2 日"
         },
         {
           "id": "turkish-2027-quali",
           "type": "qualifying",
           "label": "排位賽",
-          "startsAtUtc": "2027-10-02T11:00:00+00:00",
+          "startsAtUtc": "2027-10-02T13:00:00+00:00",
           "dateLabel": "週六 · 10 月 2 日"
         },
         {
           "id": "turkish-2027-race",
           "type": "race",
           "label": "正賽",
-          "startsAtUtc": "2027-10-03T11:00:00+00:00",
+          "startsAtUtc": "2027-10-03T12:00:00+00:00",
           "dateLabel": "週日 · 10 月 3 日"
         }
       ],
@@ -3315,41 +3315,41 @@
       },
       "calendarStartDate": "2027-10-08",
       "calendarEndDate": "2027-10-10",
-      "endsAtUtc": "2027-10-10T08:00:00+00:00",
+      "endsAtUtc": "2027-10-10T14:00:00+00:00",
       "sessions": [
         {
           "id": "singapore-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-10-08T03:00:00+00:00",
+          "startsAtUtc": "2027-10-08T09:30:00+00:00",
           "dateLabel": "週五 · 10 月 8 日"
         },
         {
           "id": "singapore-2027-fp2",
           "type": "practice",
           "label": "自由練習二",
-          "startsAtUtc": "2027-10-08T06:00:00+00:00",
+          "startsAtUtc": "2027-10-08T13:00:00+00:00",
           "dateLabel": "週五 · 10 月 8 日"
         },
         {
           "id": "singapore-2027-fp3",
           "type": "practice",
           "label": "自由練習三",
-          "startsAtUtc": "2027-10-09T03:00:00+00:00",
+          "startsAtUtc": "2027-10-09T09:30:00+00:00",
           "dateLabel": "週六 · 10 月 9 日"
         },
         {
           "id": "singapore-2027-quali",
           "type": "qualifying",
           "label": "排位賽",
-          "startsAtUtc": "2027-10-09T06:00:00+00:00",
+          "startsAtUtc": "2027-10-09T13:00:00+00:00",
           "dateLabel": "週六 · 10 月 9 日"
         },
         {
           "id": "singapore-2027-race",
           "type": "race",
           "label": "正賽",
-          "startsAtUtc": "2027-10-10T06:00:00+00:00",
+          "startsAtUtc": "2027-10-10T12:00:00+00:00",
           "dateLabel": "週日 · 10 月 10 日"
         }
       ],
@@ -3393,13 +3393,13 @@
       },
       "calendarStartDate": "2027-10-22",
       "calendarEndDate": "2027-10-24",
-      "endsAtUtc": "2027-10-24T23:00:00+00:00",
+      "endsAtUtc": "2027-10-24T22:00:00+00:00",
       "sessions": [
         {
           "id": "united-states-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-10-22T18:00:00+00:00",
+          "startsAtUtc": "2027-10-22T17:30:00+00:00",
           "dateLabel": "週六 · 10 月 23 日"
         },
         {
@@ -3413,7 +3413,7 @@
           "id": "united-states-2027-fp3",
           "type": "practice",
           "label": "自由練習三",
-          "startsAtUtc": "2027-10-23T18:00:00+00:00",
+          "startsAtUtc": "2027-10-23T17:30:00+00:00",
           "dateLabel": "週日 · 10 月 24 日"
         },
         {
@@ -3427,7 +3427,7 @@
           "id": "united-states-2027-race",
           "type": "race",
           "label": "正賽",
-          "startsAtUtc": "2027-10-24T21:00:00+00:00",
+          "startsAtUtc": "2027-10-24T20:00:00+00:00",
           "dateLabel": "週一 · 10 月 25 日"
         }
       ],
@@ -3471,13 +3471,13 @@
       },
       "calendarStartDate": "2027-10-29",
       "calendarEndDate": "2027-10-31",
-      "endsAtUtc": "2027-10-31T23:00:00+00:00",
+      "endsAtUtc": "2027-10-31T22:00:00+00:00",
       "sessions": [
         {
           "id": "mexican-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-10-29T18:00:00+00:00",
+          "startsAtUtc": "2027-10-29T17:30:00+00:00",
           "dateLabel": "週六 · 10 月 30 日"
         },
         {
@@ -3491,7 +3491,7 @@
           "id": "mexican-2027-fp3",
           "type": "practice",
           "label": "自由練習三",
-          "startsAtUtc": "2027-10-30T18:00:00+00:00",
+          "startsAtUtc": "2027-10-30T17:30:00+00:00",
           "dateLabel": "週日 · 10 月 31 日"
         },
         {
@@ -3505,7 +3505,7 @@
           "id": "mexican-2027-race",
           "type": "race",
           "label": "正賽",
-          "startsAtUtc": "2027-10-31T21:00:00+00:00",
+          "startsAtUtc": "2027-10-31T20:00:00+00:00",
           "dateLabel": "週一 · 11 月 1 日"
         }
       ],
@@ -3549,27 +3549,27 @@
       },
       "calendarStartDate": "2027-11-05",
       "calendarEndDate": "2027-11-07",
-      "endsAtUtc": "2027-11-07T20:00:00+00:00",
+      "endsAtUtc": "2027-11-07T19:00:00+00:00",
       "sessions": [
         {
           "id": "sao-paulo-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-11-05T15:00:00+00:00",
+          "startsAtUtc": "2027-11-05T14:30:00+00:00",
           "dateLabel": "週五 · 11 月 5 日"
         },
         {
           "id": "sao-paulo-2027-sprint-quali",
           "type": "sprintQualifying",
           "label": "衝刺排位賽",
-          "startsAtUtc": "2027-11-05T18:00:00+00:00",
+          "startsAtUtc": "2027-11-05T18:30:00+00:00",
           "dateLabel": "週六 · 11 月 6 日"
         },
         {
           "id": "sao-paulo-2027-sprint",
           "type": "sprint",
           "label": "衝刺賽",
-          "startsAtUtc": "2027-11-06T15:00:00+00:00",
+          "startsAtUtc": "2027-11-06T14:00:00+00:00",
           "dateLabel": "週六 · 11 月 6 日"
         },
         {
@@ -3583,7 +3583,7 @@
           "id": "sao-paulo-2027-race",
           "type": "race",
           "label": "正賽",
-          "startsAtUtc": "2027-11-07T18:00:00+00:00",
+          "startsAtUtc": "2027-11-07T17:00:00+00:00",
           "dateLabel": "週一 · 11 月 8 日"
         }
       ],
@@ -3625,43 +3625,43 @@
         "publishedAt": null,
         "sourceUrl": null
       },
-      "calendarStartDate": "2027-11-18",
+      "calendarStartDate": "2027-11-19",
       "calendarEndDate": "2027-11-21",
-      "endsAtUtc": "2027-11-21T01:00:00+00:00",
+      "endsAtUtc": "2027-11-21T06:00:00+00:00",
       "sessions": [
         {
           "id": "las-vegas-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-11-18T20:00:00+00:00",
+          "startsAtUtc": "2027-11-19T00:30:00+00:00",
           "dateLabel": "週五 · 11 月 19 日"
         },
         {
           "id": "las-vegas-2027-fp2",
           "type": "practice",
           "label": "自由練習二",
-          "startsAtUtc": "2027-11-18T23:00:00+00:00",
+          "startsAtUtc": "2027-11-19T04:00:00+00:00",
           "dateLabel": "週五 · 11 月 19 日"
         },
         {
           "id": "las-vegas-2027-fp3",
           "type": "practice",
           "label": "自由練習三",
-          "startsAtUtc": "2027-11-19T20:00:00+00:00",
+          "startsAtUtc": "2027-11-20T00:30:00+00:00",
           "dateLabel": "週六 · 11 月 20 日"
         },
         {
           "id": "las-vegas-2027-quali",
           "type": "qualifying",
           "label": "排位賽",
-          "startsAtUtc": "2027-11-19T23:00:00+00:00",
+          "startsAtUtc": "2027-11-20T04:00:00+00:00",
           "dateLabel": "週六 · 11 月 20 日"
         },
         {
           "id": "las-vegas-2027-race",
           "type": "race",
           "label": "正賽",
-          "startsAtUtc": "2027-11-20T23:00:00+00:00",
+          "startsAtUtc": "2027-11-21T04:00:00+00:00",
           "dateLabel": "週日 · 11 月 21 日"
         }
       ],
@@ -3705,42 +3705,42 @@
       },
       "calendarStartDate": "2027-12-03",
       "calendarEndDate": "2027-12-05",
-      "endsAtUtc": "2027-12-05T13:00:00+00:00",
+      "endsAtUtc": "2027-12-05T18:00:00+00:00",
       "sessions": [
         {
           "id": "qatar-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-12-03T08:00:00+00:00",
+          "startsAtUtc": "2027-12-03T13:30:00+00:00",
           "dateLabel": "週五 · 12 月 3 日"
         },
         {
           "id": "qatar-2027-sprint-quali",
           "type": "sprintQualifying",
           "label": "衝刺排位賽",
-          "startsAtUtc": "2027-12-03T11:00:00+00:00",
-          "dateLabel": "週五 · 12 月 3 日"
+          "startsAtUtc": "2027-12-03T17:30:00+00:00",
+          "dateLabel": "週六 · 12 月 4 日"
         },
         {
           "id": "qatar-2027-sprint",
           "type": "sprint",
           "label": "衝刺賽",
-          "startsAtUtc": "2027-12-04T08:00:00+00:00",
+          "startsAtUtc": "2027-12-04T14:00:00+00:00",
           "dateLabel": "週六 · 12 月 4 日"
         },
         {
           "id": "qatar-2027-quali",
           "type": "qualifying",
           "label": "排位賽",
-          "startsAtUtc": "2027-12-04T11:00:00+00:00",
-          "dateLabel": "週六 · 12 月 4 日"
+          "startsAtUtc": "2027-12-04T18:00:00+00:00",
+          "dateLabel": "週日 · 12 月 5 日"
         },
         {
           "id": "qatar-2027-race",
           "type": "race",
           "label": "正賽",
-          "startsAtUtc": "2027-12-05T11:00:00+00:00",
-          "dateLabel": "週日 · 12 月 5 日"
+          "startsAtUtc": "2027-12-05T16:00:00+00:00",
+          "dateLabel": "週一 · 12 月 6 日"
         }
       ],
       "historyRecords": [],
@@ -3783,41 +3783,41 @@
       },
       "calendarStartDate": "2027-12-10",
       "calendarEndDate": "2027-12-12",
-      "endsAtUtc": "2027-12-12T12:00:00+00:00",
+      "endsAtUtc": "2027-12-12T15:00:00+00:00",
       "sessions": [
         {
           "id": "abu-dhabi-2027-fp1",
           "type": "practice",
           "label": "自由練習一",
-          "startsAtUtc": "2027-12-10T07:00:00+00:00",
+          "startsAtUtc": "2027-12-10T09:30:00+00:00",
           "dateLabel": "週五 · 12 月 10 日"
         },
         {
           "id": "abu-dhabi-2027-sprint-quali",
           "type": "sprintQualifying",
           "label": "衝刺排位賽",
-          "startsAtUtc": "2027-12-10T10:00:00+00:00",
+          "startsAtUtc": "2027-12-10T13:30:00+00:00",
           "dateLabel": "週五 · 12 月 10 日"
         },
         {
           "id": "abu-dhabi-2027-sprint",
           "type": "sprint",
           "label": "衝刺賽",
-          "startsAtUtc": "2027-12-11T07:00:00+00:00",
+          "startsAtUtc": "2027-12-11T10:00:00+00:00",
           "dateLabel": "週六 · 12 月 11 日"
         },
         {
           "id": "abu-dhabi-2027-quali",
           "type": "qualifying",
           "label": "排位賽",
-          "startsAtUtc": "2027-12-11T10:00:00+00:00",
+          "startsAtUtc": "2027-12-11T14:00:00+00:00",
           "dateLabel": "週六 · 12 月 11 日"
         },
         {
           "id": "abu-dhabi-2027-race",
           "type": "race",
           "label": "正賽",
-          "startsAtUtc": "2027-12-12T10:00:00+00:00",
+          "startsAtUtc": "2027-12-12T13:00:00+00:00",
           "dateLabel": "週日 · 12 月 12 日"
         }
       ],
