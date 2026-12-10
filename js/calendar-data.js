@@ -2020,7 +2020,7 @@
       "trackDirection": "順時針",
       "trackType": "永久賽道",
       "trackPlaceName": "Sakhir",
-      "trackInfoUpdatedAt": "2026-12-09"
+      "trackInfoUpdatedAt": "2026-12-10"
     },
     {
       "id": "saudi-arabian-2027",
@@ -2109,7 +2109,7 @@
       "trackDirection": "逆時針",
       "trackType": "市街賽道",
       "trackPlaceName": "Jeddah",
-      "trackInfoUpdatedAt": "2026-12-09"
+      "trackInfoUpdatedAt": "2026-12-10"
     },
     {
       "id": "australian-2027",
