@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="./manifest.webmanifest">
   <title>F1資訊通｜賽程與賽道情報</title>
-  <link rel="stylesheet" href="./styles.css?v=season-admin-map-20261211">
+  <link rel="stylesheet" href="./styles.css?v=auto-data-20261211">
   <script src="./js/calendar-data.js?v=map-quality-20261204" defer></script>
   <script src="./js/mock-data.js" defer></script>
   <script src="./js/mock-service.js" defer></script>
@@ -19,8 +19,8 @@
   <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging-compat.js" defer></script>
   <script src="./js/firebase-config.js" defer></script>
-  <script src="./js/firebase-service.js?v=admin-roles-20261211" defer></script>
-  <script src="./js/app.js?v=season-admin-map-20261211" defer></script>
+  <script src="./js/firebase-service.js?v=firebase-data-20261211" defer></script>
+  <script src="./js/app.js?v=auto-data-20261211" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -36,7 +36,6 @@
         <button type="button" class="nav-item" data-page="track"><span class="nav-icon" aria-hidden="true">⌁</span>賽道資訊</button>
         <button type="button" class="nav-item" data-page="history"><span class="nav-icon" aria-hidden="true">◷</span>歷史資料</button>
         <button type="button" class="nav-item" data-page="settings"><span class="nav-icon" aria-hidden="true">♧</span>推播設定</button>
-        <button type="button" class="nav-item admin-nav-item" data-page="admin" hidden><span class="nav-icon" aria-hidden="true">⚙</span>管理維護</button>
       </nav>
       <div class="sidebar-bottom">
         <div class="sidebar-note"><span class="note-dot"></span><span>訪客可瀏覽賽程與賽道資料，登入後設定提醒。</span></div>
@@ -124,10 +123,6 @@
           <div id="settings-content"></div>
         </section>
 
-        <section class="page-view" id="page-admin" aria-labelledby="admin-title" hidden>
-          <div class="page-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1 id="admin-title">管理維護</h1><p class="page-subtitle">維護分站賽程、賽道、歷史與模式資料；發布前請確認官方來源。</p></div></div>
-          <div id="admin-content"></div>
-        </section>
       </div>
 
       <footer class="site-footer"><span>F1資訊通 <span class="footer-divider">·</span> 賽程與賽道情報</span><span>賽事時間以台北時間顯示</span></footer>
@@ -140,7 +135,6 @@
     <button type="button" class="mobile-nav-item" data-page="track"><span aria-hidden="true">⌁</span><small>賽道</small></button>
     <button type="button" class="mobile-nav-item" data-page="history"><span aria-hidden="true">◷</span><small>歷史</small></button>
     <button type="button" class="mobile-nav-item" data-page="settings"><span aria-hidden="true">♧</span><small>提醒</small></button>
-    <button type="button" class="mobile-nav-item admin-nav-item" data-page="admin" hidden><span aria-hidden="true">⚙</span><small>管理</small></button>
   </nav>
 
   <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">

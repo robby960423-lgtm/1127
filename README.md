@@ -5,10 +5,11 @@
 ## 自動工作
 
 - `scripts/sync-calendar.mjs` 每日讀取 OpenF1 當年度與下一年度賽程，排除取消的分站，同步練習、衝刺、排位與正賽時間。
-- 每日亦更新最近兩個未結束分站的賽道介紹與數據，並檢查 FIA 該站文件頁的官方賽道圖 PDF。賽道資訊頁優先顯示官方 PDF 圖面；尚未發布或載入失敗時，沿用賽程總覽的自製賽道輪廓。
+- 每日更新最近兩個未結束分站的賽道介紹與數據，並檢查 FIA 官方賽道圖 PDF。取得官方圖時顯示官方圖；尚未發布或載入失敗時，賽道資訊頁沿用賽程總覽的同一份自製輪廓。
 - `.github/workflows/sync-calendar.yml` 每日台北時間 11:13 執行。資料有變更時，會提交 `js/calendar-data.js` 至 `main`，GitHub Pages 隨之更新；也可手動執行 workflow。
 - 賽道線圖優先取自 MultiViewer 公開賽道資料；來源暫缺時保留靜態或通用底圖。賽道長度、圈數與單圈紀錄每日從 F1DB 資料更新，賽道介紹由中文維基百科摘要更新。
-- 賽道頁以自製賽道輪廓作為備援；模式資料未公布時只顯示狀態，已發布且有官方核對的向量資料時，會把模式區與檢查點標記疊加在賽道圖上。
+- 每日同步會讀取 Pirelli 官方新聞室的分站輪胎選擇公告；找到對應年度與分站的三種乾胎配方才更新，來源未公布或格式無法確認時保留既有值，空值在頁面顯示「沒有資訊」。
+- FIA 官方圖面包含模式區標註時優先顯示該圖；缺少官方圖時沿用賽程總覽自製輪廓，另外顯示從 FIA 文件擷取的模式區文字。只有取得官方向量座標時才在自製圖上疊加標記，不推算位置。
 - 目前最近一站的歷史正賽、冠軍、桿位及輪胎策略會從 OpenF1 匯入；優先找上一年同賽道，沒有該年比賽時回查同賽道最近一次有結果的賽事。
 - `.github/workflows/dispatch-reminders.yml` 每 5 分鐘檢查目前提醒窗口，透過 Firebase Admin SDK 派送推播。GitHub Actions 可能延遲，無法保證剛好在預定時間執行。
 
@@ -19,16 +20,14 @@
 - `firebase-messaging-sw.js` 負責網頁背景通知；`manifest.webmanifest` 提供主畫面網頁 App 資訊。
 - Firestore 使用 `users/{uid}`、`users/{uid}/sessionPreferences/{sessionId}`、`users/{uid}/settings/notifications` 及 `users/{uid}/devices/{sha256Token}`。裝置 Token 只允許擁有人存取。
 - `users/{uid}/notificationDispatches/{sessionId}` 由 Admin SDK 保存派送紀錄，避免同一場次重複寄送；前端規則預設拒絕存取。
-- 舊版 Firestore 安全規則已部署，限制使用者只能存取自己的偏好與推播 Token；本次新增的管理草稿、公開覆寫與派送紀錄集合，需部署本 Repo 的 `firestore.rules` 後才會啟用。
+- Firestore 安全規則限制使用者只能存取自己的偏好與推播 Token；每日賽程資料由同步工作流程寫入 Repo，不透過網站管理頁修改。
 
-## 賽季賽程與管理維護
+## 自動化資料更新
 
-- 「賽季賽程」頁依年度列出各站、場次台北時間與輪胎配方；缺資料時明示「沒有資訊」或「時間待公布」。
-- 「管理維護」頁只對具有 Firebase Auth 自訂宣告 admin=true 的帳號顯示。管理者可編輯分站 JSON、儲存私有草稿、發布或撤下公開資料，以及檢視不含個資的推播派送紀錄。
-- 管理草稿儲存在 adminEventDrafts，已發布覆寫儲存在 publicEventOverrides，派送狀態儲存在 notificationDispatchLogs。個人資料仍只限本人存取；只有管理者能發布內容或讀取派送紀錄。
-- 發布資料前需以官方或可信來源核對時間、賽道圖、模式區及檢查點。已發布的向量座標會疊加在自製賽道輪廓；未公布資料不會繪製標記。
-- 初次授權管理者時，先部署本 Repo 的 Firestore 規則，再從 Firebase Authentication 複製目標帳號 UID。設定環境變數 `ADMIN_TARGET_UID`、`ADMIN_ENABLE=true` 及 `FIREBASE_SERVICE_ACCOUNT` 後，執行 `node scripts/set-admin-claim.cjs`。不得把服務帳戶 JSON 提交至 Repo。完成後管理者需重新登入以更新 ID Token。
-- 撤銷權限時使用相同 UID 並將 ADMIN_ENABLE=false。此工具只更新明確指定 UID 的 admin 自訂宣告，並保留其他自訂宣告。
+- `.github/workflows/sync-calendar.yml` 每日台北時間 11:13 執行 `scripts/sync-calendar.mjs`。同步成功後只提交 `js/calendar-data.js` 與下載的官方賽道圖到 `main`，GitHub Pages 隨之更新；不需登入網站手動修改分站資料。
+- 賽程與場次取自 OpenF1，賽道路線取自 MultiViewer，幾何與長度資料取自 F1DB，介紹摘要取自維基百科，歷史賽果與輪胎 stint 取自 OpenF1，分站乾胎配方取自 Pirelli 官方公告。
+- 每個欄位保留資料來源；來源失敗時同步記錄警告並沿用可用的既有資料。找不到可靠值時保留空值，頁面明確顯示「沒有資訊」，不以猜測補上。
+- 賽季頁列出年度分站、場次台北時間與各站已取得的輪胎配方。需要改變資料擷取方式時，調整同步程式或來源解析器，再由每日工作流程更新網站。
 
 ## 啟用實際推播
 

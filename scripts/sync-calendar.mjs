@@ -152,7 +152,115 @@ async function fetchText(url) {
 
 function decodeHtml(value) {
   return value.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&#x27;/gi, "'")
-    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ");
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ")
+    .replace(/&ndash;/gi, "–").replace(/&mdash;/gi, "—").replace(/&rsquo;/gi, "’")
+    .replace(/&lsquo;/gi, "‘").replace(/&rdquo;/gi, "”").replace(/&ldquo;/gi, "“")
+    .replace(/&hellip;/gi, "…")
+    .replace(/&#(\d+);/g, (_match, code) => String.fromCodePoint(Number(code)))
+    .replace(/&#x([\da-f]+);/gi, (_match, code) => String.fromCodePoint(parseInt(code, 16)));
+}
+
+const PIRELLI_CIRCUIT_ALIASES = {
+  Melbourne: ["Australia"], Shanghai: ["China"], Suzuka: ["Japan"], Sakhir: ["Bahrain"],
+  Jeddah: ["Saudi Arabia"], Montreal: ["Canada", "Canadian"], "Monte Carlo": ["Monaco"],
+  Catalunya: ["Barcelona", "Catalan"], Barcelona: ["Catalan"], Madring: ["Madrid"],
+  Spielberg: ["Austria", "Austrian"], Silverstone: ["British"], "Spa-Francorchamps": ["Spa", "Belgian"],
+  Hungaroring: ["Hungary", "Hungarian"], Zandvoort: ["Dutch"], Monza: ["Italy", "Italian"],
+  Baku: ["Azerbaijan"], Istanbul: ["Turkey", "Turkish"], Singapore: ["city-state event"],
+  Austin: ["United States", "US Grand Prix"], "Mexico City": ["Mexican"], Interlagos: ["São Paulo", "Brazilian"],
+  "Las Vegas": ["Vegas"], Lusail: ["Qatar"], "Yas Marina Circuit": ["Abu Dhabi"]
+};
+
+function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function pirelliEventAliases(meeting) {
+  const shortName = String(meeting.circuit_short_name || "").trim();
+  const location = `${meeting.location || ""} ${shortName}`.toLowerCase();
+  const meetingName = String(meeting.meeting_name || "").replace(/\s+Grand Prix$/i, "").trim();
+  const aliases = [meeting.location, shortName, ...(PIRELLI_CIRCUIT_ALIASES[shortName] || [])]
+    .filter((alias) => typeof alias === "string" && alias.trim() && alias.trim().length >= 3);
+  if (meetingName && !(meetingName === "Spanish" && !/madrid|madring/i.test(location))) aliases.push(meetingName);
+  return [...new Set(aliases)];
+}
+
+function pirelliParagraphs(html) {
+  return [...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
+    .map((match) => decodeHtml(match[1].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ")).trim())
+    .filter(Boolean);
+}
+
+async function fetchPirelliTyreSelections(meetings) {
+  const bySession = new Map();
+  let lastRequestAt = 0;
+  async function fetchPressUrl(url) {
+    const elapsed = Date.now() - lastRequestAt;
+    if (lastRequestAt && elapsed < 5000) await new Promise((resolve) => setTimeout(resolve, 5000 - elapsed));
+    lastRequestAt = Date.now();
+    return fetchText(url);
+  }
+
+  let sitemap;
+  try {
+    sitemap = await fetchPressUrl("https://press.pirelli.com/sitemap.xml");
+  } catch (error) {
+    console.warn(`Pirelli tyre selections unavailable; existing values will be retained: ${error.message}`);
+    return bySession;
+  }
+
+  const cutoff = Date.now() - 366 * 24 * 60 * 60 * 1000;
+  const articles = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/gi)].map((match) => {
+    const location = match[1].match(/<loc>([^<]+)<\/loc>/i)?.[1];
+    const lastModified = match[1].match(/<lastmod>([^<]+)<\/lastmod>/i)?.[1];
+    return location && lastModified ? { url: decodeHtml(location), lastModified } : null;
+  }).filter((article) => {
+    if (!article || !article.url.startsWith("https://press.pirelli.com/") || /\/it\//i.test(article.url)) return false;
+    const modifiedAt = new Date(article.lastModified).getTime();
+    const slug = article.url.split("/").filter(Boolean).at(-1) || "";
+    return Number.isFinite(modifiedAt) && modifiedAt >= cutoff && modifiedAt <= Date.now() + 86400000 &&
+      /compound|selection|nomination|tyre-range/i.test(slug);
+  }).sort((a, b) => new Date(b.lastModified) - new Date(a.lastModified)).slice(0, 20);
+
+  const candidates = meetings.filter((meeting) => meeting.meeting_name?.endsWith("Grand Prix"));
+  for (const article of articles) {
+    let html;
+    try {
+      html = await fetchPressUrl(article.url);
+    } catch (error) {
+      console.warn(`Pirelli selection page unavailable (${article.url}): ${error.message}`);
+      continue;
+    }
+    const title = decodeHtml(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.replace(/<[^>]*>/g, " ") || "");
+    const paragraphs = pirelliParagraphs(html);
+    const modifiedYear = Number(article.lastModified.slice(0, 4));
+
+    for (const paragraph of paragraphs) {
+      const clauses = paragraph.split(/(?<=[.!?])\s+|;\s*|\s+(?:while|whereas|in contrast|by contrast|instead)\s+/i);
+      for (const clause of clauses) {
+        const compounds = [...new Set(clause.match(/\bC[1-5]\b/gi) || [])].map((value) => value.toUpperCase());
+        if (compounds.length !== 3) continue;
+        const matchingMeetings = candidates.filter((meeting) => {
+          const seasonYear = meeting._seasonYear;
+          if (modifiedYear !== seasonYear && !`${title} ${clause}`.includes(String(seasonYear))) return false;
+          return pirelliEventAliases(meeting).some((alias) => {
+            const pattern = escapeRegExp(alias).split(/\s+/).join("\\s+");
+            return new RegExp(`\\b${pattern}\\b`, "i").test(clause);
+          });
+        });
+        for (const meeting of matchingMeetings) {
+          const key = `${meeting._seasonYear}:${meeting.meeting_key}`;
+          bySession.set(key, {
+            compounds: compounds.sort((a, b) => Number(a.slice(1)) - Number(b.slice(1))),
+            sourceUrl: article.url,
+            sourceDate: article.lastModified
+          });
+        }
+      }
+    }
+  }
+  console.log(`Read Pirelli compound selections for ${bySession.size} event(s).`);
+  return bySession;
 }
 
 async function findFiaCircuitMap(event) {
@@ -535,6 +643,10 @@ for (const year of years) {
 }
 
 const records = [];
+const tyreSelectionMeetings = yearData.flatMap(([meetings], index) => meetings
+  .filter((meeting) => meeting.meeting_name?.endsWith("Grand Prix") && meeting.is_cancelled !== true)
+  .map((meeting) => ({ ...meeting, _seasonYear: years[index] })));
+const pirelliTyreSelections = await fetchPirelliTyreSelections(tyreSelectionMeetings);
 for (let i = 0; i < years.length; i++) {
   const [meetings, allSessions] = yearData[i];
   const relevantMeetings = meetings
@@ -560,6 +672,7 @@ for (let i = 0; i < years.length; i++) {
     const circuit = CIRCUITS[meeting.circuit_short_name] || [fallback?.circuitName || `${meeting.circuit_short_name} 賽道`, String(meeting.circuit_short_name || "Formula 1 Circuit").toUpperCase()];
     const meetingSessions = allSessions.filter((session) => session.meeting_key === meeting.meeting_key);
     const eventId = fallback?.id || `${meeting.meeting_name.replace(/ Grand Prix$/, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}-${years[i]}`;
+    const tyreSelection = pirelliTyreSelections.get(`${years[i]}:${meeting.meeting_key}`);
     const fallbackSessions = (fallback?.sessions || []).map((session) => ({ ...session }));
     const normalizedSessions = normalizeSessions(meetingSessions, eventId, fallbackSessions, meeting);
     const geometry = projectedCircuitGeometry(mapData);
@@ -580,7 +693,7 @@ for (let i = 0; i < years.length; i++) {
       circuitNameEn: circuit[1],
       circuitImage: meeting.circuit_image || null,
       officialCircuitMap: fallback?.officialCircuitMap || null,
-      tyreCompounds: fallback?.tyreCompounds || null,
+      tyreCompounds: tyreSelection?.compounds || fallback?.tyreCompounds || null,
       lengthKm: fallback?.lengthKm ?? null,
       laps: fallback?.laps ?? null,
       lapRecord: fallback?.lapRecord || "待同步",
@@ -593,7 +706,11 @@ for (let i = 0; i < years.length; i++) {
       endsAtUtc: meeting.date_end || null,
       sessions: normalizedSessions,
       historyRecords: fallback?.historyRecords || [],
-      dataSources: { schedule: "OpenF1 API", circuitMap: mapSource }
+      dataSources: {
+        schedule: "OpenF1 API",
+        circuitMap: mapSource,
+        ...(tyreSelection ? { tyreCompounds: tyreSelection.sourceUrl } : fallback?.dataSources?.tyreCompounds ? { tyreCompounds: fallback.dataSources.tyreCompounds } : {})
+      }
     };
   });
   records.push(...withMaps);

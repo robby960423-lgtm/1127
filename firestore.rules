@@ -16,10 +16,6 @@ service cloud.firestore {
       return isAuthenticated() && request.auth.uid == userId;
     }
 
-    function isAdministrator() {
-      return isAuthenticated() && request.auth.token.admin == true;
-    }
-
     function uidNotModified(userId) {
       return request.resource.data.uid == userId;
     }
@@ -75,48 +71,6 @@ service cloud.firestore {
         request.resource.data.platform in ['web', 'apple-web'];
     }
 
-    function validManagedEventId(eventId) {
-      return eventId is string &&
-        eventId.size() > 0 &&
-        eventId.size() <= 64 &&
-        eventId.matches('^[a-zA-Z0-9-]+$');
-    }
-
-    function validManagedPayload() {
-      return request.resource.data.payload is map &&
-        request.resource.data.payload.size() <= 25 &&
-        request.resource.data.payload.keys().hasOnly([
-          'name', 'country', 'city', 'circuitName', 'circuitNameEn',
-          'lengthKm', 'trackTurns', 'laps', 'lapRecord', 'trackDirection',
-          'trackType', 'description', 'trackNotes', 'mapPath',
-          'officialCircuitMap', 'circuitImage', 'calendarStartDate',
-          'calendarEndDate', 'endsAtUtc', 'sessions', 'modeZones',
-          'historyRecords', 'dataSources', 'trackInfoUpdatedAt',
-          'tyreCompounds'
-        ]);
-    }
-
-    function validAdminDraft(eventId) {
-      return isAdministrator() &&
-        validManagedEventId(eventId) &&
-        request.resource.data.keys().hasOnly(['eventId', 'payload', 'updatedBy', 'updatedAt']) &&
-        request.resource.data.eventId == eventId &&
-        request.resource.data.updatedBy == request.auth.uid &&
-        request.resource.data.updatedAt == request.time &&
-        validManagedPayload();
-    }
-
-    function validPublicOverride(eventId) {
-      return isAdministrator() &&
-        validManagedEventId(eventId) &&
-        request.resource.data.keys().hasOnly(['eventId', 'payload', 'updatedBy', 'updatedAt', 'publishedAt']) &&
-        request.resource.data.eventId == eventId &&
-        request.resource.data.updatedBy == request.auth.uid &&
-        request.resource.data.updatedAt == request.time &&
-        request.resource.data.publishedAt == request.time &&
-        validManagedPayload();
-    }
-
     match /users/{userId} {
       allow get: if isOwner(userId);
       allow list, delete: if false;
@@ -166,23 +120,6 @@ service cloud.firestore {
           request.resource.data.createdAt == resource.data.createdAt &&
           request.resource.data.updatedAt == request.time;
       }
-    }
-
-    match /adminEventDrafts/{eventId} {
-      allow get, list: if isAdministrator();
-      allow create, update: if validAdminDraft(eventId);
-      allow delete: if isAdministrator() && validManagedEventId(eventId);
-    }
-
-    match /publicEventOverrides/{eventId} {
-      allow get, list: if true;
-      allow create, update: if validPublicOverride(eventId);
-      allow delete: if isAdministrator() && validManagedEventId(eventId);
-    }
-
-    match /notificationDispatchLogs/{dispatchId} {
-      allow get, list: if isAdministrator();
-      allow create, update, delete: if false;
     }
 
     match /{document=**} {

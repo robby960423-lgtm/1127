@@ -23,6 +23,11 @@
       "circuitNameEn": "MELBOURNE GRAND PRIX CIRCUIT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Australia%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": [
+        "C3",
+        "C4",
+        "C5"
+      ],
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -82,7 +87,8 @@
       "historyRecords": [],
       "dataSources": {
         "schedule": "OpenF1 API",
-        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/10/2026"
+        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/10/2026",
+        "tyreCompounds": "https://press.pirelli.com/complete-f1-tyre-range-for-the-first-three-grands-prix-of-2026/"
       }
     },
     {
@@ -101,6 +107,11 @@
       "circuitNameEn": "SHANGHAI INTERNATIONAL CIRCUIT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/China%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": [
+        "C2",
+        "C3",
+        "C4"
+      ],
       "lengthKm": 5.451,
       "laps": 56,
       "lapRecord": "1:32.238 · Michael Schumacher · 2004",
@@ -171,7 +182,8 @@
       ],
       "dataSources": {
         "schedule": "OpenF1 API",
-        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/49/2026"
+        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/49/2026",
+        "tyreCompounds": "https://press.pirelli.com/complete-f1-tyre-range-for-the-first-three-grands-prix-of-2026/"
       }
     },
     {
@@ -190,6 +202,11 @@
       "circuitNameEn": "SUZUKA INTERNATIONAL RACING COURSE",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Japan%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": [
+        "C1",
+        "C2",
+        "C3"
+      ],
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -249,7 +266,8 @@
       "historyRecords": [],
       "dataSources": {
         "schedule": "OpenF1 API",
-        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/46/2026"
+        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/46/2026",
+        "tyreCompounds": "https://press.pirelli.com/complete-f1-tyre-range-for-the-first-three-grands-prix-of-2026/"
       }
     },
     {
@@ -268,6 +286,7 @@
       "circuitNameEn": "MIAMI INTERNATIONAL AUTODROME",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Miami%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -346,6 +365,7 @@
       "circuitNameEn": "CIRCUIT GILLES-VILLENEUVE",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Canada%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -424,6 +444,7 @@
       "circuitNameEn": "CIRCUIT DE MONACO",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Monaco%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": 3.337,
       "laps": 78,
       "lapRecord": "1:12.909 · Lewis Hamilton · 2021",
@@ -513,6 +534,11 @@
       "circuitNameEn": "CIRCUIT DE BARCELONA-CATALUNYA",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Barcelona-Catalunya%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": [
+        "C2",
+        "C3",
+        "C4"
+      ],
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -572,7 +598,8 @@
       "historyRecords": [],
       "dataSources": {
         "schedule": "OpenF1 API",
-        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/15/2026"
+        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/15/2026",
+        "tyreCompounds": "https://press.pirelli.com/the-tyre-compound-selections-for-monte-carlo-and-barcelona/"
       }
     },
     {
@@ -591,6 +618,7 @@
       "circuitNameEn": "RED BULL RING",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Austria%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -669,6 +697,7 @@
       "circuitNameEn": "SILVERSTONE CIRCUIT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Great Britain%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -747,6 +776,11 @@
       "circuitNameEn": "CIRCUIT DE SPA-FRANCORCHAMPS",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Belgium%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": [
+        "C2",
+        "C3",
+        "C4"
+      ],
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -806,7 +840,8 @@
       "historyRecords": [],
       "dataSources": {
         "schedule": "OpenF1 API",
-        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/7/2026"
+        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/7/2026",
+        "tyreCompounds": "https://press.pirelli.com/the-compounds-selected-for-belgium-and-hungary/"
       }
     },
     {
@@ -825,6 +860,7 @@
       "circuitNameEn": "HUNGARORING",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Hungary%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -903,6 +939,11 @@
       "circuitNameEn": "CIRCUIT ZANDVOORT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Netherlands%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": [
+        "C2",
+        "C3",
+        "C4"
+      ],
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -962,7 +1003,8 @@
       "historyRecords": [],
       "dataSources": {
         "schedule": "OpenF1 API",
-        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/55/2026"
+        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/55/2026",
+        "tyreCompounds": "https://press.pirelli.com/tyre-compounds-selected-for-zandvoort-monza-and-madrid/"
       }
     },
     {
@@ -981,6 +1023,11 @@
       "circuitNameEn": "AUTODROMO NAZIONALE MONZA",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Italy%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": [
+        "C3",
+        "C4",
+        "C5"
+      ],
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -1040,7 +1087,8 @@
       "historyRecords": [],
       "dataSources": {
         "schedule": "OpenF1 API",
-        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/39/2026"
+        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/39/2026",
+        "tyreCompounds": "https://press.pirelli.com/tyre-compounds-selected-for-zandvoort-monza-and-madrid/"
       }
     },
     {
@@ -1059,6 +1107,11 @@
       "circuitNameEn": "MADRING",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Spain%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": [
+        "C2",
+        "C3",
+        "C4"
+      ],
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -1118,7 +1171,8 @@
       "historyRecords": [],
       "dataSources": {
         "schedule": "OpenF1 API",
-        "circuitMap": null
+        "circuitMap": null,
+        "tyreCompounds": "https://press.pirelli.com/tyre-compounds-selected-for-zandvoort-monza-and-madrid/"
       }
     },
     {
@@ -1137,6 +1191,11 @@
       "circuitNameEn": "BAKU CITY CIRCUIT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Azerbaijan%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": [
+        "C3",
+        "C4",
+        "C5"
+      ],
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -1196,7 +1255,8 @@
       "historyRecords": [],
       "dataSources": {
         "schedule": "OpenF1 API",
-        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/144/2026"
+        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/144/2026",
+        "tyreCompounds": "https://press.pirelli.com/tyre-compound-selections-for-baku-sepang-and-singapore/"
       }
     },
     {
@@ -1215,6 +1275,11 @@
       "circuitNameEn": "KUALA LUMPUR CIRCUIT",
       "circuitImage": "https://media.formula1.com/image/upload/c_fit,h_704/q_auto/v1740000001/common/f1/2026/track/2026trackkualalumpurdetailed.webp",
       "officialCircuitMap": null,
+      "tyreCompounds": [
+        "C2",
+        "C3",
+        "C4"
+      ],
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -1274,7 +1339,8 @@
       "historyRecords": [],
       "dataSources": {
         "schedule": "OpenF1 API",
-        "circuitMap": null
+        "circuitMap": null,
+        "tyreCompounds": "https://press.pirelli.com/tyre-compound-selections-for-baku-sepang-and-singapore/"
       }
     },
     {
@@ -1293,6 +1359,11 @@
       "circuitNameEn": "MARINA BAY STREET CIRCUIT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Singapore%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": [
+        "C3",
+        "C4",
+        "C5"
+      ],
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -1352,7 +1423,8 @@
       "historyRecords": [],
       "dataSources": {
         "schedule": "OpenF1 API",
-        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/61/2026"
+        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/61/2026",
+        "tyreCompounds": "https://press.pirelli.com/tyre-compound-selections-for-baku-sepang-and-singapore/"
       }
     },
     {
@@ -1371,6 +1443,11 @@
       "circuitNameEn": "CIRCUIT OF THE AMERICAS",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/United States%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": [
+        "C2",
+        "C3",
+        "C4"
+      ],
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -1430,7 +1507,8 @@
       "historyRecords": [],
       "dataSources": {
         "schedule": "OpenF1 API",
-        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/9/2026"
+        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/9/2026",
+        "tyreCompounds": "https://press.pirelli.com/the-compound-selection-for-austin-mexico-city-and-so-paulo/"
       }
     },
     {
@@ -1449,6 +1527,11 @@
       "circuitNameEn": "AUTÓDROMO HERMANOS RODRÍGUEZ",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Mexico%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": [
+        "C3",
+        "C4",
+        "C5"
+      ],
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -1508,7 +1591,8 @@
       "historyRecords": [],
       "dataSources": {
         "schedule": "OpenF1 API",
-        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/65/2026"
+        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/65/2026",
+        "tyreCompounds": "https://press.pirelli.com/the-compound-selection-for-austin-mexico-city-and-so-paulo/"
       }
     },
     {
@@ -1527,6 +1611,11 @@
       "circuitNameEn": "AUTÓDROMO JOSÉ CARLOS PACE",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Brazil%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": [
+        "C3",
+        "C4",
+        "C5"
+      ],
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -1586,7 +1675,8 @@
       "historyRecords": [],
       "dataSources": {
         "schedule": "OpenF1 API",
-        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/14/2026"
+        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/14/2026",
+        "tyreCompounds": "https://press.pirelli.com/the-compound-selection-for-austin-mexico-city-and-so-paulo/"
       }
     },
     {
@@ -1605,6 +1695,11 @@
       "circuitNameEn": "LAS VEGAS STRIP CIRCUIT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Las Vegas%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": [
+        "C3",
+        "C4",
+        "C5"
+      ],
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -1664,7 +1759,8 @@
       "historyRecords": [],
       "dataSources": {
         "schedule": "OpenF1 API",
-        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/152/2026"
+        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/152/2026",
+        "tyreCompounds": "https://press.pirelli.com/tyre-compounds-selected-for-the-final-three-races-of-the-season/"
       }
     },
     {
@@ -1683,6 +1779,11 @@
       "circuitNameEn": "LUSAIL INTERNATIONAL CIRCUIT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Qatar%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": [
+        "C1",
+        "C2",
+        "C3"
+      ],
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -1742,7 +1843,8 @@
       "historyRecords": [],
       "dataSources": {
         "schedule": "OpenF1 API",
-        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/150/2026"
+        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/150/2026",
+        "tyreCompounds": "https://press.pirelli.com/tyre-compounds-selected-for-the-final-three-races-of-the-season/"
       }
     },
     {
@@ -1761,6 +1863,11 @@
       "circuitNameEn": "YAS MARINA CIRCUIT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Abu Dhabi%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": [
+        "C3",
+        "C4",
+        "C5"
+      ],
       "lengthKm": 5.281,
       "laps": 58,
       "lapRecord": "1:26.103 · Max Verstappen · 2021",
@@ -1891,7 +1998,8 @@
       ],
       "dataSources": {
         "schedule": "OpenF1 API",
-        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/70/2026"
+        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/70/2026",
+        "tyreCompounds": "https://press.pirelli.com/tyre-compounds-selected-for-the-final-three-races-of-the-season/"
       }
     },
     {
@@ -1910,6 +2018,7 @@
       "circuitNameEn": "BAHRAIN INTERNATIONAL CIRCUIT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Bahrain%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": 5.412,
       "laps": 57,
       "lapRecord": "1:31.447 · Pedro de la Rosa · 2005",
@@ -1973,6 +2082,7 @@
         {
           "year": 2025,
           "eventName": "巴林大獎賽",
+          "raceDateTime": "2025-04-13T15:00:00+00:00",
           "winner": "Oscar Piastri",
           "pole": "Oscar Piastri",
           "raceLaps": 57,
@@ -2020,7 +2130,7 @@
       "trackDirection": "順時針",
       "trackType": "永久賽道",
       "trackPlaceName": "Sakhir",
-      "trackInfoUpdatedAt": "2026-12-10"
+      "trackInfoUpdatedAt": "2026-12-11"
     },
     {
       "id": "saudi-arabian-2027",
@@ -2038,6 +2148,7 @@
       "circuitNameEn": "JEDDAH CORNICHE CIRCUIT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Saudi Arabia%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": 6.174,
       "laps": null,
       "lapRecord": "待同步",
@@ -2109,7 +2220,7 @@
       "trackDirection": "逆時針",
       "trackType": "市街賽道",
       "trackPlaceName": "Jeddah",
-      "trackInfoUpdatedAt": "2026-12-10"
+      "trackInfoUpdatedAt": "2026-12-11"
     },
     {
       "id": "australian-2027",
@@ -2127,6 +2238,7 @@
       "circuitNameEn": "MELBOURNE GRAND PRIX CIRCUIT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Australia%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -2205,6 +2317,7 @@
       "circuitNameEn": "SUZUKA INTERNATIONAL RACING COURSE",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Japan%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -2283,6 +2396,7 @@
       "circuitNameEn": "SHANGHAI INTERNATIONAL CIRCUIT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/China%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -2361,6 +2475,7 @@
       "circuitNameEn": "MIAMI INTERNATIONAL AUTODROME",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Miami%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -2439,6 +2554,7 @@
       "circuitNameEn": "CIRCUIT GILLES-VILLENEUVE",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Canada%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -2517,6 +2633,7 @@
       "circuitNameEn": "CIRCUIT DE MONACO",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Monaco%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -2595,6 +2712,7 @@
       "circuitNameEn": "ALGARVE INTERNATIONAL CIRCUIT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Portugal%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -2673,6 +2791,7 @@
       "circuitNameEn": "SILVERSTONE CIRCUIT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Great Britain%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -2751,6 +2870,7 @@
       "circuitNameEn": "RED BULL RING",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Austria%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -2829,6 +2949,7 @@
       "circuitNameEn": "CIRCUIT DE SPA-FRANCORCHAMPS",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Belgium%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -2907,6 +3028,7 @@
       "circuitNameEn": "HUNGARORING",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Hungary%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -2985,6 +3107,7 @@
       "circuitNameEn": "AUTODROMO NAZIONALE MONZA",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Italy%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -3063,6 +3186,7 @@
       "circuitNameEn": "MADRING",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Spain%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -3141,6 +3265,7 @@
       "circuitNameEn": "BAKU CITY CIRCUIT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Azerbaijan%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -3219,6 +3344,7 @@
       "circuitNameEn": "ISTANBUL PARK",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Türkiye%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -3297,6 +3423,7 @@
       "circuitNameEn": "MARINA BAY STREET CIRCUIT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Singapore%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -3375,6 +3502,7 @@
       "circuitNameEn": "CIRCUIT OF THE AMERICAS",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/United States%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -3453,6 +3581,7 @@
       "circuitNameEn": "AUTÓDROMO HERMANOS RODRÍGUEZ",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Mexico%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -3531,6 +3660,7 @@
       "circuitNameEn": "AUTÓDROMO JOSÉ CARLOS PACE",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Brazil%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -3609,6 +3739,7 @@
       "circuitNameEn": "LAS VEGAS STRIP CIRCUIT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Las Vegas%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -3687,6 +3818,7 @@
       "circuitNameEn": "LUSAIL INTERNATIONAL CIRCUIT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Qatar%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -3765,6 +3897,7 @@
       "circuitNameEn": "YAS MARINA CIRCUIT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Abu Dhabi%20carbon.png",
       "officialCircuitMap": null,
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
