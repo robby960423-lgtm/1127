@@ -93,6 +93,23 @@
       return [...new Uint8Array(bytes)].map((value) => value.toString(16).padStart(2, "0")).join("");
     }
 
+    async function waitForActiveServiceWorker(registration) {
+      let timeoutId;
+      const timeout = new Promise((_resolve, reject) => {
+        timeoutId = root.setTimeout(() => reject(new Error("Service Worker 啟用逾時，請重新整理頁面後再試。")), 15000);
+      });
+      let readyRegistration;
+      try {
+        readyRegistration = await Promise.race([root.navigator.serviceWorker.ready, timeout]);
+      } finally {
+        root.clearTimeout(timeoutId);
+      }
+      if (readyRegistration.scope !== registration.scope || !readyRegistration.active) {
+        throw new Error("Service Worker 尚未啟用，請重新整理頁面後再試。");
+      }
+      return readyRegistration;
+    }
+
     async function registerPushDevice(uid) {
       if (!root.F1FirebaseConfig.vapidKey) throw new Error("Firebase 尚未設定 Web Push 公開金鑰。");
       if (!root.isSecureContext || !root.navigator?.serviceWorker || !root.Notification) {
@@ -109,7 +126,8 @@
       if (permission !== "granted") throw new Error("尚未允許通知權限，因此沒有開啟推播。");
       const support = await firebase.messaging.isSupported();
       if (!support) throw new Error("此瀏覽器或裝置不支援 Firebase 網頁推播。");
-      const registration = await root.navigator.serviceWorker.register("./firebase-messaging-sw.js", { scope: "./" });
+      const pendingRegistration = await root.navigator.serviceWorker.register("./firebase-messaging-sw.js", { scope: "./" });
+      const registration = await waitForActiveServiceWorker(pendingRegistration);
       const messaging = getMessaging();
       const token = await messaging.getToken({ vapidKey: root.F1FirebaseConfig.vapidKey, serviceWorkerRegistration: registration });
       if (!token) throw new Error("無法取得這部裝置的推播識別碼。");
