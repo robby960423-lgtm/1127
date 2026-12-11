@@ -134,6 +134,14 @@
     $("#event-date-range").textContent = formatDateRange(event);
     $("#event-art-year").textContent = String(event.seasonYear);
     $("#event-sessions-count").textContent = `${event.sessions.length} 個場次`;
+    const tyreCompounds = Array.isArray(event.tyreCompounds)
+      ? event.tyreCompounds.filter((compound) => typeof compound === "string" && compound.trim())
+      : typeof event.tyreCompounds === "string" && event.tyreCompounds.trim()
+        ? [event.tyreCompounds.trim()]
+        : [];
+    $("#event-tyre-compounds").textContent = tyreCompounds.length
+      ? `輪胎配方：${tyreCompounds.join("、")}`
+      : "輪胎配方：沒有資訊";
     const now = Date.now();
     const sessionStarts = event.sessions.map((session) => session.startsAtUtc ? new Date(session.startsAtUtc).getTime() : NaN).filter(Number.isFinite);
     const calendarStart = event.calendarStartDate ? new Date(`${event.calendarStartDate}T12:00:00Z`).getTime() : NaN;
@@ -177,29 +185,31 @@
   }
   function renderCircuitOutline(target, event) {
     target.classList.remove("is-official");
-    target.innerHTML = window.F1MapRenderer.renderTrackOutlineSvg(event);
+    if (event.mapPath) {
+      target.innerHTML = window.F1MapRenderer.renderTrackOutlineSvg(event);
+    } else if (event.circuitImage) {
+      target.classList.add("is-official");
+      const label = `${event.circuitName || event.name}F1 賽道圖`;
+      target.innerHTML = `<a class="official-map-link" href="${escapeHtml(event.circuitImage)}" target="_blank" rel="noopener noreferrer" aria-label="開啟${escapeHtml(label)}"><img class="official-circuit-map" src="${escapeHtml(event.circuitImage)}" alt="${escapeHtml(label)}" decoding="async"></a>`;
+      target.querySelector(".official-circuit-map")?.addEventListener("error", () => {
+        target.innerHTML = `<div class="official-map-empty">目前沒有可用的賽道圖。</div>`;
+      }, { once: true });
+    } else {
+      target.innerHTML = `<div class="official-map-empty">目前沒有可用的賽道輪廓。</div>`;
+    }
   }
   function renderOfficialCircuitMap(target, event) {
-    const officialMap = event.officialCircuitMap || event.circuitImage;
+    const officialMap = event.officialCircuitMap;
     if (!officialMap) {
-      target.classList.add("is-official");
-      target.innerHTML = `<div class="official-map-empty">目前尚無可用的官方賽道圖。</div>`;
+      renderCircuitOutline(target, event);
       return;
     }
     target.classList.add("is-official");
     const alt = escapeHtml(`${event.circuitName || event.name}官方賽道圖`);
     target.innerHTML = `<a class="official-map-link" href="${escapeHtml(officialMap)}" target="_blank" rel="noopener noreferrer" aria-label="開啟官方賽道圖"><img class="official-circuit-map" src="${escapeHtml(officialMap)}" alt="${alt}" decoding="async"></a>`;
     const image = target.querySelector(".official-circuit-map");
-    let usingF1Icon = !event.officialCircuitMap;
     image?.addEventListener("error", () => {
-      if (!usingF1Icon && event.circuitImage && event.officialCircuitMap !== event.circuitImage) {
-        usingF1Icon = true;
-        image.src = event.circuitImage;
-        image.alt = `${event.circuitName || event.name}F1 官方賽道圖`;
-        image.closest("a").href = event.circuitImage;
-        return;
-      }
-      target.innerHTML = `<div class="official-map-empty">官方賽道圖暫時無法載入。</div>`;
+      renderCircuitOutline(target, event);
     });
   }
   function renderTrackSummary(event) {
@@ -260,9 +270,15 @@
   }
   function renderTyres(tyres) {
     return (tyres || []).map((tyre, index) => {
-      const lower = tyre.toLowerCase();
-      const tone = lower.includes("硬") || lower.includes("hard") ? "hard" : lower.includes("軟") || lower.includes("soft") ? "soft" : "medium";
-      return `${index ? `<span class="tyre-arrow" aria-hidden="true">→</span>` : ""}<span class="tyre-chip ${tone}">${escapeHtml(tyre)}</span>`;
+      const lower = String(tyre).toLowerCase();
+      const tone = lower.includes("intermediate") || lower.includes("半雨") || lower.includes("中雨") ? "intermediate"
+        : lower.includes("wet") || lower.includes("全雨") ? "wet"
+          : lower.includes("硬") || lower.includes("hard") || lower.includes("白胎") || lower.includes("white") ? "hard"
+            : lower.includes("軟") || lower.includes("soft") || lower.includes("紅胎") || lower.includes("red") ? "soft"
+              : lower.includes("中性") || lower.includes("medium") || lower.includes("黃胎") || lower.includes("yellow") ? "medium"
+                : "unknown";
+      const label = escapeHtml(tyre);
+      return `${index ? `<span class="tyre-arrow" aria-hidden="true">→</span>` : ""}<span class="tyre-stint ${tone}" title="${label}"><span class="tyre-mark ${tone}" aria-hidden="true"></span><span class="tyre-name">${label}</span></span>`;
     }).join("");
   }
   function renderHistoryPage() {

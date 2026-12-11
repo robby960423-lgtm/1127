@@ -580,6 +580,7 @@ for (let i = 0; i < years.length; i++) {
       circuitNameEn: circuit[1],
       circuitImage: meeting.circuit_image || null,
       officialCircuitMap: fallback?.officialCircuitMap || null,
+      tyreCompounds: fallback?.tyreCompounds || null,
       lengthKm: fallback?.lengthKm ?? null,
       laps: fallback?.laps ?? null,
       lapRecord: fallback?.lapRecord || "待同步",

@@ -89,7 +89,7 @@ h3 { margin-bottom: 0; color: var(--navy); font-size: 13px; font-weight: 700; }
 .event-hero h2 { margin: 12px 0 5px; color: #fff; font-size: clamp(23px, 2.4vw, 29px); font-weight: 600; letter-spacing: -.03em; }
 .hero-track-line { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; color: #b8c5d0; font-size: 11px; }
 .hero-bullet { color: #60768a; }
-.hero-meta { display: flex; align-items: center; gap: 12px; margin-top: 17px; }
+.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 17px; }
 .meta-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; background: rgba(255,255,255,.07); color: #c6d2dc; font-size: 9px; }
 .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #e5b465; }
 .meta-text { color: #9fb0bf; font-size: 10px; }
@@ -221,11 +221,21 @@ h3 { margin-bottom: 0; color: var(--navy); font-size: 13px; font-weight: 700; }
 .strategy-tag { color: #967747; font-size: 9px; font-weight: 700; letter-spacing: .1em; }
 .stop-pill { padding: 5px 8px; border-radius: 6px; background: var(--red-soft); color: var(--red-dark); font-size: 9px; font-weight: 700; white-space: nowrap; }
 .strategy-driver { margin-top: 8px; color: #344652; font-size: 13px; font-weight: 700; }
-.tyre-sequence { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.tyre-chip { padding: 5px 8px; border-radius: 6px; font-size: 9px; font-weight: 650; }
-.tyre-chip.medium { background: #f9efd9; color: #866321; }
-.tyre-chip.hard { background: #edf0f1; color: #4e5c64; }
-.tyre-chip.soft { background: #f8e5e4; color: #a94542; }
+.tyre-sequence { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.tyre-stint { --compound-color: #7e898f; display: inline-flex; align-items: center; gap: 7px; min-height: 35px; padding: 4px 9px 4px 6px; border: 1px solid #e8ecef; border-radius: 999px; background: #fbfcfd; }
+.tyre-stint.soft { --compound-color: #d54343; border-color: #f1dddd; background: #fffafa; }
+.tyre-stint.medium { --compound-color: #e5ad2f; border-color: #f1e7ce; background: #fffdf8; }
+.tyre-stint.hard { --compound-color: #f5f6f6; border-color: #dfe4e7; background: #fbfcfc; }
+.tyre-stint.intermediate { --compound-color: #29966b; border-color: #d7ece3; background: #f8fcfa; }
+.tyre-stint.wet { --compound-color: #3982c2; border-color: #dce8f3; background: #f8fbfe; }
+.tyre-stint.unknown { --compound-color: #89949a; }
+.tyre-mark { position: relative; display: inline-block; flex: 0 0 27px; width: 27px; height: 27px; border: 3px solid #252b30; border-radius: 50%; background: repeating-conic-gradient(from 0deg, #485158 0deg 9deg, #22292e 9deg 18deg); box-shadow: 0 0 0 2px var(--compound-color); }
+.tyre-mark::before { position: absolute; inset: 4px; border: 2px solid var(--compound-color); border-radius: 50%; content: ""; }
+.tyre-mark::after { position: absolute; inset: 8px; border: 2px solid #707b82; border-radius: 50%; background: #dfe4e7; content: ""; }
+.tyre-mark.intermediate { background: repeating-conic-gradient(from 0deg, #52665e 0deg 5deg, #202a28 5deg 11deg); }
+.tyre-mark.wet { background: repeating-conic-gradient(from 0deg, #526b80 0deg 4deg, #202a33 4deg 12deg); }
+.tyre-mark.unknown { background: repeating-conic-gradient(from 0deg, #5a6267 0deg 9deg, #30383d 9deg 18deg); }
+.tyre-name { color: #475660; font-size: 9px; font-weight: 650; white-space: nowrap; }
 .tyre-arrow { color: #a3adb4; font-size: 10px; }
 .strategy-detail { margin: 10px 0 0; color: #7e8991; font-size: 10px; line-height: 1.5; }
 .strategy-source { margin-top: 13px; padding-top: 10px; border-top: 1px solid #edf0f2; color: #8996a1; font-size: 9px; }
