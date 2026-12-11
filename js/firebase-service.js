@@ -15,14 +15,20 @@
     let initialAuthResolved = false;
     const ready = new Promise((resolve) => { readyResolve = resolve; });
 
-    function toPublicUser(user) {
+    async function toPublicUser(user) {
       if (!user) return null;
+      let isAdmin = false;
+      try {
+        const token = await user.getIdTokenResult();
+        isAdmin = token.claims.admin === true;
+      } catch (_error) { /* Keep administrative access denied when claims cannot be read. */ }
       return {
         uid: user.uid,
         displayName: user.displayName || "Google 使用者",
         email: user.email || "",
         photoURL: user.photoURL || null,
-        provider: "google"
+        provider: "google",
+        isAdmin
       };
     }
 
@@ -147,7 +153,7 @@
     }
 
     authClient.onAuthStateChanged(async (firebaseUser) => {
-      currentUser = toPublicUser(firebaseUser);
+      currentUser = await toPublicUser(firebaseUser);
       if (!firebaseUser) {
         clearUserCaches();
         if (!initialAuthResolved) {
@@ -181,7 +187,7 @@
         provider.setCustomParameters({ prompt: "select_account" });
         const credential = await authClient.signInWithPopup(provider);
         await loadUserData(credential.user);
-        currentUser = toPublicUser(credential.user);
+        currentUser = await toPublicUser(credential.user);
         emitAuthChange();
         return currentUser;
       },
@@ -247,7 +253,71 @@
       }
     };
 
-    return { auth, preferences, notifications, repository: root.F1MockServices.createMockServices(root.localStorage).repository };
+    const repository = root.F1MockServices.createMockServices(root.localStorage).repository;
+    async function refreshPublicOverrides() {
+      const snapshot = await db.collection("publicEventOverrides").get();
+      const overrides = {};
+      snapshot.docs.forEach((doc) => {
+        const data = doc.data();
+        if (data && data.payload && typeof data.payload === "object") {
+          const payload = { ...data.payload };
+          if (!payload.trackInfoUpdatedAt && data.updatedAt && typeof data.updatedAt.toDate === "function") {
+            payload.trackInfoUpdatedAt = data.updatedAt.toDate().toISOString().slice(0, 10);
+          }
+          overrides[doc.id] = payload;
+        }
+      });
+      repository.setPublicOverrides(overrides);
+      return overrides;
+    }
+    repository.refreshPublicOverrides = refreshPublicOverrides;
+    repository.ready = refreshPublicOverrides().catch((error) => {
+      console.warn("Published event overrides could not be loaded.", error);
+    });
+
+    function requireAdmin() {
+      if (!currentUser || currentUser.isAdmin !== true) throw new Error("此功能只開放給已授權的管理者。");
+      return currentUser;
+    }
+    const admin = {
+      isAllowed() { return Boolean(currentUser && currentUser.isAdmin === true); },
+      async getDraft(eventId) {
+        requireAdmin();
+        const snapshot = await db.collection("adminEventDrafts").doc(eventId).get();
+        return snapshot.exists ? snapshot.data() : null;
+      },
+      async saveDraft(eventId, payload) {
+        const user = requireAdmin();
+        await db.collection("adminEventDrafts").doc(eventId).set({
+          eventId, payload, updatedBy: user.uid, updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      },
+      async publishEvent(eventId, payload) {
+        const user = requireAdmin();
+        const serverTime = firebase.firestore.FieldValue.serverTimestamp();
+        const batch = db.batch();
+        batch.set(db.collection("adminEventDrafts").doc(eventId), {
+          eventId, payload, updatedBy: user.uid, updatedAt: serverTime
+        });
+        batch.set(db.collection("publicEventOverrides").doc(eventId), {
+          eventId, payload, updatedBy: user.uid, updatedAt: serverTime, publishedAt: serverTime
+        });
+        await batch.commit();
+        await refreshPublicOverrides();
+      },
+      async unpublishEvent(eventId) {
+        requireAdmin();
+        await db.collection("publicEventOverrides").doc(eventId).delete();
+        await refreshPublicOverrides();
+      },
+      async getDispatchLogs() {
+        requireAdmin();
+        const snapshot = await db.collection("notificationDispatchLogs").orderBy("updatedAt", "desc").limit(50).get();
+        return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+      }
+    };
+
+    return { auth, preferences, notifications, repository, admin };
   }
 
   root.F1FirebaseServices = { createFirebaseServices };

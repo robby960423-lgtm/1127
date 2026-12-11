@@ -7,9 +7,11 @@
     : window.F1MockServices.createMockServices(window.localStorage);
   const pages = {
     schedule: { id: "page-schedule", title: "賽程總覽" },
+    season: { id: "page-season", title: "賽季賽程" },
     track: { id: "page-track", title: "賽道資訊" },
     history: { id: "page-history", title: "歷史資料" },
-    settings: { id: "page-settings", title: "推播設定" }
+    settings: { id: "page-settings", title: "推播設定" },
+    admin: { id: "page-admin", title: "管理維護" }
   };
   let currentPage = "schedule";
   let selectedEventId = null;
@@ -57,6 +59,11 @@
       ? `${year}${month} 月 ${startDay}–${endDay} 日`
       : `${year}${month} 月 ${startDay} 日–${endMonth} 月 ${endDay} 日`;
   }
+  function historyTimeLabel(value) {
+    if (typeof value !== "string" || !Number.isFinite(new Date(value).getTime())) return "暫無資料";
+    return formatTaipeiTime(new Date(value).toISOString());
+  }
+
   function sessionCode(session) {
     if (session.type === "race") return "R";
     if (session.type === "sprint") return "S";
@@ -81,6 +88,9 @@
     }
   }
   function renderNavigation() {
+    const canManage = Boolean(services.admin && services.admin.isAllowed());
+    $$(".admin-nav-item").forEach((button) => { button.hidden = !canManage; });
+    if (currentPage === "admin" && !canManage) currentPage = "schedule";
     $$("[data-page]").forEach((button) => button.classList.toggle("is-active", button.dataset.page === currentPage));
     $$("[data-page-link]").forEach((link) => link.classList.toggle("is-active", link.dataset.pageLink === currentPage));
     $("#topbar-current-page").textContent = pages[currentPage].title;
@@ -93,11 +103,16 @@
   }
   function showPage(name) {
     if (!pages[name]) return;
+    if (name === "admin" && !(services.admin && services.admin.isAllowed())) {
+      showToast("此功能只開放給已授權的管理者。");
+      return;
+    }
     currentPage = name;
     renderNavigation();
     if (name === "settings" && !currentUser()) {
       window.setTimeout(() => $("#auth-dialog").showModal(), 0);
     }
+    if (name === "admin") renderAdminPage();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function showToast(message) {
@@ -154,8 +169,44 @@
     $("#save-schedule").hidden = !signedIn;
     updateScheduleSummary();
     renderTrackSummary(event);
-    renderHistorySummary(event);
+    renderHistorySummaryComplete(event);
   }
+  function tyreCompoundLabel(event) {
+    const compounds = Array.isArray(event.tyreCompounds)
+      ? event.tyreCompounds.filter((value) => typeof value === "string" && value.trim())
+      : typeof event.tyreCompounds === "string" && event.tyreCompounds.trim() ? [event.tyreCompounds.trim()] : [];
+    return compounds.length ? compounds.join("、") : "沒有資訊";
+  }
+
+  function renderSeasonPage() {
+    const select = $("#season-year-select");
+    const target = $("#season-schedule-list");
+    if (!select || !target) return;
+    const events = services.repository.listEvents();
+    const years = [...new Set(events.map((event) => event.seasonYear).filter(Number.isFinite))].sort((a, b) => b - a);
+    const currentYear = Number(select.value);
+    const nextEvent = services.repository.getNextEvent();
+    const selectedYear = years.includes(currentYear) ? currentYear : (nextEvent?.seasonYear || years[0]);
+    select.innerHTML = years.map((year) => '<option value="' + year + '">' + year + " 賽季</option>").join("");
+    select.value = String(selectedYear || "");
+    const seasonEvents = events.filter((event) => event.seasonYear === selectedYear).sort((a, b) => a.round - b.round);
+    if (!seasonEvents.length) {
+      target.innerHTML = '<div class="empty-note">目前沒有 ' + escapeHtml(String(selectedYear || "")) + " 賽季的賽程資料。</div>";
+      return;
+    }
+    target.innerHTML = seasonEvents.map((event) => {
+      const sessions = (event.sessions || []).map((session) => {
+        const time = session.startsAtUtc ? formatTaipeiTime(session.startsAtUtc) : escapeHtml(session.dateLabel || "日期待公布") + " · 時間待公布";
+        return '<li><span>' + escapeHtml(session.label || "場次") + '</span><time>' + time + "</time></li>";
+      }).join("");
+      return '<article class="season-event-card"><div class="season-event-heading"><span class="season-round">第 ' +
+        String(event.round).padStart(2, "0") + ' 站</span><div><h3>' + escapeHtml(event.name) + "</h3><p>" +
+        escapeHtml(event.circuitName || "賽道待公布") + " · " + escapeHtml(event.country || "") + " · " +
+        escapeHtml(formatDateRange(event)) + '</p></div></div><p class="season-tyres"><strong>輪胎配方</strong><span>' +
+        escapeHtml(tyreCompoundLabel(event)) + '</span></p><ul class="season-session-list">' + sessions + "</ul></article>";
+    }).join("");
+  }
+
   function updateScheduleSummary() {
     const user = currentUser();
     const event = selectedEvent();
@@ -200,6 +251,13 @@
   }
   function renderOfficialCircuitMap(target, event) {
     const officialMap = event.officialCircuitMap;
+    const modeZones = event.modeZones || {};
+    const hasPublishedMarkers = modeZones.status === "published" &&
+      ((modeZones.straightModeZones || []).length > 0 || (modeZones.attackModeCheckpoints || []).length > 0);
+    if (hasPublishedMarkers && event.mapPath) {
+      renderCircuitOutline(target, event);
+      return;
+    }
     if (!officialMap) {
       renderCircuitOutline(target, event);
       return;
@@ -220,16 +278,26 @@
   function historyTypeLabel(history) {
     return history.matchType === "previous-year-same-event" ? "上一年同站" : "同賽道最近一次賽事";
   }
-  function renderHistorySummary(event) {
+  function renderHistorySummaryComplete(event) {
     const history = services.repository.getHistory(event.id);
     const target = $("#schedule-history-summary");
     if (!history) {
-      target.innerHTML = `<div class="empty-note">目前沒有可用的同站歷史資料；資料補齊後會在此顯示。</div>`;
+      target.innerHTML = '<div class="empty-note">目前沒有可用的同站歷史資料；資料補齊後會在此顯示。</div>';
       return;
     }
-    const strategyCards = (history.strategies || []).slice(0, 2).map((strategy) => `<div class="strategy-preview-card"><small>${escapeHtml(strategy.label)} · ${escapeHtml(String(strategy.stops))} 停</small><strong>${escapeHtml(strategy.driver)}</strong><span>${strategy.tyres.map(escapeHtml).join(" → ")}</span></div>`).join("");
-    target.innerHTML = `<div class="history-summary-card"><span class="history-year-mark">${history.year}</span><div class="history-summary-copy"><strong>${escapeHtml(history.winner || "資料未提供")}</strong><span>${escapeHtml(history.eventName)}正賽冠軍 · ${historyTypeLabel(history)}</span></div></div>${strategyCards ? `<div class="strategy-preview">${strategyCards}</div>` : `<div class="empty-note compact-note">${escapeHtml(history.year)} 年賽果已載入，輪胎策略資料尚未提供。</div>`}`;
+    const strategyCards = (history.strategies || []).slice(0, 2).map((strategy) => {
+      const tyres = Array.isArray(strategy.tyres) && strategy.tyres.length ? strategy.tyres.map(escapeHtml).join(" → ") : "暫無資料";
+      return '<div class="strategy-preview-card"><small>' + escapeHtml(strategy.label || "策略") + " · " +
+        escapeHtml(String(strategy.stops ?? "暫無資料")) + ' 停</small><strong>' + escapeHtml(strategy.driver || "暫無資料") +
+        "</strong><span>" + tyres + "</span></div>";
+    }).join("");
+    target.innerHTML = '<div class="history-summary-card"><span class="history-year-mark">' + escapeHtml(history.year || "暫無資料") +
+      '</span><div class="history-summary-copy"><strong>' + escapeHtml(history.winner || "暫無資料") + "</strong><span>" +
+      escapeHtml(history.eventName || "暫無資料") + "正賽冠軍 · " + historyTypeLabel(history) + "</span></div></div>" +
+      (strategyCards ? '<div class="strategy-preview">' + strategyCards + "</div>" :
+        '<div class="empty-note compact-note">' + escapeHtml(history.year || "暫無資料") + " 年賽果已載入，輪胎策略資料暫無資料。</div>");
   }
+
   function renderTrackPage() {
     const event = selectedEvent();
     if (!event) return;
@@ -247,6 +315,13 @@
       ["紀錄車手／年份", lapRecord.split(" · ").slice(1).join(" · ") || (lapRecord === "待同步" ? "待同步" : "")]
     ].map(([label, value]) => `<div class="fact-chip"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`).join("");
     renderOfficialCircuitMap($("#track-detail-map"), event);
+    const publishedModes = event.modeZones.status === "published" &&
+      ((event.modeZones.straightModeZones || []).length > 0 || (event.modeZones.attackModeCheckpoints || []).length > 0);
+    const mapLegend = $("#track-map-legend");
+    mapLegend.hidden = !publishedModes;
+    mapLegend.innerHTML = publishedModes
+      ? '<span><i class="legend-mark legend-straight-line" aria-hidden="true"></i>直線模式區</span><span><i class="legend-mark legend-attack-point" aria-hidden="true"></i>攻擊模式檢查點</span>'
+      : "";
     $("#mode-detail-list").innerHTML = renderModeStatus(event);
     $("#mode-release-chip").textContent = event.modeZones.status === "published" ? "已公布" : event.modeZones.geometryWarnings?.length ? "資料待校驗" : "等待公告";
     if (event.modeZones.sourceUrl) {
@@ -281,35 +356,48 @@
       return `${index ? `<span class="tyre-arrow" aria-hidden="true">→</span>` : ""}<span class="tyre-stint ${tone}" title="${label}"><span class="tyre-mark ${tone}" aria-hidden="true"></span><span class="tyre-name">${label}</span></span>`;
     }).join("");
   }
-  function renderHistoryPage() {
+  function renderHistoryPageComplete() {
     const event = selectedEvent();
     if (!event) return;
     const history = services.repository.getHistory(event.id);
     const target = $("#history-detail");
     if (!history) {
-      target.innerHTML = `<section class="panel"><div class="empty-note">目前沒有 ${escapeHtml(event.name)} 的可用歷史資料。若上一年沒有舉辦，系統會改查同一賽道最近一次賽事；仍無資料時顯示此狀態。</div></section>`;
+      target.innerHTML = '<section class="panel"><div class="empty-note">目前沒有 ' + escapeHtml(event.name) +
+        " 的可用歷史資料；資料補齊後會在此顯示。</div></section>";
       return;
     }
-    const strategies = history.strategies || [];
-    const strategyMarkup = strategies.length ? strategies.map((strategy) => `<article class="strategy-card ${strategy.kind === "special" ? "is-special" : ""}">
-      <div class="strategy-card-head"><span class="strategy-tag">${escapeHtml(strategy.label)}</span><span class="stop-pill">${strategy.stops} 停</span></div>
-      <div class="strategy-driver">${escapeHtml(strategy.driver)}</div>
-      <div class="tyre-sequence">${renderTyres(strategy.tyres)}</div>
-      <p class="strategy-detail">${escapeHtml(strategy.detail)}</p>
-      <p class="strategy-detail">樣本數：${strategy.sampleCount == null ? "來源未提供" : escapeHtml(strategy.sampleCount)}</p>
-    </article>`).join("") : `<div class="empty-note">該場賽果已載入，但此模擬資料沒有輪胎 stint 明細；不以推測策略補值。</div>`;
+    const strategies = Array.isArray(history.strategies) ? history.strategies : [];
+    const strategyMarkup = strategies.length ? strategies.map((strategy) => {
+      const tyres = renderTyres(Array.isArray(strategy.tyres) ? strategy.tyres : []);
+      return '<article class="strategy-card ' + (strategy.kind === "special" ? "is-special" : "") +
+        '"><div class="strategy-card-head"><span class="strategy-tag">' + escapeHtml(strategy.label || "策略") +
+        '</span><span class="stop-pill">' + escapeHtml(String(strategy.stops ?? "暫無資料")) + ' 停</span></div><div class="strategy-driver">' +
+        escapeHtml(strategy.driver || "暫無資料") + '</div><div class="tyre-sequence">' +
+        (tyres || '<span class="empty-value">暫無資料</span>') + '</div><p class="strategy-detail">' +
+        escapeHtml(strategy.detail || "暫無資料") + '</p><p class="strategy-detail">樣本數：' +
+        escapeHtml(strategy.sampleCount == null ? "暫無資料" : strategy.sampleCount) + "</p></article>";
+    }).join("") : '<div class="empty-note">該場賽果已載入，但目前沒有輪胎 stint 明細；不以推測策略補值。</div>';
     const source = history.sourceUrl
-      ? `<a href="${escapeHtml(history.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(history.sourceLabel)}</a>`
-      : escapeHtml(history.sourceLabel || "模擬資料");
-    target.innerHTML = `<section class="panel history-feature-panel">
-      <div class="panel-heading"><div><p class="eyebrow">${historyTypeLabel(history).toUpperCase()}</p><h2>${escapeHtml(event.name)}歷史賽事</h2></div><span class="quiet-chip">${history.year} 年</span></div>
-      <div class="history-feature"><span class="history-year-large">${history.year}</span><div class="history-feature-copy"><span class="history-label">${escapeHtml(history.eventName)} · ${historyTypeLabel(history)}</span><h2>${escapeHtml(history.winner || "賽果未提供")}</h2><p>正賽冠軍 · 桿位 ${escapeHtml(history.pole || "未提供")}</p></div></div>
-      <div class="history-meta-grid"><div class="history-meta-box"><span>歷史年度</span><strong>${history.year}</strong></div><div class="history-meta-box"><span>正賽圈數</span><strong>${history.raceLaps ? `${history.raceLaps} 圈` : "未提供"}</strong></div><div class="history-meta-box"><span>資料配對</span><strong>${historyTypeLabel(history)}</strong></div></div>
-      <div class="history-section"><div class="panel-heading"><div><p class="eyebrow">RACE STRATEGY</p><h2>實際輪胎策略</h2></div><span class="quiet-chip">主流與特殊策略</span></div><div class="strategy-grid">${strategyMarkup}</div></div>
-      <div class="strategy-disclaimer">輪胎策略依正賽 stint 記錄彙整；主流策略採用人數最多的輪胎序列，特殊策略優先顯示不同停站數的次高樣本。未提供的樣本數不推測補值。</div>
-      <div class="strategy-source">資料來源：${source} · ${escapeHtml(history.year)} 年資料</div>
-    </section>`;
+      ? '<a href="' + escapeHtml(history.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(history.sourceLabel || "資料來源") + "</a>"
+      : escapeHtml(history.sourceLabel || "暫無資料");
+    const raceTime = escapeHtml(historyTimeLabel(history.raceDateTime));
+    target.innerHTML = '<section class="panel history-feature-panel"><div class="panel-heading"><div><p class="eyebrow">' +
+      escapeHtml(historyTypeLabel(history).toUpperCase()) + '</p><h2>' + escapeHtml(event.name) +
+      '歷史賽事</h2></div><span class="quiet-chip">' + escapeHtml(history.year || "暫無資料") +
+      ' 年</span></div><div class="history-feature"><span class="history-year-large">' +
+      escapeHtml(history.year || "暫無資料") + '</span><div class="history-feature-copy"><span class="history-label">' +
+      escapeHtml(history.eventName || "暫無資料") + " · " + historyTypeLabel(history) + '</span><h2>' +
+      escapeHtml(history.winner || "暫無資料") + '</h2><p>正賽冠軍 · 桿位 ' + escapeHtml(history.pole || "暫無資料") +
+      '</p></div></div><div class="history-meta-grid"><div class="history-meta-box"><span>歷史年度</span><strong>' +
+      escapeHtml(history.year || "暫無資料") + '</strong></div><div class="history-meta-box"><span>賽事時間</span><strong>' +
+      raceTime + '</strong></div><div class="history-meta-box"><span>正賽圈數</span><strong>' +
+      escapeHtml(history.raceLaps ? String(history.raceLaps) + " 圈" : "暫無資料") +
+      '</strong></div><div class="history-meta-box"><span>資料配對</span><strong>' +
+      historyTypeLabel(history) + '</strong></div></div><div class="history-section"><div class="panel-heading"><div><p class="eyebrow">RACE STRATEGY</p><h2>實際輪胎策略</h2></div><span class="quiet-chip">主流與特殊策略</span></div><div class="strategy-grid">' +
+      strategyMarkup + '</div></div><div class="strategy-disclaimer">輪胎策略依正賽 stint 記錄彙整；主流策略採用人數最多的輪胎序列，特殊策略優先顯示不同停站數的次高樣本。未提供的樣本數不推測補值。</div><div class="strategy-source">資料來源：' +
+      source + " · " + escapeHtml(history.year || "暫無資料") + " 年資料</div></section>";
   }
+
   function renderSettingsPage() {
     const target = $("#settings-content");
     const user = currentUser();
@@ -446,6 +534,146 @@
     showPage("schedule");
     showToast("已登出 Google 帳號");
   }
+  const adminEditableFields = [
+    "name", "country", "city", "circuitName", "circuitNameEn", "lengthKm", "trackTurns",
+    "laps", "lapRecord", "trackDirection", "trackType", "description", "trackNotes", "mapPath",
+    "officialCircuitMap", "circuitImage", "calendarStartDate", "calendarEndDate", "endsAtUtc",
+    "sessions", "modeZones", "historyRecords", "dataSources", "trackInfoUpdatedAt", "tyreCompounds"
+  ];
+
+  function adminPayloadForEvent(event) {
+    const payload = {};
+    adminEditableFields.forEach((field) => {
+      if (event[field] !== undefined) payload[field] = event[field];
+    });
+    return JSON.parse(JSON.stringify(payload));
+  }
+
+  function validateAdminPayload(payload) {
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) return "資料必須是 JSON 物件。";
+    const keys = Object.keys(payload);
+    if (keys.some((key) => !adminEditableFields.includes(key))) return "資料包含不支援的欄位。";
+    if (JSON.stringify(payload).length > 180000) return "資料過大，請精簡後再儲存。";
+    if (payload.sessions !== undefined && (!Array.isArray(payload.sessions) || payload.sessions.some((session) =>
+      !session || typeof session.id !== "string" || typeof session.label !== "string" ||
+      !(session.startsAtUtc === null || typeof session.startsAtUtc === "string")))) return "場次資料格式不正確。";
+    if (payload.modeZones !== undefined) {
+      const modes = payload.modeZones;
+      if (!modes || !["published", "unpublished"].includes(modes.status) ||
+        !Array.isArray(modes.straightModeZones) || !Array.isArray(modes.attackModeCheckpoints)) return "模式區資料需包含狀態、直線模式區與攻擊檢查點陣列。";
+      if (modes.status === "published" && !/^https?:\/\//i.test(modes.sourceUrl || "")) return "已發布模式資料需附官方來源網址。";
+      if (modes.status === "published" && modes.straightModeZones.some((zone) => !zone || typeof zone.path !== "string" || !zone.path.trim())) return "已發布的直線模式區都需提供經核對的圖面路徑。";
+      if (modes.attackModeCheckpoints.some((point) => !Number.isFinite(Number(point.x)) || !Number.isFinite(Number(point.y)))) return "攻擊模式檢查點須提供 x、y 座標。";
+    }
+    if (payload.historyRecords !== undefined && (!Array.isArray(payload.historyRecords) || payload.historyRecords.some((record) => !record || !Number.isFinite(Number(record.year))))) return "歷史資料格式不正確。";
+    for (const key of ["officialCircuitMap", "circuitImage"]) {
+      const value = payload[key];
+      if (value && (!/^https?:\/\//i.test(value))) return key + " 僅接受 http 或 https 網址。";
+    }
+    return "";
+  }
+
+  function renderAdminPage() {
+    const target = $("#admin-content");
+    if (!services.admin || !services.admin.isAllowed()) {
+      target.innerHTML = '<section class="panel"><div class="empty-note">此頁僅供已授權的管理者使用。</div></section>';
+      return;
+    }
+    const events = services.repository.listEvents().sort((a, b) => a.seasonYear - b.seasonYear || a.round - b.round);
+    const options = events.map((event) => '<option value="' + escapeHtml(event.id) + '">' +
+      escapeHtml(event.seasonYear + " · 第 " + String(event.round).padStart(2, "0") + " 站 · " + event.name) + "</option>").join("");
+    target.innerHTML = '<div class="admin-layout"><section class="panel"><div class="panel-heading"><div><p class="eyebrow">EVENT CONTENT</p><h2>賽事資料維護</h2></div><span class="quiet-chip">草稿不會公開</span></div>' +
+      '<div class="admin-toolbar"><label>分站<select id="admin-event-select">' + options + '</select></label><button class="button button-outline button-small" id="admin-load-draft" type="button">載入草稿</button></div>' +
+      '<p class="admin-editor-hint">編輯 JSON 中的賽程、賽道、歷史與模式資料。模式區發布前請核對官方來源、路徑與檢查點；按「發布」後訪客頁面及提醒排程會採用新資料。</p>' +
+      '<label class="admin-editor-label" for="admin-json-editor">分站資料 JSON<textarea id="admin-json-editor" class="admin-json-editor" spellcheck="false"></textarea></label>' +
+      '<div class="admin-actions"><button class="button button-outline" id="admin-save-draft" type="button">儲存草稿</button><button class="button button-primary" id="admin-publish" type="button">發布資料</button><button class="button button-danger" id="admin-unpublish" type="button">撤下已發布資料</button></div><p id="admin-editor-status" class="admin-status" role="status"></p></section>' +
+      '<section class="panel"><div class="panel-heading"><div><p class="eyebrow">PUSH DISPATCH</p><h2>推播派送紀錄</h2></div><button class="button button-outline button-small" id="admin-refresh-logs" type="button">重新整理</button></div><p class="admin-editor-hint">只顯示分站、場次、送達數與錯誤數，不列出使用者或裝置識別資料。</p><div id="admin-log-list" class="admin-log-list"><div class="empty-note">載入派送紀錄中。</div></div></section></div>';
+    const selector = $("#admin-event-select");
+    function putPayload(payload) {
+      $("#admin-json-editor").value = JSON.stringify(payload, null, 2);
+    }
+    function currentEvent() { return services.repository.getEvent(selector.value); }
+    function showStatus(message, isError = false) {
+      const status = $("#admin-editor-status");
+      status.textContent = message;
+      status.style.color = isError ? "var(--red)" : "var(--green)";
+    }
+    async function loadEventData(preferDraft) {
+      const event = currentEvent();
+      if (!event) return;
+      try {
+        const draft = preferDraft ? await services.admin.getDraft(event.id) : null;
+        putPayload(draft?.payload || services.repository.getPublicOverride(event.id) || adminPayloadForEvent(event));
+        showStatus(draft ? "已載入草稿。" : "已載入目前公開資料；尚無草稿時顯示基礎資料。");
+      } catch (error) {
+        showStatus(error.message || "無法載入資料。", true);
+      }
+    }
+    function readPayload() {
+      let payload;
+      try { payload = JSON.parse($("#admin-json-editor").value); }
+      catch (_error) { showStatus("JSON 格式錯誤，請修正後再儲存。", true); return null; }
+      const error = validateAdminPayload(payload);
+      if (error) { showStatus(error, true); return null; }
+      return payload;
+    }
+    selector.addEventListener("change", () => loadEventData(true));
+    $("#admin-load-draft").addEventListener("click", () => loadEventData(true));
+    $("#admin-save-draft").addEventListener("click", async () => {
+      const payload = readPayload();
+      if (!payload) return;
+      try {
+        await services.admin.saveDraft(selector.value, payload);
+        showStatus("草稿已儲存，尚未公開。");
+      } catch (error) { showStatus(error.message || "草稿儲存失敗。", true); }
+    });
+    $("#admin-publish").addEventListener("click", async () => {
+      const payload = readPayload();
+      if (!payload) return;
+      try {
+        await services.admin.publishEvent(selector.value, payload);
+        showStatus("資料已發布；賽程、賽道與提醒排程將採用此版本。");
+        renderAll();
+      } catch (error) { showStatus(error.message || "發布失敗，公開資料未更新。", true); }
+    });
+    $("#admin-unpublish").addEventListener("click", async () => {
+      if (!window.confirm("確定撤下此站公開覆寫資料，並回復由賽程同步檔提供的資料？")) return;
+      try {
+        await services.admin.unpublishEvent(selector.value);
+        putPayload(adminPayloadForEvent(currentEvent()));
+        showStatus("公開覆寫已撤下，頁面回復基礎資料。");
+        renderAll();
+      } catch (error) { showStatus(error.message || "撤下失敗。", true); }
+    });
+    $("#admin-refresh-logs").addEventListener("click", loadAdminDispatchLogs);
+    loadEventData(true);
+    loadAdminDispatchLogs();
+  }
+
+  async function loadAdminDispatchLogs() {
+    const target = $("#admin-log-list");
+    if (!target || !services.admin || !services.admin.isAllowed()) return;
+    target.innerHTML = '<div class="empty-note">載入派送紀錄中。</div>';
+    try {
+      const logs = await services.admin.getDispatchLogs();
+      if (!logs.length) {
+        target.innerHTML = '<div class="empty-note">目前沒有推播派送紀錄。</div>';
+        return;
+      }
+      const labels = { sent: "已送出", partial: "部分送出", failed: "失敗", no_device: "沒有裝置", no_subscribers: "無人訂閱" };
+      target.innerHTML = logs.map((log) => {
+        const dateValue = log.startsAtUtc && typeof log.startsAtUtc.toDate === "function" ? log.startsAtUtc.toDate() : new Date(log.startsAtUtc);
+        const time = Number.isFinite(dateValue.getTime()) ? formatTaipeiTime(dateValue.toISOString()) : "時間暫無資料";
+        return '<article class="admin-log-row"><div><strong>' + escapeHtml(log.eventName || "賽事") + " · " +
+          escapeHtml(log.sessionLabel || log.sessionId || "場次") + "</strong><small>" + escapeHtml(time) +
+          " · 送達 " + escapeHtml(log.sentDeviceCount || 0) + " 部 · 失敗 " + escapeHtml(log.failureCount || 0) + " 部</small></div><span class=\"admin-log-status\">" +
+          escapeHtml(labels[log.status] || log.status || "狀態未知") + "</span></article>";
+      }).join("");
+    } catch (error) {
+      target.innerHTML = '<div class="empty-note">無法讀取派送紀錄：' + escapeHtml(error.message || "權限或網路錯誤") + "</div>";
+    }
+  }
+
   function renderAll() {
     const nextEvent = services.repository.getNextEvent();
     selectedEventId = nextEvent ? nextEvent.id : null;
@@ -453,11 +681,13 @@
     if (nextEvent) {
       renderSchedule();
       renderTrackPage();
-      renderHistoryPage();
+      renderHistoryPageComplete();
     } else {
       renderNoUpcomingEvent();
     }
     renderSettingsPage();
+    renderSeasonPage();
+    if (currentPage === "admin" && services.admin?.isAllowed()) renderAdminPage();
     renderNavigation();
   }
   function renderNoUpcomingEvent() {
@@ -516,6 +746,7 @@
     $("#schedule-save-status").style.color = "var(--gold)";
   });
   $("#save-schedule").addEventListener("click", saveCurrentEventPreferences);
+  $("#season-year-select").addEventListener("change", renderSeasonPage);
 
   let appReady = false;
   services.auth.onChange(() => {
@@ -523,7 +754,8 @@
     selectedForUser();
     renderAll();
   });
-  services.auth.ready.then(() => {
+  services.auth.ready.then(async () => {
+    await services.repository.ready;
     appReady = true;
     selectedForUser();
     renderAll();

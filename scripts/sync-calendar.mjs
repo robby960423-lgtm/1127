@@ -684,6 +684,7 @@ async function fetchHistoryForCircuit(event) {
       return {
         year,
         eventName: translateEventName,
+        raceDateTime: raceSession.date_start || null,
         winner: winnerDriver ? `${winnerDriver.first_name} ${winnerDriver.last_name}` : null,
         pole: poleDriver ? `${poleDriver.first_name} ${poleDriver.last_name}` : null,
         raceLaps: winner.number_of_laps || null,

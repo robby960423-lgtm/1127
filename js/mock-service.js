@@ -59,13 +59,38 @@
       }
     };
 
+    let publicOverrides = new Map();
+    function mergeOverride(event) {
+      const override = publicOverrides.get(event.id);
+      return override ? { ...event, ...override, modeZones: override.modeZones || event.modeZones, dataSources: { ...event.dataSources, ...(override.dataSources || {}) } } : event;
+    }
+    function eventStart(event) {
+      const starts = (event.sessions || []).map((session) => session.startsAtUtc ? new Date(session.startsAtUtc).getTime() : NaN).filter(Number.isFinite);
+      if (starts.length) return Math.min(...starts);
+      return event.calendarStartDate ? new Date(event.calendarStartDate + "T12:00:00Z").getTime() : Infinity;
+    }
+    function eventEnd(event) {
+      const explicitEnd = event.endsAtUtc ? new Date(event.endsAtUtc).getTime() : NaN;
+      if (Number.isFinite(explicitEnd)) return explicitEnd;
+      const starts = (event.sessions || []).map((session) => session.startsAtUtc ? new Date(session.startsAtUtc).getTime() : NaN).filter(Number.isFinite);
+      return starts.length ? Math.max(...starts) + 3 * 60 * 60 * 1000 : -Infinity;
+    }
+    function listEvents() { return root.F1MockData.events.map(mergeOverride); }
     const repository = {
-      listEvents() { return root.F1MockData.events.map((event) => ({ ...event })); },
-      listUpcomingEvents(now = new Date()) { return root.F1MockData.getUpcomingEvents(now).map((event) => ({ ...event })); },
-      getNextEvent(now = new Date()) { return root.F1MockData.getNextEvent(now); },
-      getEvent(eventId) { return root.F1MockData.events.find((event) => event.id === eventId) || null; },
+      ready: Promise.resolve(),
+      setPublicOverrides(overrides) {
+        publicOverrides = new Map(Object.entries(overrides || {}));
+      },
+      getPublicOverride(eventId) { return publicOverrides.get(eventId) || null; },
+      listEvents() { return listEvents(); },
+      listUpcomingEvents(now = new Date()) {
+        const nowMs = new Date(now).getTime();
+        return listEvents().filter((event) => eventEnd(event) > nowMs).sort((a, b) => eventStart(a) - eventStart(b));
+      },
+      getNextEvent(now = new Date()) { return this.listUpcomingEvents(now)[0] || null; },
+      getEvent(eventId) { const event = root.F1MockData.events.find((item) => item.id === eventId); return event ? mergeOverride(event) : null; },
       getHistory(eventId) {
-        const event = root.F1MockData.events.find((item) => item.id === eventId);
+        const event = this.getEvent(eventId);
         return root.F1MockData.resolveHistory(event);
       }
     };
@@ -106,6 +131,7 @@
       repository,
       preferences,
       notifications,
+      admin: { isAllowed() { return false; } },
       reset() {
         state = { currentUser: null, subscriptions: {} };
         if (store) {

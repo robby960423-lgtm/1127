@@ -9,18 +9,18 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="./manifest.webmanifest">
   <title>F1資訊通｜賽程與賽道情報</title>
-  <link rel="stylesheet" href="./styles.css?v=tyre-illustration-20261211">
+  <link rel="stylesheet" href="./styles.css?v=season-admin-map-20261211">
   <script src="./js/calendar-data.js?v=map-quality-20261204" defer></script>
   <script src="./js/mock-data.js" defer></script>
   <script src="./js/mock-service.js" defer></script>
-  <script src="./js/map-renderer.js?v=map-quality-20261204" defer></script>
+  <script src="./js/map-renderer.js?v=mode-overlay-20261211" defer></script>
   <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging-compat.js" defer></script>
   <script src="./js/firebase-config.js" defer></script>
-  <script src="./js/firebase-service.js?v=auth-compat-fix-20261204" defer></script>
-  <script src="./js/app.js?v=tyre-illustration-20261211" defer></script>
+  <script src="./js/firebase-service.js?v=admin-roles-20261211" defer></script>
+  <script src="./js/app.js?v=season-admin-map-20261211" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -32,9 +32,11 @@
       <div class="sidebar-label">探索賽事</div>
       <nav class="sidebar-nav">
         <button type="button" class="nav-item is-active" data-page="schedule"><span class="nav-icon" aria-hidden="true">▦</span>賽程總覽</button>
+        <button type="button" class="nav-item" data-page="season"><span class="nav-icon" aria-hidden="true">▤</span>賽季賽程</button>
         <button type="button" class="nav-item" data-page="track"><span class="nav-icon" aria-hidden="true">⌁</span>賽道資訊</button>
         <button type="button" class="nav-item" data-page="history"><span class="nav-icon" aria-hidden="true">◷</span>歷史資料</button>
         <button type="button" class="nav-item" data-page="settings"><span class="nav-icon" aria-hidden="true">♧</span>推播設定</button>
+        <button type="button" class="nav-item admin-nav-item" data-page="admin" hidden><span class="nav-icon" aria-hidden="true">⚙</span>管理維護</button>
       </nav>
       <div class="sidebar-bottom">
         <div class="sidebar-note"><span class="note-dot"></span><span>訪客可瀏覽賽程與賽道資料，登入後設定提醒。</span></div>
@@ -82,7 +84,7 @@
             <section class="panel track-summary-panel" aria-labelledby="track-summary-title">
               <div class="panel-heading"><div><p class="eyebrow">CIRCUIT GUIDE</p><h2 id="track-summary-title">賽道資訊</h2></div><button type="button" class="text-link" data-page="track">查看完整介紹 <span aria-hidden="true">→</span></button></div>
               <div class="track-summary-meta"><strong id="track-summary-name">亞斯碼頭賽道</strong><span id="track-summary-length">5.281 公里</span></div>
-              <div class="track-map mini-map" id="schedule-track-map" aria-label="自製賽道輪廓，只顯示賽道路徑"></div>
+              <div class="track-map mini-map" id="schedule-track-map" aria-label="賽道輪廓與已公布模式標記"></div>
             </section>
 
             <section class="panel history-summary-panel" aria-labelledby="history-summary-title">
@@ -92,11 +94,19 @@
           </div>
         </section>
 
+        <section class="page-view" id="page-season" aria-labelledby="season-title" hidden>
+          <div class="page-heading"><div><p class="eyebrow">SEASON CALENDAR</p><h1 id="season-title">賽季賽程</h1><p class="page-subtitle">依賽季查看各分站、場次時間與輪胎配方；所有時間以台北時間顯示。</p></div></div>
+          <section class="panel season-calendar-panel">
+            <div class="panel-heading"><div><p class="eyebrow">RACE CALENDAR</p><h2>分站總覽</h2></div><label class="season-filter">賽季<select id="season-year-select" aria-label="選擇賽季"></select></label></div>
+            <div id="season-schedule-list" class="season-schedule-list" aria-live="polite"></div>
+          </section>
+        </section>
+
         <section class="page-view" id="page-track" aria-labelledby="track-title" hidden>
           <div class="page-heading"><div><p class="eyebrow">CIRCUIT GUIDE</p><h1 id="track-title">賽道資訊</h1><p class="page-subtitle">自動對應目前顯示的最近一站；優先顯示官方賽道圖，尚未發布時沿用賽程總覽的賽道輪廓。</p></div></div>
           <section class="track-detail-hero panel">
             <div class="track-detail-copy"><p class="eyebrow" id="track-detail-location">YAS MARINA CIRCUIT · ABU DHABI</p><h2 id="track-detail-name">亞斯碼頭賽道</h2><p id="track-description" class="track-description"></p><div class="track-facts" id="track-facts"></div></div>
-            <div class="track-map-group"><div class="track-map large-map" id="track-detail-map" aria-label="賽道圖"></div></div>
+            <div class="track-map-group"><div class="track-map large-map" id="track-detail-map" aria-label="賽道圖"></div><div id="track-map-legend" class="track-map-legend" hidden></div></div>
           </section>
           <div class="content-grid track-detail-grid">
             <section class="panel" aria-labelledby="mode-zone-title"><div class="panel-heading"><div><p class="eyebrow">STRAIGHT & ATTACK MODES</p><h2 id="mode-zone-title">模式區資訊</h2></div><span class="quiet-chip" id="mode-release-chip">資料狀態</span></div><p class="section-intro">模式區位置以官方賽事圖為準，文字資訊依官方公告更新；若當年度圖面尚未發布，賽道圖會沿用賽程總覽的賽道輪廓。</p><div class="mode-detail-list" id="mode-detail-list"></div><div class="source-line" id="mode-source-line"></div></section>
@@ -113,6 +123,11 @@
           <div class="page-heading"><div><p class="eyebrow">PERSONAL REMINDERS</p><h1 id="settings-title">推播設定</h1><p class="page-subtitle">登入後勾選最近一站想追蹤的場次；提醒時間固定為開賽前 10 分鐘。</p></div></div>
           <div id="settings-content"></div>
         </section>
+
+        <section class="page-view" id="page-admin" aria-labelledby="admin-title" hidden>
+          <div class="page-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1 id="admin-title">管理維護</h1><p class="page-subtitle">維護分站賽程、賽道、歷史與模式資料；發布前請確認官方來源。</p></div></div>
+          <div id="admin-content"></div>
+        </section>
       </div>
 
       <footer class="site-footer"><span>F1資訊通 <span class="footer-divider">·</span> 賽程與賽道情報</span><span>賽事時間以台北時間顯示</span></footer>
@@ -121,9 +136,11 @@
 
   <nav class="mobile-nav" aria-label="手機版主要導覽">
     <button type="button" class="mobile-nav-item is-active" data-page="schedule"><span aria-hidden="true">▦</span><small>賽程</small></button>
+    <button type="button" class="mobile-nav-item" data-page="season"><span aria-hidden="true">▤</span><small>賽季</small></button>
     <button type="button" class="mobile-nav-item" data-page="track"><span aria-hidden="true">⌁</span><small>賽道</small></button>
     <button type="button" class="mobile-nav-item" data-page="history"><span aria-hidden="true">◷</span><small>歷史</small></button>
     <button type="button" class="mobile-nav-item" data-page="settings"><span aria-hidden="true">♧</span><small>提醒</small></button>
+    <button type="button" class="mobile-nav-item admin-nav-item" data-page="admin" hidden><span aria-hidden="true">⚙</span><small>管理</small></button>
   </nav>
 
   <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">

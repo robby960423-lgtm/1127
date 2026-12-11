@@ -4,11 +4,24 @@
   }
 
   function routeView(event) {
-    const numbers = String(event.mapPath || "").match(/[-+]?(?:\d*\.)?\d+(?:e[-+]?\d+)?/gi) || [];
+    const modes = event.modeZones || {};
+    const published = modes.status === "published";
+    const paths = [event.mapPath || ""];
+    if (published && Array.isArray(modes.straightModeZones)) {
+      modes.straightModeZones.forEach((zone) => { if (zone && typeof zone.path === "string") paths.push(zone.path); });
+    }
+    const numbers = paths.join(" ").match(/[-+]?(?:\d*\.)?\d+(?:e[-+]?\d+)?/gi) || [];
     const points = [];
     for (let index = 0; index + 1 < numbers.length; index += 2) {
       const x = Number(numbers[index]), y = Number(numbers[index + 1]);
       if (Number.isFinite(x) && Number.isFinite(y)) points.push({ x, y });
+    }
+    if (published && Array.isArray(modes.attackModeCheckpoints)) {
+      modes.attackModeCheckpoints.forEach((point) => {
+        if (point && Number.isFinite(Number(point.x)) && Number.isFinite(Number(point.y))) {
+          points.push({ x: Number(point.x), y: Number(point.y) });
+        }
+      });
     }
     if (!points.length) return { viewBox: "0 0 360 185", transform: "" };
 
@@ -34,7 +47,29 @@
     return `<svg class="${escapeAttribute(className)}" viewBox="${view.viewBox}" role="img" aria-label="${label}"><g${view.transform ? ` transform="${view.transform}"` : ""}><path class="track-shadow" d="${path}"></path><path class="track-surface" d="${path}"></path><path class="track-route" d="${path}"></path></g></svg>`;
   }
 
-  const api = { renderTrackOutlineSvg };
+  function renderAnnotatedTrackOutlineSvg(event, className = "") {
+    const modes = event.modeZones || {};
+    const published = modes.status === "published";
+    const view = routeView(event);
+    const label = escapeAttribute((event.circuitName || event.name || "賽道") + "賽道輪廓");
+    const path = escapeAttribute(event.mapPath);
+    const transform = view.transform ? ' transform="' + view.transform + '"' : "";
+    const straight = published && Array.isArray(modes.straightModeZones)
+      ? modes.straightModeZones.filter((zone) => zone && typeof zone.path === "string" && zone.path.trim()).map((zone) =>
+        '<path class="mode-zone-path" d="' + escapeAttribute(zone.path) + '"><title>' + escapeAttribute(zone.label || "直線模式區") + '</title></path>'
+      ).join("")
+      : "";
+    const attack = published && Array.isArray(modes.attackModeCheckpoints)
+      ? modes.attackModeCheckpoints.filter((point) => point && Number.isFinite(Number(point.x)) && Number.isFinite(Number(point.y))).map((point) =>
+        '<g class="attack-checkpoint"><circle cx="' + Number(point.x) + '" cy="' + Number(point.y) + '" r="4.2"><title>' + escapeAttribute(point.label || "攻擊模式檢查點") + '</title></circle></g>'
+      ).join("")
+      : "";
+    return '<svg class="' + escapeAttribute(className) + '" viewBox="' + view.viewBox + '" role="img" aria-label="' + label + '"><g' + transform + '>' +
+      '<path class="track-shadow" d="' + path + '"></path><path class="track-surface" d="' + path + '"></path><path class="track-route" d="' + path + '"></path>' +
+      straight + attack + '</g></svg>';
+  }
+
+  const api = { renderTrackOutlineSvg: renderAnnotatedTrackOutlineSvg };
   root.F1MapRenderer = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : window);
