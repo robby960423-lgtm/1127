@@ -3,13 +3,10 @@
   "private": true,
   "type": "commonjs",
   "scripts": {
-    "sync:calendar": "node scripts/sync-calendar.mjs",
-    "dispatch:reminders": "node scripts/dispatch-reminders.cjs"
+    "sync:calendar": "node scripts/sync-calendar.mjs"
   },
   "dependencies": {
-    "@google-cloud/firestore": "^9.4.1",
     "@napi-rs/canvas": "^0.1.100",
-    "firebase-admin": "14.5.1",
     "opencc-js": "^1.4.2",
     "pdfjs-dist": "^4.10.38"
   }

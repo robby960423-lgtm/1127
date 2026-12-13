@@ -1,6 +1,6 @@
 # F1資訊通
 
-使用原生 HTML、CSS 與 JavaScript 的響應式 Web App，支援訪客瀏覽、Google 登入、個人場次提醒及 Apple 主畫面網頁 App。
+使用原生 HTML、CSS 與 JavaScript 的響應式 Web App，支援訪客瀏覽、Google 登入、個人場次提醒及 Google 行事曆同步。
 
 ## 自動工作
 
@@ -11,16 +11,14 @@
 - 每日同步會讀取 Pirelli 官方新聞室的分站輪胎選擇公告；找到對應年度與分站的三種乾胎配方才更新，來源未公布或格式無法確認時保留既有值，空值在頁面顯示「沒有資訊」。
 - FIA 官方圖面包含模式區標註時優先顯示該圖；缺少官方圖時沿用賽程總覽自製輪廓，另外顯示從 FIA 文件擷取的模式區文字。只有取得官方向量座標時才在自製圖上疊加標記，不推算位置。
 - 目前最近一站的歷史正賽、冠軍、桿位及輪胎策略會從 OpenF1 匯入；優先找上一年同賽道，沒有該年比賽時回查同賽道最近一次有結果的賽事。
-- `.github/workflows/dispatch-reminders.yml` 每 5 分鐘檢查目前提醒窗口，透過 Firebase Admin SDK 派送推播。GitHub Actions 可能延遲，無法保證剛好在預定時間執行。
+- 場次提醒同步至使用者的 Google 主要行事曆；事件設有開賽前 10 分鐘的彈出提醒。
 
 ## Firebase 資料
 
 - Firebase 專案：`f1-info-1127`；Firestore Standard、`asia-east1`、Spark 免費方案，未連結 Cloud Billing。
-- `js/firebase-service.js` 負責 Google 登入、提醒偏好與裝置 Token 註冊。
-- `firebase-messaging-sw.js` 負責網頁背景通知；`manifest.webmanifest` 提供主畫面網頁 App 資訊。
-- Firestore 使用 `users/{uid}`、`users/{uid}/sessionPreferences/{sessionId}`、`users/{uid}/settings/notifications` 及 `users/{uid}/devices/{sha256Token}`。裝置 Token 只允許擁有人存取。
-- `users/{uid}/notificationDispatches/{sessionId}` 由 Admin SDK 保存派送紀錄，避免同一場次重複寄送；前端規則預設拒絕存取。
-- Firestore 安全規則限制使用者只能存取自己的偏好與推播 Token；每日賽程資料由同步工作流程寫入 Repo，不透過網站管理頁修改。
+- `js/firebase-service.js` 負責 Google 登入、提醒偏好與 Google Calendar API 同步。
+- Firestore 使用 `users/{uid}`、`users/{uid}/sessionPreferences/{sessionId}` 及 `users/{uid}/settings/calendar`。行事曆同步清單僅允許擁有人存取。
+- Firestore 安全規則限制使用者只能存取自己的偏好與行事曆同步清單；每日賽程資料由同步工作流程寫入 Repo，不透過網站管理頁修改。
 
 ## 自動化資料更新
 
@@ -29,18 +27,13 @@
 - 每個欄位保留資料來源；來源失敗時同步記錄警告並沿用可用的既有資料。找不到可靠值時保留空值，頁面明確顯示「沒有資訊」，不以猜測補上。
 - 賽季頁列出年度分站、場次台北時間與各站已取得的輪胎配方。需要改變資料擷取方式時，調整同步程式或來源解析器，再由每日工作流程更新網站。
 
-## 啟用實際推播
+## Google 行事曆提醒
 
-Firebase／GitHub 的推播憑證尚未設定。完成以下項目後，網站才會開放裝置訂閱，排程工作才會派送通知：
+使用者在提醒頁勾選場次並按「同步 Google 行事曆」後，需同意授權。程式只使用 `calendar.events.owned` scope（可檢視、建立、修改及刪除使用者擁有的行事曆事件），實際只會建立、更新或移除 F1資訊通自己的賽事事件。事件設於 Google 主要行事曆，設定開賽前 10 分鐘的彈出提醒，長度為 1 小時。若賽程時間更新，再同步一次即可更新現有事件。
 
-1. Firebase Console → Project settings → Cloud Messaging → Web Push certificates，產生金鑰組，將**公開金鑰**填入 `js/firebase-config.js` 的 `vapidKey`。公開金鑰會隨網站程式部署；私鑰不可放進 Repo。
-2. 在 Google Cloud IAM 建立專用服務帳戶，僅授予 `Cloud Datastore User` (`roles/datastore.user`) 及 `Firebase Cloud Messaging API Admin` (`roles/firebasecloudmessaging.admin`)，下載 JSON 金鑰。這兩項權限分別供 Firestore 讀寫與 FCM 發送使用。
-3. GitHub Repo → Settings → Secrets and variables → Actions，新增 Secret `FIREBASE_SERVICE_ACCOUNT`，值為整份服務帳戶 JSON；新增 Repository variable `FCM_DISPATCH_ENABLED`，值設為 `true`。
-4. 提交 `vapidKey` 公開設定後，可手動執行 `Dispatch F1 reminders` workflow 確認排程環境與帳戶連線。
+Google Calendar API Standard Tier 不需連結 Cloud Billing，且不會產生 Google Cloud 帳單費用；API 仍受每分鐘用量配額限制。官方說明：[Calendar API 配額與計費](https://developers.google.com/workspace/calendar/api/guides/quotas)。
 
-推播程式只在預定開賽前 10 分鐘至開賽時間之間派送。這符合已選定的零費用方案，但 GitHub Actions 執行延遲可能影響提醒時間；Firestore 用量另受 Spark 免費配額限制。
-
-Apple 裝置支援 iOS／iPadOS 16.4 以上：使用者需先將網站「加入主畫面」，再從主畫面開啟網站並允許通知。
+部署前需在 Google Cloud Console 的 `f1-info-1127` 專案啟用 Google Calendar API。公開服務若讓一般使用者授權 Calendar scope，還需完成 Google OAuth 驗證；個人或測試用途可使用 Google 文件所列的例外，但未驗證應用有使用者數限制。官方說明：[OAuth 敏感 scope 驗證](https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification)。同步成功後，提醒是否顯示仍依使用者的 Google 行事曆及裝置通知設定而定。
 
 ## 資料限制
 

@@ -85,14 +85,6 @@
     };
 
     const notifications = {
-      isEnabled(uid) { return Boolean(uid && getUserSettings(uid).pushEnabled); },
-      isConfigured() { return false; },
-      setEnabled(uid, enabled) {
-        if (!uid) throw new Error("請先登入再設定推播。");
-        getUserSettings(uid).pushEnabled = Boolean(enabled);
-        persist();
-        return Boolean(enabled);
-      },
       calculateReminderAt(startsAtUtc, minutesBefore = 10) {
         if (!startsAtUtc) return null;
         const start = new Date(startsAtUtc);
@@ -101,11 +93,19 @@
       }
     };
 
+    const calendar = {
+      authorize() { return null; },
+      async syncSelectedSessions() {
+        throw new Error("Google 行事曆同步需要連線至 Firebase 版本的 F1資訊通。");
+      }
+    };
+
     return {
       auth,
       repository,
       preferences,
       notifications,
+      calendar,
       reset() {
         state = { currentUser: null, subscriptions: {} };
         if (store) {

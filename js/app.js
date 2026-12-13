@@ -10,7 +10,7 @@
     season: { id: "page-season", title: "賽季賽程" },
     track: { id: "page-track", title: "賽道資訊" },
     history: { id: "page-history", title: "歷史資料" },
-    settings: { id: "page-settings", title: "推播設定" }
+    settings: { id: "page-settings", title: "賽事提醒" }
   };
   let currentPage = "schedule";
   let selectedEventId = null;
@@ -203,7 +203,7 @@
     const event = selectedEvent();
     const count = event ? event.sessions.filter((session) => draftSessionIds.has(session.id)).length : 0;
     $("#schedule-reminder-summary").textContent = user
-      ? `已選 ${count} 個場次 · 固定於開賽前 10 分鐘提醒`
+      ? `已選 ${count} 個場次 · 同步至 Google 行事曆，開賽前 10 分鐘提醒`
       : event ? "登入後可選擇個別場次提醒" : "目前沒有可設定的未來場次";
   }
   function renderModeStatus(event) {
@@ -396,10 +396,9 @@
     const target = $("#settings-content");
     const user = currentUser();
     if (!user) {
-      target.innerHTML = `<section class="panel guest-settings"><span class="gate-icon" aria-hidden="true">♧</span><h2>登入後設定推播</h2><p>選擇最近一站要接收提醒的場次，提醒偏好會同步保存在你的 Firebase 帳號。</p><button class="button button-primary" type="button" data-login>Google 登入以設定提醒</button></section>`;
+      target.innerHTML = `<section class="panel guest-settings"><span class="gate-icon" aria-hidden="true">♧</span><h2>登入後同步 Google 行事曆提醒</h2><p>選擇最近一站想追蹤的場次，同意授權後會新增到你的主要行事曆，並設定開賽前 10 分鐘提醒。</p><button class="button button-primary" type="button" data-login>Google 登入以設定提醒</button></section>`;
       return;
     }
-    const pushEnabled = services.notifications.isEnabled(user.uid);
     const nearestEvent = services.repository.getNextEvent();
     const upcomingEvents = nearestEvent ? [nearestEvent] : [];
     const eventCards = upcomingEvents.map((event) => `<article class="settings-event">
@@ -416,28 +415,14 @@
     target.innerHTML = `<div class="settings-layout">
       <div class="settings-side">
         <section class="panel"><p class="eyebrow">ACCOUNT</p><div class="settings-profile"><span class="profile-avatar">${escapeHtml((user.displayName || "G").trim().charAt(0))}</span><div><strong>${escapeHtml(user.displayName)}</strong><small>${escapeHtml(user.email)} · Google 帳號</small></div></div>
-          <div class="settings-toggle-row"><div class="settings-toggle-copy"><strong>希望接收賽事推播</strong><small>同步保存接收偏好</small></div><label class="switch"><input type="checkbox" id="push-enabled" ${pushEnabled ? "checked" : ""} ${services.notifications.isConfigured() || pushEnabled ? "" : "disabled"} aria-label="設定接收賽事推播"><span class="switch-track"></span></label></div>
-          <div class="push-status ${pushEnabled && services.notifications.isConfigured() ? "is-ready" : ""}" id="push-status"><span class="push-status-icon" aria-hidden="true">${pushEnabled && services.notifications.isConfigured() ? "✓" : "◷"}</span><div><strong>${services.notifications.isConfigured() ? (pushEnabled ? "已保存推播偏好" : "尚未訂閱賽事推播") : "推播服務待完成設定"}</strong><p>${services.notifications.isConfigured() ? "此裝置通知權限、FCM Token 與帳號偏好會同步至 Firebase。" : "尚缺 Firebase Web Push 公開金鑰；設定完成後即可註冊本裝置通知。"}</p></div></div>
+          <div class="push-status"><span class="push-status-icon" aria-hidden="true">◷</span><div><strong>Google 行事曆提醒</strong><p>同步時會要求管理你擁有的行事曆事件；F1資訊通只會建立、更新或移除自己建立的 F1 事件。事件設為開賽前 10 分鐘的彈出提醒；通知是否顯示仍取決於 Google 行事曆與裝置通知設定。</p></div></div>
           <div class="settings-actions"><button class="button button-outline button-small" id="sign-out" type="button">登出</button></div>
         </section>
-        <section class="settings-info"><h3>Apple 裝置使用說明</h3><p>iPhone／iPad 請使用 iOS／iPadOS 16.4 以上，先將網站加入主畫面，再從主畫面開啟並允許通知。</p></section>
-        <div class="settings-note">提醒時間固定為預定開賽前 10 分鐘。正式版排程可能受 GitHub Actions 執行延遲影響。</div>
+        <section class="settings-info"><h3>行事曆同步</h3><p>同步會將已勾選的未來場次加入 Google 主要行事曆，並更新或移除由 F1資訊通建立的事件。若賽程時間有更新，再按一次同步即可更新行事曆。</p></section>
+        <div class="settings-note">提醒時間固定為預定開賽前 10 分鐘。請確認 Google 行事曆 App 與裝置已允許通知。</div>
       </div>
-      <section class="panel"><div class="panel-heading"><div><p class="eyebrow">SESSION SELECTION</p><h2>選擇提醒場次</h2></div><span class="quiet-chip">${draftSessionIds.size} 個場次已選</span></div><div class="settings-event-list">${eventCards || `<div class="empty-note">目前沒有已公布的未來場次。</div>`}</div><div class="settings-save-row"><span id="settings-save-status" aria-live="polite">設定尚未儲存</span><button class="button button-primary" id="save-settings" type="button">儲存提醒設定</button></div></section>
+      <section class="panel"><div class="panel-heading"><div><p class="eyebrow">SESSION SELECTION</p><h2>選擇提醒場次</h2></div><span class="quiet-chip">${draftSessionIds.size} 個場次已選</span></div><div class="settings-event-list">${eventCards || `<div class="empty-note">目前沒有已公布的未來場次。</div>`}</div><div class="settings-save-row"><span id="settings-save-status" aria-live="polite">同步時會儲存選擇並更新行事曆</span><button class="button button-primary" id="save-settings" type="button">同步 Google 行事曆</button></div></section>
     </div>`;
-    const pushToggle = $("#push-enabled");
-    if (pushToggle) pushToggle.addEventListener("change", (event) => {
-      const enabled = event.target.checked;
-      event.target.disabled = true;
-      services.notifications.setEnabled(user.uid, enabled).then(() => {
-        renderSettingsPage();
-        showToast(enabled ? "推播偏好已同步" : "已取消推播偏好");
-      }).catch((error) => {
-        console.error("Unable to save notification preference.", error);
-        renderSettingsPage();
-        showToast(error?.message || "同步失敗，請稍後再試");
-      });
-    });
     $$("[data-setting-session]").forEach((input) => input.addEventListener("change", () => {
       if (input.checked) draftSessionIds.add(input.dataset.settingSession);
       else draftSessionIds.delete(input.dataset.settingSession);
@@ -456,16 +441,20 @@
     const button = $("#save-settings");
     if (button) button.disabled = true;
     try {
+      const authorization = services.calendar.authorize(user.uid);
       await services.preferences.saveSelectedSessionIds(user.uid, [...draftSessionIds]);
-      $("#settings-save-status").textContent = "已同步至 Firebase 帳號";
+      const accessToken = await authorization;
+      const result = await services.calendar.syncSelectedSessions(user.uid, [...draftSessionIds], services.repository.listEvents(), accessToken);
+      const status = `已同步至 Google 行事曆（新增 ${result.created}、更新 ${result.updated}、移除 ${result.deleted}）`;
+      $("#settings-save-status").textContent = status;
       $("#settings-save-status").style.color = "var(--green)";
       renderSchedule();
-      showToast("提醒設定已同步");
+      showToast("已更新 Google 行事曆提醒");
     } catch (error) {
-      console.error("Unable to save session preferences.", error);
+      console.error("Unable to sync Google Calendar reminders.", error);
       const status = $("#settings-save-status");
-      if (status) { status.textContent = "同步失敗，請檢查網路或稍後重試"; status.style.color = "var(--red)"; }
-      showToast("提醒設定同步失敗");
+      if (status) { status.textContent = `行事曆同步失敗：${error?.message || "請稍後重試"}`; status.style.color = "var(--red)"; }
+      showToast(error?.message || "Google 行事曆同步失敗");
     } finally {
       if (button) button.disabled = false;
     }
@@ -476,14 +465,17 @@
     const button = $("#save-schedule");
     button.disabled = true;
     try {
+      const authorization = services.calendar.authorize(user.uid);
       await services.preferences.saveSelectedSessionIds(user.uid, [...draftSessionIds]);
-      $("#schedule-save-status").textContent = "已同步至 Firebase 帳號";
+      const accessToken = await authorization;
+      const result = await services.calendar.syncSelectedSessions(user.uid, [...draftSessionIds], services.repository.listEvents(), accessToken);
+      $("#schedule-save-status").textContent = `已同步至 Google 行事曆（新增 ${result.created}、更新 ${result.updated}、移除 ${result.deleted}）`;
       updateScheduleSummary();
-      showToast("此分站提醒設定已同步");
+      showToast("已更新 Google 行事曆提醒");
     } catch (error) {
-      console.error("Unable to save schedule preferences.", error);
-      $("#schedule-save-status").textContent = "同步失敗，請檢查網路或稍後重試";
-      showToast("提醒設定同步失敗");
+      console.error("Unable to sync schedule reminders.", error);
+      $("#schedule-save-status").textContent = `行事曆同步失敗：${error?.message || "請稍後重試"}`;
+      showToast(error?.message || "Google 行事曆同步失敗");
     } finally {
       button.disabled = false;
     }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14263d">
-  <meta name="description" content="F1資訊通：瀏覽賽程、賽道介紹與分站歷史，並設定場次提醒。">
+  <meta name="description" content="F1資訊通：瀏覽賽程、賽道介紹與分站歷史，並同步 Google 行事曆提醒。">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="./manifest.webmanifest">
@@ -17,9 +17,8 @@
   <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js" defer></script>
-  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging-compat.js" defer></script>
   <script src="./js/firebase-config.js" defer></script>
-  <script src="./js/firebase-service.js?v=push-worker-ready-20261211" defer></script>
+  <script src="./js/firebase-service.js?v=google-calendar-reminders-20261213" defer></script>
   <script src="./js/app.js?v=auto-data-20261211" defer></script>
 </head>
 <body>
@@ -35,7 +34,7 @@
         <button type="button" class="nav-item" data-page="season"><span class="nav-icon" aria-hidden="true">▤</span>賽季賽程</button>
         <button type="button" class="nav-item" data-page="track"><span class="nav-icon" aria-hidden="true">⌁</span>賽道資訊</button>
         <button type="button" class="nav-item" data-page="history"><span class="nav-icon" aria-hidden="true">◷</span>歷史資料</button>
-        <button type="button" class="nav-item" data-page="settings"><span class="nav-icon" aria-hidden="true">♧</span>推播設定</button>
+        <button type="button" class="nav-item" data-page="settings"><span class="nav-icon" aria-hidden="true">♧</span>賽事提醒</button>
       </nav>
       <div class="sidebar-bottom">
         <div class="sidebar-note"><span class="note-dot"></span><span>訪客可瀏覽賽程與賽道資料，登入後設定提醒。</span></div>
@@ -53,7 +52,7 @@
         </div>
       </header>
 
-      <div class="demo-banner" id="service-banner" role="status"><span class="demo-banner-icon">i</span><span>賽程總覽顯示自製賽道輪廓；賽道資訊頁優先顯示官方賽道圖，尚未發布時沿用賽程總覽的輪廓圖。直線模式區與攻擊模式資料依公告更新。登入與提醒偏好儲存在 Firebase，推播由自動排程於開賽前 10 分鐘檢查。</span></div>
+      <div class="demo-banner" id="service-banner" role="status"><span class="demo-banner-icon">i</span><span>賽程總覽顯示自製賽道輪廓；賽道資訊頁優先顯示官方賽道圖，尚未發布時沿用賽程總覽的輪廓圖。直線模式區與攻擊模式資料依公告更新。登入與提醒偏好儲存在 Firebase；選取場次同步至 Google 行事曆後，預設於開賽前 10 分鐘提醒。</span></div>
 
       <div class="page-wrap">
         <section class="page-view is-visible" id="page-schedule" aria-labelledby="schedule-title">
@@ -75,8 +74,8 @@
             <section class="panel schedule-panel" aria-labelledby="weekend-title">
               <div class="panel-heading"><div><p class="eyebrow">SESSION TIMETABLE</p><h2 id="weekend-title">週末賽程</h2></div><span class="quiet-chip">所有時間為台北時間</span></div>
               <div class="session-list" id="schedule-session-list"></div>
-              <div class="login-gate" id="schedule-login-gate" hidden><span class="gate-icon" aria-hidden="true">♧</span><div><strong>登入後設定個人提醒</strong><span>選擇想追蹤的場次，並同步至 Google 帳號。</span></div><button class="button button-outline button-small" type="button" data-login>登入設定</button></div>
-              <div class="schedule-footer"><div class="reminder-summary"><span class="reminder-icon" aria-hidden="true">◷</span><span id="schedule-reminder-summary">登入後可選擇個別場次提醒</span></div><button class="button button-primary" id="save-schedule" type="button" hidden>儲存提醒</button></div>
+              <div class="login-gate" id="schedule-login-gate" hidden><span class="gate-icon" aria-hidden="true">♧</span><div><strong>登入後設定個人提醒</strong><span>選擇想追蹤的場次，並同步到 Google 行事曆。</span></div><button class="button button-outline button-small" type="button" data-login>登入設定</button></div>
+              <div class="schedule-footer"><div class="reminder-summary"><span class="reminder-icon" aria-hidden="true">◷</span><span id="schedule-reminder-summary">登入後可選擇個別場次提醒</span></div><button class="button button-primary" id="save-schedule" type="button" hidden>同步 Google 行事曆</button></div>
               <p class="inline-status" id="schedule-save-status" aria-live="polite"></p>
             </section>
 
@@ -119,7 +118,7 @@
         </section>
 
         <section class="page-view" id="page-settings" aria-labelledby="settings-title" hidden>
-          <div class="page-heading"><div><p class="eyebrow">PERSONAL REMINDERS</p><h1 id="settings-title">推播設定</h1><p class="page-subtitle">登入後勾選最近一站想追蹤的場次；提醒時間固定為開賽前 10 分鐘。</p></div></div>
+          <div class="page-heading"><div><p class="eyebrow">GOOGLE CALENDAR REMINDERS</p><h1 id="settings-title">賽事提醒</h1><p class="page-subtitle">登入後勾選最近一站想追蹤的場次，再同步到 Google 行事曆；預設於開賽前 10 分鐘提醒。</p></div></div>
           <div id="settings-content"></div>
         </section>
 
@@ -139,7 +138,7 @@
 
   <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
     <form method="dialog"><button class="dialog-close" aria-label="關閉登入視窗">×</button></form>
-    <div class="dialog-mark">F1</div><p class="eyebrow">PERSONAL REMINDERS</p><h2 id="auth-title">登入以設定提醒</h2><p class="dialog-copy">登入後可選擇各分站場次，並同步你的推播偏好。</p>
+    <div class="dialog-mark">F1</div><p class="eyebrow">GOOGLE CALENDAR REMINDERS</p><h2 id="auth-title">登入以設定提醒</h2><p class="dialog-copy">登入後可選擇各分站場次並同步到 Google 行事曆。</p>
     <button class="button button-google" id="demo-login" type="button"><span class="google-g" aria-hidden="true">G</span>使用 Google 帳號登入</button>
     <p class="dialog-note">登入後可將場次提醒偏好同步至你的帳號。</p>
   </dialog>
