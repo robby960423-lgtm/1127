@@ -154,9 +154,11 @@
 
         const provider = new firebase.auth.GoogleAuthProvider();
         provider.addScope("https://www.googleapis.com/auth/calendar.events.owned");
-        provider.setCustomParameters({ prompt: "select_account" });
+        // Force a fresh, app-specific consent screen when the user previously
+        // authorized Google from another app (for example Outlook).
+        provider.setCustomParameters({ prompt: "consent select_account" });
         return firebaseUser.reauthenticateWithPopup(provider).then((authResult) => {
-          const credential = firebase.auth.GoogleAuthProvider.credentialFromResult(authResult);
+          const credential = firebase.auth.GoogleAuthProvider.credentialFromResult(authResult) || authResult?.credential;
           if (!credential?.accessToken) throw new Error("無法取得 Google 行事曆授權，請重新操作並允許存取。");
           return credential.accessToken;
         });
