@@ -29,7 +29,7 @@
 
 ## Google 行事曆提醒
 
-使用者在提醒頁勾選場次並按「同步 Google 行事曆」後，需同意授權。程式只使用 `calendar.events.owned` scope（可檢視、建立、修改及刪除使用者擁有的行事曆事件），實際只會建立、更新或移除 F1資訊通自己的賽事事件。事件設於 Google 主要行事曆，設定開賽前 10 分鐘的彈出提醒，長度為 1 小時。若賽程時間更新，再同步一次即可更新現有事件。
+首次使用者登入時，網站會一併要求 Google 行事曆授權；之後儲存提醒會重用登入取得的短期 token，不再每次開啟登入視窗。token 僅在目前分頁工作階段保存，最長 50 分鐘；登出或 token 過期後需重新登入。舊登入狀態若沒有該 token，登出並登入一次即可更新。程式只使用 `calendar.events.owned` scope（可檢視、建立、修改及刪除使用者擁有的行事曆事件），實際只會建立、更新或移除 F1資訊通自己的賽事事件。事件設於 Google 主要行事曆，設定開賽前 10 分鐘的彈出提醒，長度為 1 小時。若賽程時間更新，再同步一次即可更新現有事件。
 
 Google Calendar API Standard Tier 不需連結 Cloud Billing，且不會產生 Google Cloud 帳單費用；API 仍受每分鐘用量配額限制。官方說明：[Calendar API 配額與計費](https://developers.google.com/workspace/calendar/api/guides/quotas)。
 

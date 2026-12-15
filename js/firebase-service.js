@@ -5,10 +5,16 @@
     const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(root.F1FirebaseConfig);
     const authClient = app.auth();
     const db = app.firestore();
+    const calendarScope = "https://www.googleapis.com/auth/calendar.events.owned";
+    const calendarTokenStorageKey = "f1-google-calendar-token-v1";
+    const calendarTokenLifetimeMs = 50 * 60 * 1000;
     const preferenceCache = new Map();
     const listeners = new Set();
     const userLoads = new Map();
     let currentUser = null;
+    let calendarAccessToken = null;
+    let calendarAccessTokenUid = null;
+    let calendarAccessTokenExpiresAt = 0;
     let readyResolve;
     let initialAuthResolved = false;
     const ready = new Promise((resolve) => { readyResolve = resolve; });
@@ -40,6 +46,48 @@
     function clearUserCaches() {
       preferenceCache.clear();
       userLoads.clear();
+      clearCalendarAccessToken();
+    }
+
+    function clearCalendarAccessToken() {
+      calendarAccessToken = null;
+      calendarAccessTokenUid = null;
+      calendarAccessTokenExpiresAt = 0;
+      try { root.sessionStorage?.removeItem(calendarTokenStorageKey); } catch (_error) { /* Storage may be unavailable. */ }
+    }
+
+    function storeCalendarAccessToken(uid, token) {
+      calendarAccessToken = token;
+      calendarAccessTokenUid = uid;
+      calendarAccessTokenExpiresAt = Date.now() + calendarTokenLifetimeMs;
+      try {
+        root.sessionStorage?.setItem(calendarTokenStorageKey, JSON.stringify({
+          uid,
+          token,
+          expiresAt: calendarAccessTokenExpiresAt
+        }));
+      } catch (_error) { /* Keep the token in memory when storage is unavailable. */ }
+    }
+
+    function getCalendarAccessToken(uid) {
+      if (calendarAccessToken && calendarAccessTokenUid === uid && calendarAccessTokenExpiresAt > Date.now()) {
+        return calendarAccessToken;
+      }
+      try {
+        const cached = JSON.parse(root.sessionStorage?.getItem(calendarTokenStorageKey) || "null");
+        if (cached?.uid === uid && typeof cached.token === "string" && cached.expiresAt > Date.now()) {
+          calendarAccessToken = cached.token;
+          calendarAccessTokenUid = cached.uid;
+          calendarAccessTokenExpiresAt = cached.expiresAt;
+          return calendarAccessToken;
+        }
+      } catch (_error) { /* Ignore invalid or unavailable session storage. */ }
+      clearCalendarAccessToken();
+      return null;
+    }
+
+    function getCalendarCredential(authResult) {
+      return firebase.auth.GoogleAuthProvider.credentialFromResult(authResult) || authResult?.credential || null;
     }
 
     function loadUserData(user) {
@@ -61,6 +109,9 @@
     }
 
     authClient.onAuthStateChanged(async (firebaseUser) => {
+      if (!firebaseUser || (calendarAccessTokenUid && calendarAccessTokenUid !== firebaseUser.uid)) {
+        clearCalendarAccessToken();
+      }
       currentUser = await toPublicUser(firebaseUser);
       if (!firebaseUser) {
         clearUserCaches();
@@ -92,10 +143,14 @@
       },
       async signInWithGoogle() {
         const provider = new firebase.auth.GoogleAuthProvider();
+        provider.addScope(calendarScope);
         provider.setCustomParameters({ prompt: "select_account" });
-        const credential = await authClient.signInWithPopup(provider);
-        await loadUserData(credential.user);
-        currentUser = await toPublicUser(credential.user);
+        const authResult = await authClient.signInWithPopup(provider);
+        const oauthCredential = getCalendarCredential(authResult);
+        if (oauthCredential?.accessToken) storeCalendarAccessToken(authResult.user.uid, oauthCredential.accessToken);
+        else clearCalendarAccessToken();
+        await loadUserData(authResult.user);
+        currentUser = await toPublicUser(authResult.user);
         emitAuthChange();
         return currentUser;
       },
@@ -149,19 +204,12 @@
     const calendar = {
       authorize(uid) {
         if (!uid || !currentUser || currentUser.uid !== uid) throw new Error("請先登入再同步 Google 行事曆。");
-        const firebaseUser = authClient.currentUser;
-        if (!firebaseUser) throw new Error("登入狀態已失效，請重新登入後再試。");
-
-        const provider = new firebase.auth.GoogleAuthProvider();
-        provider.addScope("https://www.googleapis.com/auth/calendar.events.owned");
-        // Force a fresh, app-specific consent screen when the user previously
-        // authorized Google from another app (for example Outlook).
-        provider.setCustomParameters({ prompt: "consent select_account" });
-        return firebaseUser.reauthenticateWithPopup(provider).then((authResult) => {
-          const credential = firebase.auth.GoogleAuthProvider.credentialFromResult(authResult) || authResult?.credential;
-          if (!credential?.accessToken) throw new Error("無法取得 Google 行事曆授權，請重新操作並允許存取。");
-          return credential.accessToken;
-        });
+        if (!authClient.currentUser) throw new Error("登入狀態已失效，請重新登入後再試。");
+        const accessToken = getCalendarAccessToken(uid);
+        if (!accessToken) {
+          throw new Error("請登出後重新登入一次 Google，並在登入時允許行事曆存取；之後儲存提醒不需再次登入。");
+        }
+        return Promise.resolve(accessToken);
       },
 
       async syncSelectedSessions(uid, selectedSessionIds, events, accessToken) {
@@ -182,6 +230,10 @@
           let body = null;
           try { body = await response.json(); } catch (_error) { /* Empty API response. */ }
           if (!response.ok) {
+            if (response.status === 401) {
+              clearCalendarAccessToken();
+              throw new Error("Google 行事曆授權已過期，請登出後重新登入一次再儲存提醒。");
+            }
             const apiMessage = body?.error?.message;
             if (response.status === 403 && /not been used|disabled|accessNotConfigured/i.test(apiMessage || "")) {
               throw new Error("Google Calendar API 尚未在 F1資訊通的 Google Cloud 專案啟用。請先依 README 的步驟啟用，再重試。");
