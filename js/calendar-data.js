@@ -23,11 +23,7 @@
       "circuitNameEn": "MELBOURNE GRAND PRIX CIRCUIT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Australia%20carbon.png",
       "officialCircuitMap": null,
-      "tyreCompounds": [
-        "C3",
-        "C4",
-        "C5"
-      ],
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -87,8 +83,7 @@
       "historyRecords": [],
       "dataSources": {
         "schedule": "OpenF1 API",
-        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/10/2026",
-        "tyreCompounds": "https://press.pirelli.com/complete-f1-tyre-range-for-the-first-three-grands-prix-of-2026/"
+        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/10/2026"
       }
     },
     {
@@ -107,11 +102,7 @@
       "circuitNameEn": "SHANGHAI INTERNATIONAL CIRCUIT",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/China%20carbon.png",
       "officialCircuitMap": null,
-      "tyreCompounds": [
-        "C2",
-        "C3",
-        "C4"
-      ],
+      "tyreCompounds": null,
       "lengthKm": 5.451,
       "laps": 56,
       "lapRecord": "1:32.238 · Michael Schumacher · 2004",
@@ -182,8 +173,7 @@
       ],
       "dataSources": {
         "schedule": "OpenF1 API",
-        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/49/2026",
-        "tyreCompounds": "https://press.pirelli.com/complete-f1-tyre-range-for-the-first-three-grands-prix-of-2026/"
+        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/49/2026"
       }
     },
     {
@@ -202,11 +192,7 @@
       "circuitNameEn": "SUZUKA INTERNATIONAL RACING COURSE",
       "circuitImage": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Japan%20carbon.png",
       "officialCircuitMap": null,
-      "tyreCompounds": [
-        "C1",
-        "C2",
-        "C3"
-      ],
+      "tyreCompounds": null,
       "lengthKm": null,
       "laps": null,
       "lapRecord": "待同步",
@@ -266,8 +252,7 @@
       "historyRecords": [],
       "dataSources": {
         "schedule": "OpenF1 API",
-        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/46/2026",
-        "tyreCompounds": "https://press.pirelli.com/complete-f1-tyre-range-for-the-first-three-grands-prix-of-2026/"
+        "circuitMap": "https://api.multiviewer.app/api/v1/circuits/46/2026"
       }
     },
     {
@@ -2130,7 +2115,7 @@
       "trackDirection": "順時針",
       "trackType": "永久賽道",
       "trackPlaceName": "Sakhir",
-      "trackInfoUpdatedAt": "2026-12-15"
+      "trackInfoUpdatedAt": "2026-12-16"
     },
     {
       "id": "saudi-arabian-2027",
@@ -2220,7 +2205,7 @@
       "trackDirection": "逆時針",
       "trackType": "市街賽道",
       "trackPlaceName": "Jeddah",
-      "trackInfoUpdatedAt": "2026-12-15"
+      "trackInfoUpdatedAt": "2026-12-16"
     },
     {
       "id": "australian-2027",
